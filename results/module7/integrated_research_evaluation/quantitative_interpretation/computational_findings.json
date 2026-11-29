@@ -1,0 +1,17 @@
+{
+  "controlled_median_reduction_pct": 20.27730472982197,
+  "controlled_p95_reduction_pct": 29.18530765640428,
+  "controlled_paired_median_speedup": 1.2548649241351173,
+  "final_C_controller_p95_ms": 26.6880445,
+  "controller_target_ms": 5.0,
+  "controller_target_met": false,
+  "remaining_speedup_requirement": 5.3376089,
+  "C_frames_above_target": 100,
+  "C_pipeline_mean_ms": 59.6808084,
+  "C_pipeline_p95_ms": 72.270489,
+  "observed_C_pipeline_reduction_vs_A_pct": 52.63620826131429,
+  "observed_C_pipeline_reduction_vs_B_pct": 55.75607558001264,
+  "C_ideal_sample_reduction_pct": 25.2002563477,
+  "actual_hardware_energy_measured": false,
+  "actual_hardware_bandwidth_measured": false
+}

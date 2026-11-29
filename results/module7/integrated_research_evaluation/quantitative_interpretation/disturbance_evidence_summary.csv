@@ -1,0 +1,2 @@
+true_positive,false_positive,true_negative,false_negative,unknown_active,unknown_nonactive,uncensored_active_frames,uncensored_present_frames,benign_event_frames,benign_positive_frames,benign_unknown_frames,active_recall_including_unknown,uncensored_detection_rate,active_total,benign_positive_rate,source
+386,0,1120,4,20,0,350,327,60,20,0,0.9414634146341463,0.9342857142857143,410,0.3333333333333333,results/module5/multi_scenario_robustness/analysis/preliminary_robustness_findings.json

@@ -1,0 +1,6 @@
+strategy,episodes,restored_episodes,not_restored_episodes,restoration_rate,mean_delay_among_restored,sustained_recovery_episodes
+S0,21,18,3,0.8571428571428571,0.0,18
+S1,21,0,21,0.0,,0
+S2,21,3,18,0.14285714285714285,0.0,3
+S3,21,18,3,0.8571428571428571,6.166666666666667,18
+S4,21,18,3,0.8571428571428571,4.611111111111111,18

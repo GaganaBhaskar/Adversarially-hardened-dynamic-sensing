@@ -1,0 +1,19 @@
+{
+  "canonical_information_tradeoffs.csv": "b6b3687f8d2559cc004742b090a332f857d7d13a38a3758196b1a4eac3f1c777",
+  "canonical_strategy_summary.csv": "5bfe1a0bf5e7461b377f889d170c17489b57cab4825fbee4ff2fbac45f93d12d",
+  "computational_findings.json": "c258f56a65e8e0038dc961cf2cb2ddd6fbfb65ab40d69f5ea66029ce2a3dc489",
+  "controlled_optimization_summary.csv": "653a4970e20c18a89efced4b5d340ccf02ae5b5468158b3bdb1c071801ccf4fb",
+  "defensive_recovery_summary.csv": "2867d8f398e203d946fcdee4144cceb458a2bc31a4828377af7a24d073e20ce5",
+  "disturbance_evidence_summary.csv": "df010ea59725a3c1d8a39be2f1da9bf12c0edcf7e443f47253f6c263247ab0fd",
+  "downstream_recovery_summary.csv": "5f1e8287458a972d4b7a0cbaaf9ef461acd44e300caeff16e2cb4ce98d3179b8",
+  "efficiency_tradeoff_summary.csv": "0095371913cedee7de1821ac5ac3c1dcf4fdf0609935b14cf51de76fe489bdc1",
+  "final_computational_summary.csv": "0fd5de57bcf3685a4358916052a349b372f1a8b6620913ba921078ff5c2a02bd",
+  "integrated_findings.md": "a2aaed417bee655517beb8c80d2c3649b9017b132729541310511245f87c6fc5",
+  "interpretation_report.json": "d94615f307659e04be64a164ee7733d1545232d1c25af9552992384751fbf3fa",
+  "phase_sensing_efficiency.csv": "8c9728eecdb3ac2a130e60920df55f92370811745d0a9d0708704a3cfb066dac",
+  "physical_robustness_summary.csv": "1c215f273bfcdbed9e9e031210454e7de28f1d86ff33c5f51f2d31abcc05796c",
+  "research_claim_matrix.csv": "16b413bf74103ba8aec64c86c54da9c3b125bbf658ce845267f0b58ed914d685",
+  "research_limitations.json": "8ce008b721566d2ea1a6f33f5f09d9628f870da4e87b26aa3ef1404da8cd2341",
+  "scene_consistency_summary.csv": "71b9ba83e4c3766061e2b8d4f6aa8dc794257d69549458c6054c15294a52c4de",
+  "semantic_preservation_summary.csv": "a4b559038dbef5901551cd0b40c936bd5f908ab5b1374e2eb75af5e1a03024a6"
+}

@@ -1,0 +1,5 @@
+strategy,comparator,disturbance_trials,lower_censoring,equal_censoring,higher_censoring,source
+S4,S0,20,17,3,0,results/module5/multi_scenario_robustness/analysis/preliminary_robustness_findings.json
+S4,S1,20,19,0,1,results/module5/multi_scenario_robustness/analysis/preliminary_robustness_findings.json
+S4,S2,20,0,19,1,results/module5/multi_scenario_robustness/analysis/preliminary_robustness_findings.json
+S4,S3,20,17,3,0,results/module5/multi_scenario_robustness/analysis/preliminary_robustness_findings.json

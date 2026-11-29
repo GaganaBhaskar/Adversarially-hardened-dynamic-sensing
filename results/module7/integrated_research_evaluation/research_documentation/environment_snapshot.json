@@ -1,0 +1,30 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "logical_cpu_count": 2,
+  "cpu_affinity_count": 2,
+  "torch_version": "2.14.1+cpu",
+  "numpy_version": "2.4.6",
+  "cuda_available": false,
+  "validated_execution_device": "cpu",
+  "validated_cpu_threads": 2,
+  "current_torch_threads": 2,
+  "dependencies": {
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "pytest": "8.4.2",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "Pillow": "11.3.0",
+    "torchvision": "0.29.1+cpu",
+    "opencv-python": "5.0.0.93",
+    "opencv-python-headless": "5.0.0.93"
+  },
+  "git_head": "a9258ba4a307d6a6ad4ff23788a392c16260ed48",
+  "git_branch": "main",
+  "snapshot_scope": "Current documentation runtime; historical benchmark environments remain separately archived."
+}

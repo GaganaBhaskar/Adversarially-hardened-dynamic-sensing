@@ -5,6 +5,30 @@ import torch
 import torch.nn.functional as F
 
 
+def candidate_pool(mask, window):
+
+    image = mask.float()[None, None]
+
+    horizontal = F.avg_pool2d(
+        image,
+        kernel_size=(1, window),
+        stride=1,
+        padding=(0, window // 2),
+        count_include_pad=True,
+    )
+
+    vertical = F.avg_pool2d(
+        horizontal,
+        kernel_size=(window, 1),
+        stride=1,
+        padding=(window // 2, 0),
+        count_include_pad=True,
+    )
+
+    return vertical[0, 0]
+
+
+
 @dataclass
 class AnomalyConfig:
     min_saturation_ratio: float = 0.005
@@ -56,12 +80,10 @@ class SaturationAnomalyDetector:
         global_ratio = spatial_mask.float().mean().item()
 
         # Calculate local saturation density.
-        density = F.avg_pool2d(
-            spatial_mask.float()[None, None],
-            kernel_size=self.config.local_window,
-            stride=1,
-            padding=self.config.local_window // 2
-        )[0, 0]
+        density = candidate_pool(
+            spatial_mask,
+            self.config.local_window
+        )
 
         suspicious_mask = (
             density >= self.config.local_density_threshold

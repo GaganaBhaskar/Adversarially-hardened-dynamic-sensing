@@ -1,0 +1,13 @@
+figure,title,source,source_sha256,caption
+F01,Canonical physical protection,canonical_strategy_summary.csv,5bfe1a0bf5e7461b377f889d170c17489b57cab4825fbee4ff2fbac45f93d12d,Single canonical controlled experiment; lower censoring is better.
+F02,Information trade-offs,canonical_information_tradeoffs.csv,b6b3687f8d2559cc004742b090a332f857d7d13a38a3758196b1a4eac3f1c777,Metric names specify reduction or increase; positive magnitudes are not uniformly beneficial. Coverage gain in percentage points is excluded.
+F03,Multi-scenario robustness,physical_robustness_summary.csv,1c215f273bfcdbed9e9e031210454e7de28f1d86ff33c5f51f2d31abcc05796c,20 disturbance trials per comparator; lower is favorable.
+F04,Defensive recovery,defensive_recovery_summary.csv,2867d8f398e203d946fcdee4144cceb458a2bc31a4828377af7a24d073e20ce5,"Delay excludes failures; S1 has no restored episodes, so delay is undefined."
+F05,Disturbance evidence,disturbance_evidence_summary.csv,df010ea59725a3c1d8a39be2f1da9bf12c0edcf7e443f47253f6c263247ab0fd,"Denominators differ: 410 active, 350 uncensored active, 60 benign-event frames. Benign positive is not malicious-intent classification."
+F06,Semantic preservation,semantic_preservation_summary.csv,a4b559038dbef5901551cd0b40c936bd5f908ab5b1374e2eb75af5e1a03024a6,Scenario means over four synthetic scenes; no significance inference.
+F07,Scene consistency,scene_consistency_summary.csv,71b9ba83e4c3766061e2b8d4f6aa8dc794257d69549458c6054c15294a52c4de,Four scenes per scenario; repeated scenes are not independent samples.
+F08,Physical versus semantic trade-off,efficiency_tradeoff_summary.csv,0095371913cedee7de1821ac5ac3c1dcf4fdf0609935b14cf51de76fe489bdc1,Paired scenario contrasts; no causal relationship inferred.
+F09,Phase sensing efficiency,phase_sensing_efficiency.csv,8c9728eecdb3ac2a130e60920df55f92370811745d0a9d0708704a3cfb066dac,"Final profiling protocol; ideal sample counts, not hardware savings."
+F10,Controlled optimization,controlled_optimization_summary.csv,653a4970e20c18a89efced4b5d340ccf02ae5b5468158b3bdb1c071801ccf4fb,Matched replay; p99 increased in the original controlled benchmark and is not represented by these two statistics.
+F11,Computational feasibility,final_computational_summary.csv,0fd5de57bcf3685a4358916052a349b372f1a8b6620913ba921078ff5c2a02bd,100 frames per system; target applies only to controller p95. Host timing variability limits causal interpretation.
+F12,Integrated efficiency trade-off,final_computational_summary.csv,0fd5de57bcf3685a4358916052a349b372f1a8b6620913ba921078ff5c2a02bd,Observed final CPU profiling; not measured hardware bandwidth or energy.

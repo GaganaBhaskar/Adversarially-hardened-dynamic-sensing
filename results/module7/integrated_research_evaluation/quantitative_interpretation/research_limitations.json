@@ -1,0 +1,31 @@
+{
+  "experimental_scope": [
+    "Synthetic optical scenes and disturbances.",
+    "Four unique scenes in integrated comparative evaluation.",
+    "Limited noise seeds in Module 5.",
+    "Noise disabled in integrated comparative evaluation."
+  ],
+  "statistical_scope": [
+    "Consecutive frames are temporally dependent.",
+    "Scenario-level means are descriptive.",
+    "No population-level statistical significance claimed.",
+    "No composite superiority score."
+  ],
+  "physical_scope": [
+    "Fixed gain and disabled Module 3 adaptation in Module 5 robustness experiments.",
+    "Physical disturbance detection does not establish malicious intent.",
+    "Physical censoring and semantic quality are distinct objectives.",
+    "Exposure and ROI contributions are not fully isolated."
+  ],
+  "computational_scope": [
+    "Host CPU timing variability.",
+    "Historical and final profiling are separate executions.",
+    "Controlled P0/P1 comparison is primary optimization evidence.",
+    "The final 5 ms controller target remains unmet."
+  ],
+  "deployment_scope": [
+    "Ideal sample reduction is not measured bandwidth or energy.",
+    "Real-world image-based evaluation remains pending.",
+    "Physical camera and embedded hardware validation remain pending."
+  ]
+}

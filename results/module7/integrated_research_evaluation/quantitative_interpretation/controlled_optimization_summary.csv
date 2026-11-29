@@ -1,0 +1,3 @@
+variant,median_reduction_pct,p95_reduction_pct,paired_median_speedup,worst_phase_p95_regression_pct,equivalent_behaviour,eligible
+P0,0.0,0.0,1.0,0.0,True,True
+P1,20.27730472982197,29.18530765640428,1.2548649241351173,-17.39057455790004,True,True
