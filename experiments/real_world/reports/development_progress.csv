@@ -1,0 +1,5 @@
+task_id,model,development_foreground_miou_percent
+RW-03E-03,Frozen synthetic model,4.0521
+RW-03F-01,Initial real-world fine-tuning,15.7298
+RW-03G-01,Optimized lightweight model,18.5283
+RW-03H-02,Sensor-aware MobileNetV3-Small,32.4466

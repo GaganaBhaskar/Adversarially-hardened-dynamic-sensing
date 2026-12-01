@@ -1,0 +1,47 @@
+{
+  "research": "Adversarially-Hardened Dynamic Sensing",
+  "evaluation_stage": "development",
+  "dataset": "Mapillary Vistas v1.2",
+  "training_images": 128,
+  "development_images": 32,
+  "input_resolution": [
+    256,
+    256
+  ],
+  "input_channels": 4,
+  "classes": [
+    "background",
+    "lane_markings",
+    "vehicle",
+    "pedestrian"
+  ],
+  "ignore_id": 255,
+  "architecture": "SensorAwareMobileNetV3Small",
+  "parameters": 961364,
+  "selected_epoch": 16,
+  "completed_epochs": 24,
+  "optimizer_updates": 768,
+  "development_foreground_miou_percent": 32.4466,
+  "training_foreground_miou_percent": 54.0505,
+  "train_development_gap_pp": 21.6039,
+  "foreground_class_iou_percent": {
+    "lane_markings": 31.9797,
+    "vehicle": 48.9957,
+    "pedestrian": 16.3645
+  },
+  "research_target_percent": 60.0,
+  "development_target_met": false,
+  "independent_test_evaluated": false,
+  "final_model_frozen": false,
+  "dataset_expansion_completed": false,
+  "synthetic_benchmark_preserved": true,
+  "limitations": [
+    "Small development partition",
+    "Repeated development-set model selection",
+    "Pedestrian class imbalance",
+    "Substantial training-development gap",
+    "Simulated sensor measurements from real images",
+    "No physical camera validation",
+    "Architecture and training changes are confounded"
+  ]
+}

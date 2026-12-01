@@ -1,0 +1,8 @@
+{
+  "README.md": "7abee38a6f24ca28c0bbc6b01d371b369c40513a43ca7b5e032dbd6f2985b44d",
+  "architectures/sensor_aware_mobilenetv3.py": "bb6c2162ad33f4bef84e80470d7b33a328a52273b6b4583a9cb350cde98bdb77",
+  "protocols/real_world_methodology.md": "92b562532fadca9a3b81213c9c6280798156d46bf2923002cf6c3d78b76f099b",
+  "reports/development_progress.csv": "e6444bb46cff1a10cbbaea559cc3ecb7a7ed0584230faa7f0b9cd2d8ca55905d",
+  "reports/transfer_learning_summary.json": "f531f1628c49de6e2b3fdf695240c56ae28eac121282ee82e9ae57fd8354fe07",
+  "figures/development_progress.png": "d754f46c2806799edd69b2ccf54ca1f6ca4b0f2532a0d1a118648ea75730c1c2"
+}
