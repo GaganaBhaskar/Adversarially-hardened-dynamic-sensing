@@ -74,3 +74,19 @@ are subject to source and publication review.
 Raw dataset imagery, semantic annotations, private acquisition
 metadata, reserved test identifiers, training tensors and
 optimizer states are not distributed in this directory.
+
+
+<!-- AHDS:RW-03I-02-publication -->
+## Dataset expansion and training readiness
+
+The training partition has expanded from 128 to 512 images.
+The original 32-image development partition remains unchanged.
+The 64-image independent test reservation has not been accessed.
+
+- [Dataset methodology and attribution](datasets/README.md)
+- [Dataset statistics](datasets/dataset_statistics.json)
+- [Dataset expansion summary](reports/dataset_expansion_summary.json)
+- [Training readiness summary](reports/training_readiness_summary.json)
+- [Current research progress](RESEARCH_PROGRESS.md)
+
+Expanded-data training has not yet been performed.

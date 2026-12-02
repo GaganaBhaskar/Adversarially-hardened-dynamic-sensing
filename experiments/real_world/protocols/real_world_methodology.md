@@ -43,3 +43,32 @@ or final independent-test generalization.
 
 The original seven-module synthetic implementation and its
 frozen benchmark evidence remain unchanged.
+
+
+<!-- AHDS:RW-03I-02-publication -->
+## Expanded dataset preparation — RW-03I-01 / RW-03I-02
+
+The training partition contains 512 images, including all
+128 original training samples. The development partition
+remains fixed at 32 images.
+
+The independent test reservation contains 64 images and
+remains inaccessible to training and development evaluation.
+
+Clean sensor observations use exposure 10 ms, gain 1.0,
+disabled sensor noise, disabled dynamic adaptation and
+disabled defensive reconfiguration. The fourth input channel
+is initialized to one.
+
+Historical training and development sensor observations
+were reproduced bitwise exactly for all 160 samples.
+
+The expanded training class weights are computed using
+inverse square-root valid-pixel frequency, normalized to
+arithmetic mean one. Ignore label 255 is excluded.
+
+The original vectorized weighted cross entropy and
+foreground soft Dice objective is retained.
+
+These results establish training readiness, not improved
+generalization or physical hardware validation.

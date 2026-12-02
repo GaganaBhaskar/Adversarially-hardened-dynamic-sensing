@@ -1,8 +1,15 @@
 {
-  "README.md": "7abee38a6f24ca28c0bbc6b01d371b369c40513a43ca7b5e032dbd6f2985b44d",
+  "README.md": "6f151ff1c307682baa7ed0e4e4459cb10c725c4ada2e8beaf213e4949257b8a0",
   "architectures/sensor_aware_mobilenetv3.py": "bb6c2162ad33f4bef84e80470d7b33a328a52273b6b4583a9cb350cde98bdb77",
-  "protocols/real_world_methodology.md": "92b562532fadca9a3b81213c9c6280798156d46bf2923002cf6c3d78b76f099b",
+  "protocols/real_world_methodology.md": "ef7be80122b7b534ee478720cf40d331ff3f02bc5d52f29a6808d1126260aaf7",
   "reports/development_progress.csv": "e6444bb46cff1a10cbbaea559cc3ecb7a7ed0584230faa7f0b9cd2d8ca55905d",
   "reports/transfer_learning_summary.json": "f531f1628c49de6e2b3fdf695240c56ae28eac121282ee82e9ae57fd8354fe07",
-  "figures/development_progress.png": "d754f46c2806799edd69b2ccf54ca1f6ca4b0f2532a0d1a118648ea75730c1c2"
+  "figures/development_progress.png": "d754f46c2806799edd69b2ccf54ca1f6ca4b0f2532a0d1a118648ea75730c1c2",
+  "RESEARCH_PROGRESS.md": "ca894bd86fbbada5934d1aa12d7b159d17a132b96fca086f8f7e492cad6c162d",
+  "datasets/README.md": "c37fa0a501426c87da720c3bff18bca808d893ee115341cb5d6d46b0df1c7027",
+  "datasets/dataset_statistics.json": "a304a729d146555af6ed582b306327d749cf97daeb6fa162b18d1753a2974842",
+  "figures/class_coverage_expansion.png": "c915b12545e9b01658b7447d1bbb0b2950f5081bbe43c97f74a65d270a5f7daa",
+  "figures/foreground_pixel_distribution.png": "f14491be5a185997292e31cd78878bad09d121374aac19420d88c83b161452cb",
+  "reports/dataset_expansion_summary.json": "e11187dcfb18a0684dd4fb909001898ebe057e650f5e52d83a61843d5f902b44",
+  "reports/training_readiness_summary.json": "b0791951ec35a2f676bef1112a81053d50a6dabbc360117c708861a6e90b6c6b"
 }

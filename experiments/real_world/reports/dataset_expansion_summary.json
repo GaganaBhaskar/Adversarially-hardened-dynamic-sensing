@@ -1,0 +1,15 @@
+{
+  "task_id": "RW-03I-01",
+  "status": "completed",
+  "dataset": "Mapillary Vistas v1.2",
+  "original_training_samples": 128,
+  "additional_training_samples": 384,
+  "expanded_training_samples": 512,
+  "training_expansion_factor": 4,
+  "development_samples": 32,
+  "reserved_independent_test_samples": 64,
+  "original_sample_files_preserved": 640,
+  "expanded_sample_files_verified": 2176,
+  "partition_overlap": 0,
+  "independent_test_access": false
+}

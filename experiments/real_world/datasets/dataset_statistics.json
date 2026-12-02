@@ -1,0 +1,52 @@
+{
+  "dataset": "Mapillary Vistas v1.2",
+  "partition_counts": {
+    "original_training": 128,
+    "additional_training": 384,
+    "expanded_training": 512,
+    "development_validation": 32,
+    "reserved_independent_test": 64
+  },
+  "class_names": [
+    "background",
+    "lane",
+    "car",
+    "pedestrian"
+  ],
+  "training_class_image_coverage": {
+    "lane": 422,
+    "car": 464,
+    "pedestrian": 132
+  },
+  "training_class_pixel_counts": {
+    "background": 30319362,
+    "lane": 499929,
+    "car": 1245170,
+    "pedestrian": 112275
+  },
+  "development_class_pixel_counts": {
+    "background": 1880944,
+    "lane": 28399,
+    "car": 76351,
+    "pedestrian": 4374
+  },
+  "valid_training_pixels": 32176736,
+  "ignored_training_pixels": 1377696,
+  "training_class_frequencies": {
+    "background": 0.9422758728542261,
+    "lane": 0.015536970561588348,
+    "car": 0.03869783436082516,
+    "pedestrian": 0.0034893222233603805
+  },
+  "class_weights": {
+    "background": 0.13264696897172204,
+    "lane": 1.0330068342218033,
+    "car": 0.6545503139598771,
+    "pedestrian": 2.1797958828465975
+  },
+  "class_weight_method": "inverse_square_root_valid_training_frequency",
+  "class_weight_normalization": "mean_one",
+  "ignore_index": 255,
+  "partition_overlap": 0,
+  "independent_test_access": false
+}
