@@ -90,3 +90,80 @@ The 64-image independent test reservation has not been accessed.
 - [Current research progress](RESEARCH_PROGRESS.md)
 
 Expanded-data training has not yet been performed.
+
+
+## Real-world perception research update
+
+The AHDS research framework retains its seven-module
+architecture and physical-layer defensive sensing objective.
+The completed synthetic benchmark remains frozen.
+
+The current real-world image-based evaluation uses Mapillary
+Vistas image proxies with 512 training samples, 32 development
+samples and 64 reserved independent test samples. The independent
+test set has not been accessed.
+
+### Development perception results
+
+| Metric | Historical transfer learning | Expanded training |
+|---|---:|---:|
+| Foreground mIoU | 32.446634% | 35.937824% |
+| Pedestrian IoU | 16.364537% | 20.141160% |
+| Pedestrian recall | 37.768633% | 26.748971% |
+
+Expanded training improved foreground mIoU and pedestrian IoU
+but reduced pedestrian recall. The original foreground mIoU
+target of 60% remains unmet. No final perception model has
+been selected.
+
+### Diagnostic and redesign progress
+
+Sensor-domain conditioning, activation distributions,
+spatial information loss, objective gradients and prediction
+interventions have been investigated.
+
+No tested prediction intervention satisfied the complete
+acceptance screen. Causal attribution remains incomplete.
+
+A redesigned perception candidate has completed implementation,
+numerical, interface and preliminary resource validation.
+
+- Implementation checks: 62 passed.
+- Numerical checks: 160 passed.
+- Synthetic condition pairs: 28 validated.
+- Historical parameters: 961,364.
+- Redesigned parameters: 962,004.
+- Historical MACs: 128,577,536.
+- Redesigned MACs: 136,179,712.
+- Parameter and MAC budgets: passed.
+
+These results do not establish improved trained perception.
+Controlled retraining remains pending.
+
+### Outstanding research requirements
+
+The original control-loop p95 latency target of 5 ms has
+not been achieved. Preliminary perception inference timing
+must not be interpreted as control-loop timing.
+
+Final closed-loop real-world image evaluation, independent
+test evaluation and final model selection remain pending.
+
+The image-based experiments use relative linear RGB proxies,
+not calibrated physical radiance. Physical camera validation,
+embedded hardware validation and actual Learning to Sense
+integration have not been established.
+
+The latest accepted scientific task is RW-03I-05B-03.
+The next scientific task is RW-03I-05C-01,
+Controlled Retraining Protocol.
+
+This publication is documentation-only. Redesigned
+implementation source, model checkpoints, private research
+reports and dataset sample identities are excluded.
+
+See:
+
+- [Perception redesign summary](reports/perception_redesign_summary.json)
+- [Research evidence index](reports/research_evidence_index.json)
+- [Publication manifest](publication_manifest_rw03i05b.json)

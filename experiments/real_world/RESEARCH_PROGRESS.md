@@ -59,3 +59,50 @@ validation.
 
 The synthetic control-loop latency target of 5 ms at p95
 was not achieved in the frozen CPU evaluation.
+
+
+## RW-03I-05B — Perception redesign research checkpoint
+
+### Accepted scientific work
+
+- Diagnostic investigation completed within its defined scope.
+- Redesign specification completed.
+- Architecture implementation checks completed.
+- Numerical, interface and resource validation completed.
+- Synthetic benchmark preserved without modification.
+
+### Outstanding scientific work
+
+- Controlled retraining of the R0-R3 configurations.
+- Development-set candidate acceptance.
+- Integrated defensive sensing evaluation.
+- Control-loop computational performance optimization.
+- Independent test evaluation after protocol and model freeze.
+- Final research consolidation.
+
+The current expanded-training foreground mIoU is 35.937824%.
+The original target remains 60%.
+
+Pedestrian recall decreased from 37.768633% to 26.748971%.
+This regression remains an explicit research acceptance issue.
+
+The 5 ms control-loop p95 target remains unmet.
+
+### Research evidence and publication
+
+Thirty-one research report identities have been reconciled
+into the reviewed research evidence index.
+
+The private research journal and scientific artifacts remain
+separate from this public documentation.
+
+The publication does not include the redesigned architecture
+source, model weights, private reports or dataset identifiers.
+
+No scientific experiment was repeated for this publication.
+No independent test data was accessed.
+
+Last accepted scientific task: RW-03I-05B-03.
+
+Next scientific task: RW-03I-05C-01,
+Controlled Retraining Protocol.

@@ -1,0 +1,135 @@
+{
+  "index_scope": "Reviewed research task and report identities.",
+  "private_storage_provenance_included": false,
+  "project": "AHDS",
+  "publication_review_report_sha256": "8f28f1b7b5d1c95098fee85bfdb4ede6f3b4baf7e86396c661437a2139fb040a",
+  "raw_reports_publicly_included": false,
+  "record_count": 31,
+  "reports": [
+    {
+      "report_sha256": "19eda142ffdb06ac5217bccb2190201c634be42d38ccfbb23507b50165600106",
+      "task_id": "RW-03I-03A"
+    },
+    {
+      "report_sha256": "6f67192adcd81c058dcc729c3d1efeea445690517d25876e73a33098f24c4dfa",
+      "task_id": "RW-03I-03B"
+    },
+    {
+      "report_sha256": "e541e7ebbc0787cb0da771c92d4ff4b9f39a2b6408e077d62b6057254daaea0a",
+      "task_id": "RW-03I-03B-R02"
+    },
+    {
+      "report_sha256": "be77dd38fc5d0395b56bff6ac1ffe59acf3ab5c5ad5873c1c6feac49efa04f2d",
+      "task_id": "RW-03I-03C"
+    },
+    {
+      "report_sha256": "da55a232124922aaee0c989074ec2177a9fe7ec785fc9f75273b5865050e5597",
+      "task_id": "RW-03I-03D"
+    },
+    {
+      "report_sha256": "c649d62c4a75778bd3c45d5533037d9871bd2f31ac0de43142001ffdae1a62ed",
+      "task_id": "RW-03I-04A"
+    },
+    {
+      "report_sha256": "5ac49c5737d0d0c4471193e616362078ad1eb5cd1ffd3fb0a10991b9b2f58a16",
+      "task_id": "RW-03I-04B"
+    },
+    {
+      "report_sha256": "c7c7b5fe7c624bf025c3e44718de3015d8baf61c4540ad6ac809a4ceaf268543",
+      "task_id": "RW-03I-05A-01"
+    },
+    {
+      "report_sha256": "7548ef5279d6b604b904a7f49df564f00a3802e58299e1b1f2efb1999a568e73",
+      "task_id": "RW-03I-05A-02B"
+    },
+    {
+      "report_sha256": "aec04165fce5e3fbefee4a5f602553ec33f51b384f1dfdf219fefb16ad0fe744",
+      "task_id": "RW-03I-05A-02C"
+    },
+    {
+      "report_sha256": "eabde6308c5f4a983af3d7296f579dc1b55fa6d516590751232929f408a558ab",
+      "task_id": "RW-03I-05A-03A"
+    },
+    {
+      "report_sha256": "7ec89ab7d577e73cec1dba08fdba57a4a0dc2c741654e63fd66c6719c21c552a",
+      "task_id": "RW-03I-05A-03B"
+    },
+    {
+      "report_sha256": "ebc356e870bb93a3b5ee2d39130d8f3849bb8f3e5965b7d3111f0761907c4ed0",
+      "task_id": "RW-03I-05A-03C"
+    },
+    {
+      "report_sha256": "26506565f6e2544689b85e6636b90d7de2c0364a0fc98c7a21b449f212eae557",
+      "task_id": "RW-03I-05A-03C-R04"
+    },
+    {
+      "report_sha256": "552c50f9d5abee9fe75ba98720114e8d7f7a9033e8edc662a63360cad4efca0f",
+      "task_id": "RW-03I-05A-03D-01"
+    },
+    {
+      "report_sha256": "ac42a3e53de6c26e60baef761e0ede8e3224e2b7774fbe6682fe9e1211a547f9",
+      "task_id": "RW-03I-05A-03D-02"
+    },
+    {
+      "report_sha256": "5bd4063d5425b793d9a9695c81d98e0ecc81c059ab8892dfe4b52057c7eabb4b",
+      "task_id": "RW-03I-05A-03D-03A-R01"
+    },
+    {
+      "report_sha256": "98a3bc5cae10501454e8e7a2b30b0cf83cd711a51d18f5e93c2237001f44d3bb",
+      "task_id": "RW-03I-05A-03D-03B-01"
+    },
+    {
+      "report_sha256": "a1a617767abafa75298ed6eac497bcb46830da3d8651e3f5d06c7590d12ae260",
+      "task_id": "RW-03I-05A-03D-03B-01-R01"
+    },
+    {
+      "report_sha256": "bcca3aa05d5d3065dd3b0bde385cf517125185c7f0efea78ab225dca4a8bd407",
+      "task_id": "RW-03I-05A-03D-03B-02"
+    },
+    {
+      "report_sha256": "cb8a631cbef12cdb949e28a4a330cbd736118cde7e494fa454d96bf228a05c72",
+      "task_id": "RW-03I-05A-03D-04"
+    },
+    {
+      "report_sha256": "527b25555bc8d5a6e841e9d7c2b27c45f28f1e5f19f5a57023e3b07420bf80af",
+      "task_id": "RW-03I-05A-04A"
+    },
+    {
+      "report_sha256": "60699ab6e1854ca14e0093158aa487a9afa4c4898aaa1401ebdf74a08b48162f",
+      "task_id": "RW-03I-05A-04A-R02"
+    },
+    {
+      "report_sha256": "9c67c1130b339c078aadfa75a6a8c3efaf41c8e182700481fed967f583498ede",
+      "task_id": "RW-03I-05A-04B"
+    },
+    {
+      "report_sha256": "d78cf7db13999b8555d3ee94dedc3dcc9937f1299db28cb764cc545bbed15e0c",
+      "task_id": "RW-03I-05A-04C"
+    },
+    {
+      "report_sha256": "44d100069cdbe68d494e011a8abae07f59d82513a59f8683bf9fbca0595f0f2c",
+      "task_id": "RW-03I-05A-04D"
+    },
+    {
+      "report_sha256": "be1064408bf699330dd12e6602a609179e97f235921a36e38f2509d559c00d32",
+      "task_id": "RW-03I-05B-01"
+    },
+    {
+      "report_sha256": "43eb0ae9614e535ba614fa165991f6f66275f9bb2fec9a3c723b0558e549ce07",
+      "task_id": "RW-03I-05B-02-R02"
+    },
+    {
+      "report_sha256": "9821319938f74c7c64f171178c03fa1f87bdbcc361bf70207fab786ae29dba03",
+      "task_id": "RW-03I-05B-03"
+    },
+    {
+      "report_sha256": "92484d12aa664e0d25de6d9cae63d0e06a48bfd66a5c4d18bc70bf20c4a4e790",
+      "task_id": "RW-03I-05B-04A-02"
+    },
+    {
+      "report_sha256": "945ace2843ad297a1fe4251972ff3fcdff746af7beb583296eef3e2714cf404e",
+      "task_id": "RW-03I-05B-04B-01"
+    }
+  ],
+  "verification_limitation": "Report hashes identify preserved research evidence. They do not provide public access to private reports or independently establish scientific validity."
+}

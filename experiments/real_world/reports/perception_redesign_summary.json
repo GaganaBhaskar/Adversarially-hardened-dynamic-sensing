@@ -1,0 +1,114 @@
+{
+  "architecture_validation": {
+    "controlled_retraining_started": false,
+    "historical_macs": 128577536,
+    "historical_parameters": 961364,
+    "implementation_checks_passed": 62,
+    "implementation_publicly_released": false,
+    "interpretation": "Numerical, interface and resource validation does not establish improved trained perception or physical radiometric recovery.",
+    "mac_budget_passed": true,
+    "mac_increase_percent": 5.912522697588485,
+    "numerical_checks_passed": 160,
+    "parameter_budget_passed": true,
+    "parameter_increase_percent": 0.06657207883797867,
+    "redesigned_macs": 136179712,
+    "redesigned_parameters": 962004,
+    "synthetic_adc_transform_distinct_codes": 4096,
+    "synthetic_condition_pairs_validated": 28
+  },
+  "central_contribution": "Physics-informed closed-loop defensive sensing and adaptive sensor reconfiguration.",
+  "control_loop_performance": {
+    "interpretation": "Preliminary perception latency is distinct from closed-loop controller latency. The original control-loop target remains unmet.",
+    "p95_target_ms": 5.0,
+    "target_met": false
+  },
+  "dataset": {
+    "classes": [
+      "background",
+      "lane",
+      "car",
+      "pedestrian"
+    ],
+    "development_samples": 32,
+    "image_resolution": [
+      256,
+      256
+    ],
+    "independent_test_accessed": false,
+    "name": "Mapillary Vistas",
+    "radiometric_limitation": "Relative linear RGB image proxies, not calibrated physical radiance.",
+    "reserved_independent_test_samples": 64,
+    "training_samples": 512
+  },
+  "development_perception": {
+    "expanded_training": {
+      "foreground_miou_percent": 35.937824,
+      "pedestrian_iou_percent": 20.14116,
+      "pedestrian_recall_percent": 26.748971
+    },
+    "final_candidate_selected": false,
+    "historical_transfer_learning": {
+      "foreground_miou_percent": 32.446634,
+      "pedestrian_iou_percent": 16.364537,
+      "pedestrian_recall_percent": 37.768633
+    },
+    "interpretation": "Expanded training improved foreground mIoU and pedestrian IoU, but reduced pedestrian recall. Neither historical model satisfies the final perception acceptance objective.",
+    "original_foreground_miou_target_percent": 60.0,
+    "target_met": false
+  },
+  "diagnostic_outcome": {
+    "causal_attribution_complete": false,
+    "investigated_factors": [
+      "Sensor-domain conditioning",
+      "Activation distribution mismatch",
+      "Spatial information loss",
+      "Objective gradient allocation",
+      "Prediction intervention tradeoffs"
+    ],
+    "tested_interventions_accepted": false
+  },
+  "metric_provenance": {
+    "report_sha256": {
+      "RW-03I-03C": "be77dd38fc5d0395b56bff6ac1ffe59acf3ab5c5ad5873c1c6feac49efa04f2d",
+      "RW-03I-03D": "da55a232124922aaee0c989074ec2177a9fe7ec785fc9f75273b5865050e5597",
+      "RW-03I-04B": "5ac49c5737d0d0c4471193e616362078ad1eb5cd1ffd3fb0a10991b9b2f58a16",
+      "RW-03I-05A-03D-04": "cb8a631cbef12cdb949e28a4a330cbd736118cde7e494fa454d96bf228a05c72",
+      "RW-03I-05A-04D": "44d100069cdbe68d494e011a8abae07f59d82513a59f8683bf9fbca0595f0f2c",
+      "RW-03I-05B-01": "be1064408bf699330dd12e6602a609179e97f235921a36e38f2509d559c00d32",
+      "RW-03I-05B-02-R02": "43eb0ae9614e535ba614fa165991f6f66275f9bb2fec9a3c723b0558e549ce07",
+      "RW-03I-05B-03": "9821319938f74c7c64f171178c03fa1f87bdbcc361bf70207fab786ae29dba03"
+    },
+    "review_archive_sha256": "28a03bbd4f64e3d0708866cad00d0d5350d11dc2e0b446ca01ca511cbc5a19fe",
+    "review_report_sha256": "8f28f1b7b5d1c95098fee85bfdb4ede6f3b4baf7e86396c661437a2139fb040a"
+  },
+  "preliminary_cpu_perception_latency_ms": {
+    "R0": {
+      "median": 22.4259,
+      "p95": 23.9338
+    },
+    "R1": {
+      "median": 23.2114,
+      "p95": 24.5081
+    },
+    "R2": {
+      "median": 25.8446,
+      "p95": 27.6063
+    },
+    "R3": {
+      "median": 25.7467,
+      "p95": 28.6754
+    }
+  },
+  "project": "Adversarially-Hardened Dynamic Sensing",
+  "research_phase": "Real-world image-based evaluation",
+  "research_status": {
+    "actual_l2s_integration_verified": false,
+    "embedded_hardware_validation_completed": false,
+    "final_model_frozen": false,
+    "last_accepted_scientific_task": "RW-03I-05B-03",
+    "next_scientific_task": "RW-03I-05C-01",
+    "next_scientific_task_title": "Controlled Retraining Protocol",
+    "physical_camera_validation_completed": false,
+    "synthetic_benchmark_frozen": true
+  }
+}

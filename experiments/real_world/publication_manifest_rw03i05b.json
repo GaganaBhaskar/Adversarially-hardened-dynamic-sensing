@@ -1,0 +1,39 @@
+{
+  "additional_aggregate_checks_passed": 27,
+  "architecture_source_files_published": 0,
+  "files": {
+    "experiments/real_world/README.md": {
+      "operation": "update",
+      "sha256": "2cfe29144a131f949993db6640ec02f59b8ebdca593e620a4b88c77bcdc1be16",
+      "size_bytes": 6104
+    },
+    "experiments/real_world/RESEARCH_PROGRESS.md": {
+      "operation": "update",
+      "sha256": "df1e806174833eda69662eaa9deb1414f189c75f3cd157e42c9b2a6daebcf875",
+      "size_bytes": 3614
+    },
+    "experiments/real_world/reports/perception_redesign_summary.json": {
+      "operation": "add",
+      "sha256": "0742c6fabd656bcf2df0d112018e0d9152e34e75e5f6d33e8669348f2b840e1e",
+      "size_bytes": 4415
+    },
+    "experiments/real_world/reports/research_evidence_index.json": {
+      "operation": "add",
+      "sha256": "6c35faa864b08c0dbf7c988277adf2e07e71217f60dc131bfdfde9827f9236fb",
+      "size_bytes": 4822
+    }
+  },
+  "final_documentation_regenerated": true,
+  "historical_publication_review": {
+    "automated_privacy_findings": 0,
+    "numeric_claims_matched": 21,
+    "scientific_reports_verified": 31
+  },
+  "independent_test_accessed": false,
+  "intellectual_property_legal_review_completed": false,
+  "publication_scope": "documentation_only",
+  "repository_base_commit": "be14f0cc4712461f22d67a79a67f2bec7ab1c6fe",
+  "review_archive_sha256": "28a03bbd4f64e3d0708866cad00d0d5350d11dc2e0b446ca01ca511cbc5a19fe",
+  "review_report_sha256": "8f28f1b7b5d1c95098fee85bfdb4ede6f3b4baf7e86396c661437a2139fb040a",
+  "task_id": "RW-03I-05B-04C-03"
+}
