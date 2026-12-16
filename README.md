@@ -11,6 +11,8 @@ AHDS investigates how adaptive smart sensors can detect abnormal physical-layer 
 
 **Status:** Seven-module synthetic prototype completed, evaluated, documented and frozen. [Frozen release: v1.0.0-synthetic](https://github.com/GaganaBhaskar/Adversarially-hardened-dynamic-sensing/tree/v1.0.0-synthetic).
 
+Current extension: real-image development evidence is reconciled below; RAW validation is prepared but not executed. Physical camera calibration and embedded deployment remain incomplete. See [the approved roadmap](docs/RESEARCH_ROADMAP.md).
+
 ## 1. Research Motivation
 
 Conventional adaptive sensing adjusts exposure, gain and spatial sampling to improve measurement quality and efficiency. Optical disturbances can corrupt both current measurements and subsequent acquisition decisions. AHDS investigates intervention directly within the sensing feedback loop rather than relying solely on downstream image processing.
@@ -53,12 +55,12 @@ Modules 3, 4 and 5 form the central feedback system with Module 2. This is a con
 
 ## 5. Implementation Status
 
-All seven modules are implemented; final repository validation recorded 208 passing regression tests.
+All seven modules are implemented; historical final repository validation recorded 208 passing regression tests. Those tests were not rerun for PUB-01A.
 
 | Module | Component | Implemented capabilities |
 |---|---|---|
 | M1 | Scene and Optical Environment | Procedural scenes, illumination conditions, localized and distributed optical disturbances, temporal pulses and benign changes |
-| M2 | Physics-Informed Sensor Simulator | Exposure-dependent photoelectrons, shot/read noise, dark current, full-well saturation, gain and ADC quantization |
+| M2 | Physics-Informed Sensor Simulator | Exposure-dependent photoelectrons, shot/read noise, full-well saturation, gain and ADC quantization |
 | M3 | Dynamic Sensing Controller | Exposure and gain control, saturation feedback, ROI allocation and sparse background sampling |
 | M4 | Physical-Layer Anomaly Detection | Saturation, robust temporal compensation, evidence fusion, disturbance assessment and state tracking; P1 separable pooling |
 | M5 | Defensive Reconfiguration Controller | Reactive, probed and state-aware exposure control, exposure-aware observation, disturbance memory and defensive reconfiguration |
@@ -220,7 +222,7 @@ See [Module 5 experiments](experiments/module5/) and [Module 6 recovery material
 
 - Release: `v1.0.0-synthetic`
 - Commit: `6c2afbc810cedfa4a0c95059fea34e4655a8b0a5`
-- Perception checkpoint: Epoch 38, [best_model.pt](results/module6/model_training/best_model.pt)
+- Perception checkpoint: Epoch 38, checkpoint retained in the frozen historical archive (not included in this publication delta)
 - Model SHA256: `5a4d3736aef265bce70dc540cad07a83e4c4555244c2185806478507cdce257f`
 - Selected detector: [P1 separable pooling](src/ahds/module4_anomaly_detection/saturation_detector.py)
 - Detector SHA256: `b7afdb006f3dda66f39cbef7142aec92ca141015d6e465279595e564c9525b80`
@@ -258,9 +260,34 @@ The complete research archive is preserved separately. GitHub contains selected 
 
 **Seven-module synthetic research prototype: Completed.** The frozen synthetic benchmark is preserved independently of subsequent research development.
 
+
+## Current research evidence and expanded roadmap (PUB-01A)
+
+The seven-module architecture and `v1.0.0-synthetic` remain unchanged. Subsequent real-image work uses simulated sensor observations; physical camera calibration is incomplete and embedded hardware deployment is pending. Comprehensive originality relative to literature has not been established. The 5 ms CPU control-loop target remains unmet.
+
+| Historical development stage | Foreground mIoU |
+|---|---:|
+| Frozen synthetic model on real-image development data | 4.0521% |
+| Initial real-image fine-tuning | 15.7298% |
+| Optimized lightweight model | 18.5283% |
+| Sensor-aware transfer learning | 32.446634% |
+| Expanded training | 35.937824% |
+
+The expanded result remains below the 60% objective. Pedestrian recall fell from 37.768633% to 26.748971%, despite pedestrian IoU improving from 16.364537% to 20.141160%. Accepted redesign implementation/numerical checks do not establish final candidate acceptance. These are historical development records, not independent evaluation or experiments rerun for publication. Sources: [development progress](experiments/real_world/reports/development_progress.csv) and [reviewed aggregate evidence](results/publication/pub_01a_v1/).
+
+PHY-VAL-01A provides a scene-separated SIDD training-instance protocol and NumPy pilot. Real RAW acquisition and validation have not run; no calibrated simulator is substituted. Module 2 has no implemented dark-current term or Bayer model. The pilot compares normalized noise statistics and cannot identify full-well capacity, conversion gain or ADC resolution from normalized data alone.
+
+- [Approved research roadmap](docs/RESEARCH_ROADMAP.md)
+- [Scientific limitations](docs/SCIENTIFIC_LIMITATIONS.md)
+- [Research questions](docs/RESEARCH_QUESTIONS.md)
+- [RAW validation protocol](research/raw_sensor/VALIDATION_PROTOCOL.md) and [pilot instructions](research/raw_sensor/PILOT_INSTRUCTIONS.md)
+- [Embedded feasibility and deployment plan](research/embedded/RESEARCH_PLAN.md)
+
+Current R0–R3 scientific controls remain unchanged. Independent evaluation remains reserved. Publication includes reviewed source, documentation and aggregate results; private datasets, weights, credentials, reserved-test information and unpublished redesign details are excluded from this change set.
+
 ## 16. Author
 
-**Gagana Bhaskar** — Electronics and Communication Engineering.
+**Gagana Bhaskar** â€” Electronics and Communication Engineering.
 
 [GitHub profile](https://github.com/GaganaBhaskar)
 

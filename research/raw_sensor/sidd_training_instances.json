@@ -1,0 +1,86 @@
+{
+  "version": "PHY-VAL-01A-v1",
+  "source": "https://abdokamel.github.io/sidd/dataset.html",
+  "instances": [
+    {
+      "instance": "0008_001_S6_00100_00100_5500_N",
+      "role": "calibration",
+      "noisy_raw_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0008_001_S6_00100_00100_5500_N/0008_NOISY_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/bbe9dc3f-643f-4c35-8332-633ea1acae17"
+      ],
+      "gt_raw_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0008_001_S6_00100_00100_5500_N/0008_GT_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/557f66a8-6080-4788-89ca-1458175c1703"
+      ],
+      "metadata_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0008_001_S6_00100_00100_5500_N/0008_METADATA_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/0c862857-b6e9-4727-b247-158a69f99754"
+      ]
+    },
+    {
+      "instance": "0014_001_S6_03200_01250_3200_N",
+      "role": "calibration",
+      "noisy_raw_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0014_001_S6_03200_01250_3200_N/0014_NOISY_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/de8b41e5-f5b9-4703-906b-7a699eb80386"
+      ],
+      "gt_raw_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0014_001_S6_03200_01250_3200_N/0014_GT_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/ba7e0d9e-624a-4d5c-9c3c-5479ef4fa5df"
+      ],
+      "metadata_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0014_001_S6_03200_01250_3200_N/0014_METADATA_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/58e6c90b-7c64-4022-ac70-603555570d71"
+      ]
+    },
+    {
+      "instance": "0051_002_S6_00100_00060_5500_N",
+      "role": "calibration",
+      "noisy_raw_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0051_002_S6_00100_00060_5500_N/0051_NOISY_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/c104da5e-63ff-44c2-8efa-6eba0265af12"
+      ],
+      "gt_raw_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0051_002_S6_00100_00060_5500_N/0051_GT_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/b3d2317f-40a9-46ef-8fd7-81157e96a3be"
+      ],
+      "metadata_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0051_002_S6_00100_00060_5500_N/0051_METADATA_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/96c0c077-cae5-4b64-aeec-08daa0a30a65"
+      ]
+    },
+    {
+      "instance": "0060_003_S6_00100_00100_4400_L",
+      "role": "validation",
+      "noisy_raw_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0060_003_S6_00100_00100_4400_L/0060_NOISY_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/ea622451-cf9d-450e-8076-b5787137a37c"
+      ],
+      "gt_raw_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0060_003_S6_00100_00100_4400_L/0060_GT_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/2b80bfd4-7750-488f-996d-466d516d8c6d"
+      ],
+      "metadata_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0060_003_S6_00100_00100_4400_L/0060_METADATA_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/e9f96757-db6f-4b63-901c-31353267fd95"
+      ]
+    },
+    {
+      "instance": "0062_003_S6_03200_02500_4400_L",
+      "role": "validation",
+      "noisy_raw_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0062_003_S6_03200_02500_4400_L/0062_NOISY_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/ecf6f162-be5d-4a0f-a019-a72d68af6f65"
+      ],
+      "gt_raw_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0062_003_S6_03200_02500_4400_L/0062_GT_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/bc5ba735-6952-456f-818e-010abd05abe1"
+      ],
+      "metadata_urls": [
+        "http://130.63.97.225/share/SIDD_Full/0062_003_S6_03200_02500_4400_L/0062_METADATA_RAW.zip",
+        "https://competitions.codalab.org/my/datasets/download/02e2e80d-4d79-498e-81f0-e3c20032ee33"
+      ]
+    }
+  ]
+}

@@ -37,7 +37,6 @@
     "independent_test_accessed": false,
     "name": "Mapillary Vistas",
     "radiometric_limitation": "Relative linear RGB image proxies, not calibrated physical radiance.",
-    "reserved_independent_test_samples": 64,
     "training_samples": 512
   },
   "development_perception": {

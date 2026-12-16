@@ -1,0 +1,42 @@
+{
+  "evidence_status": "historical recorded development evidence; not rerun for PUB-01A",
+  "development_perception": {
+    "expanded_training": {
+      "foreground_miou_percent": 35.937824,
+      "pedestrian_iou_percent": 20.14116,
+      "pedestrian_recall_percent": 26.748971
+    },
+    "final_candidate_selected": false,
+    "historical_transfer_learning": {
+      "foreground_miou_percent": 32.446634,
+      "pedestrian_iou_percent": 16.364537,
+      "pedestrian_recall_percent": 37.768633
+    },
+    "interpretation": "Expanded training improved foreground mIoU and pedestrian IoU, but reduced pedestrian recall. Neither historical model satisfies the final perception acceptance objective.",
+    "original_foreground_miou_target_percent": 60.0,
+    "target_met": false
+  },
+  "architecture_validation": {
+    "historical_macs": 128577536,
+    "historical_parameters": 961364,
+    "implementation_checks_passed": 62,
+    "interpretation": "Numerical, interface and resource validation does not establish improved trained perception or physical radiometric recovery.",
+    "numerical_checks_passed": 160,
+    "redesigned_macs": 136179712,
+    "redesigned_parameters": 962004
+  },
+  "physical_camera_validation_completed": false,
+  "embedded_hardware_validation_completed": false,
+  "control_loop_p95_target_ms": 5,
+  "control_loop_target_met": false,
+  "provenance": {
+    "RW-03I-03C": "be77dd38fc5d0395b56bff6ac1ffe59acf3ab5c5ad5873c1c6feac49efa04f2d",
+    "RW-03I-03D": "da55a232124922aaee0c989074ec2177a9fe7ec785fc9f75273b5865050e5597",
+    "RW-03I-04B": "5ac49c5737d0d0c4471193e616362078ad1eb5cd1ffd3fb0a10991b9b2f58a16",
+    "RW-03I-05A-03D-04": "cb8a631cbef12cdb949e28a4a330cbd736118cde7e494fa454d96bf228a05c72",
+    "RW-03I-05A-04D": "44d100069cdbe68d494e011a8abae07f59d82513a59f8683bf9fbca0595f0f2c",
+    "RW-03I-05B-01": "be1064408bf699330dd12e6602a609179e97f235921a36e38f2509d559c00d32",
+    "RW-03I-05B-02-R02": "43eb0ae9614e535ba614fa165991f6f66275f9bb2fec9a3c723b0558e549ce07",
+    "RW-03I-05B-03": "9821319938f74c7c64f171178c03fa1f87bdbcc361bf70207fab786ae29dba03"
+  }
+}
