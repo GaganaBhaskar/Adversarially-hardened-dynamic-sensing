@@ -1,0 +1,199 @@
+{
+  "camera_counter": 10516,
+  "crop_origin": [
+    0,
+    0
+  ],
+  "crop_shape": [
+    512,
+    512
+  ],
+  "decoder_metadata": {
+    "black": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "color_desc": "RGBG",
+    "iso_speed": 0.0,
+    "iso_unavailable_zero": true,
+    "native_decode_agreement": true,
+    "phase_indices": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "shutter": 0.009999999776482582,
+    "white": [
+      1023.0,
+      1023.0,
+      1023.0,
+      1023.0
+    ]
+  },
+  "direct_phase_check": "EXACT",
+  "dn_roundtrip": "EXACT",
+  "dng_metadata": {
+    "active_area": [
+      0,
+      0,
+      3000,
+      5328
+    ],
+    "black_phase_rationals": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "cfa": "GRBG",
+    "default_crop_origin": [
+      8,
+      8
+    ],
+    "exposure_seconds": "1/100",
+    "iso": 100,
+    "model": "SM-G925I",
+    "noise_profile_embedded_not_fitted": [
+      0.0004794565,
+      0.0,
+      0.0004794565,
+      0.0,
+      0.0004794565,
+      0.0
+    ],
+    "white_phase_rationals": [
+      "1023",
+      "1023",
+      "1023",
+      "1023"
+    ]
+  },
+  "evidence_origin": "Free Kaggle CPU scientific execution; private archive independently read back. Public report is an aggregate-only extract.",
+  "float32_max_abs_rounding": 2.965666101584219e-08,
+  "independent_test_access": 0,
+  "instance": "0008",
+  "metadata_verified": true,
+  "native_dn_opcode_policy": {
+    "mode": "native pre-opcode mosaic; no spatial gain correction; no physical-radiance claim",
+    "records": [
+      {
+        "applied": false,
+        "flags": 1,
+        "id": 9,
+        "payload_bytes": 80,
+        "payload_sha256": "bbb48fc39bfc51441bd71af0911ac1b2a6a12de5280a95c27e7f3ab1a021e481",
+        "tag": "OpcodeList2",
+        "version_hex": "01030000"
+      },
+      {
+        "applied": false,
+        "flags": 1,
+        "id": 9,
+        "payload_bytes": 80,
+        "payload_sha256": "b5f78e56e55adf199297d38862a1a863b5162a75bb38b7618da4c806b70e364e",
+        "tag": "OpcodeList2",
+        "version_hex": "01030000"
+      },
+      {
+        "applied": false,
+        "flags": 1,
+        "id": 9,
+        "payload_bytes": 80,
+        "payload_sha256": "89b49968e0ddffaa4113b067b9536a95192a8bd462139fc527575653c0484f2b",
+        "tag": "OpcodeList2",
+        "version_hex": "01030000"
+      },
+      {
+        "applied": false,
+        "flags": 1,
+        "id": 9,
+        "payload_bytes": 80,
+        "payload_sha256": "884d7201f33aeeee60bce76c9f918cd0ee3f6385ac0e9d7420ba485f10256e05",
+        "tag": "OpcodeList2",
+        "version_hex": "01030000"
+      }
+    ]
+  },
+  "noise_fit_performed": false,
+  "normalization_max": 0.8983381986618042,
+  "normalization_min": 0.006842619739472866,
+  "normalized_pixels": 262144,
+  "optimizer_updates": 0,
+  "ordinal": 1,
+  "phase_statistics": [
+    {
+      "at_black": 0,
+      "at_or_above_white": 0,
+      "below_black": 0,
+      "col": 0,
+      "color": "G",
+      "count": 65536,
+      "max_dn": 907,
+      "mean_dn": 577.2539215087891,
+      "min_dn": 25,
+      "phase_index": 1,
+      "row": 0
+    },
+    {
+      "at_black": 0,
+      "at_or_above_white": 0,
+      "below_black": 0,
+      "col": 1,
+      "color": "R",
+      "count": 65536,
+      "max_dn": 516,
+      "mean_dn": 254.43707275390625,
+      "min_dn": 7,
+      "phase_index": 0,
+      "row": 0
+    },
+    {
+      "at_black": 0,
+      "at_or_above_white": 0,
+      "below_black": 0,
+      "col": 0,
+      "color": "B",
+      "count": 65536,
+      "max_dn": 579,
+      "mean_dn": 356.8059997558594,
+      "min_dn": 12,
+      "phase_index": 2,
+      "row": 1
+    },
+    {
+      "at_black": 0,
+      "at_or_above_white": 0,
+      "below_black": 0,
+      "col": 1,
+      "color": "G",
+      "count": 65536,
+      "max_dn": 919,
+      "mean_dn": 582.8351593017578,
+      "min_dn": 20,
+      "phase_index": 3,
+      "row": 1
+    }
+  ],
+  "role": "calibration_observation",
+  "sample_admission": "NORMALIZATION_ACCEPTED_NOT_NOISE_FIT",
+  "source_revision": "6d0169e354f11ce3d98c1ffa214f9acf9d373155",
+  "source_sha256": "046fa3dce0bc8f7872abcb66739991c4bb4e249f2d4ab584f0a5b892449d6c8f",
+  "source_sha256_readback": "046fa3dce0bc8f7872abcb66739991c4bb4e249f2d4ab584f0a5b892449d6c8f",
+  "split_sha256": "1c40733bbd9bc17131de93e059f2ab32d4d155c9bb1fb69868014c438f90188a",
+  "status": "PASS_FIRST_REAL_NORMALIZATION",
+  "task": "PHY-VAL-01C-02R01",
+  "validation_frames_accessed": 0,
+  "versions": {
+    "ExifRead": "3.5.1",
+    "numpy": "2.1.3",
+    "rawpy": "0.28.0",
+    "tifffile": "2026.10.15"
+  }
+}

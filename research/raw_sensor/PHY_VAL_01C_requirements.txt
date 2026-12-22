@@ -1,0 +1,4 @@
+numpy==2.1.3
+rawpy==0.28.0
+ExifRead==3.5.1
+tifffile==2026.10.15
