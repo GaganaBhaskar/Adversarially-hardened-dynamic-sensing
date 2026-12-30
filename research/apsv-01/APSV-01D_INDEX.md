@@ -1,6 +1,6 @@
 # APSV-01D — Observability-informed defensive reconfiguration
 
-**Current state:** APSV-01D-PREFLIGHT-01 complete. The APSV-01D-01 online observation-only estimator is implemented and 12 estimator, 5 A0 wrapper/comparator, and 3 clean-limit characterization unit tests pass. A0 full replay parity workflow is queued. Clean-reference and recovery limits have been characterized provisionally from archived M5 S4 evidence; A1-A3 remain locked and the controlled ablation has NOT started.
+**Current state:** APSV-01D-PREFLIGHT-01 complete. The APSV-01D-01 online observation-only estimator is implemented and 12 estimator, 5 A0 wrapper/comparator, and 3 clean-limit characterization unit tests pass. The A0 full-replay parity workflow is queued; parity is not yet verified. Clean-reference and recovery limits have been characterized provisionally from archived M5 S4 evidence. A1–A3 remain locked and the controlled ablation has NOT started.
 
 ## Preflight and implementation artifacts
 
@@ -16,7 +16,9 @@
 - `experiments/apsv_01/apsv_robustness_harness.py` — additive A0 wrapper; direct M5 S4 delegation.
 - `tests/test_apsv_a0_parity.py` — A0 unit tests and opt-in R17/R18/R20 seed-42 replay parity gate.
 - `docs/research/apsv-01/APSV-01D-01_E02_A0_HARNESS_REPORT.md` — A0 wrapper and parity comparator evidence.
-- `experiments/apsv_01/characterize_m5_clean_recovery_limits.py` — deterministic characterization of clean-reference and archived S4 recovery limits.\n- `tests/test_apsv_clean_limit_characterization.py` — clean negative-control, recovery trajectory and missing-metric unit tests.\n- `docs/research/apsv-01/APSV-01D-01_E03_CLEAN_LIMIT_CHARACTERIZATION.md` — provisional calibration and recovery-limit report.
+- `experiments/apsv_01/characterize_m5_clean_recovery_limits.py` — deterministic characterization of clean-reference and archived S4 recovery limits.
+- `tests/test_apsv_clean_limit_characterization.py` — clean negative-control, recovery trajectory and missing-metric unit tests.
+- `docs/research/apsv-01/APSV-01D-01_E03_CLEAN_LIMIT_CHARACTERIZATION.md` — provisional calibration and recovery-limit report.
 - `.github/workflows/apsv-a0-parity.yml` — branch-scoped CPU A0 parity and clean-limit characterization workflow.
 - `tests/test_apsv_online_observability.py` — 12 targeted tests.
 - `experiments/apsv_01/run_m5_observability_alignment.py`
@@ -35,4 +37,4 @@ The preflight and unit tests are diagnostic/software evidence only. Observabilit
 
 ## Next action
 
-Monitor the A0 parity workflow and clean-limit characterization step. After A0 parity passes, freeze the provisional limits and complete the controller information-boundary audit before A1.
+Monitor the A0 parity workflow and clean-limit characterization step. After all three A0 scenario replays and the characterization script pass, freeze the provisional limits and complete the controller information-boundary audit before A1. Do not unlock A1–A3 before those gates are accepted.
