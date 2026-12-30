@@ -1,6 +1,6 @@
 # APSV-01D-01 / E04 — Controller information-boundary audit
 
-**Status:** PRELIMINARY STATIC AUDIT COMPLETE; A0 parity and the E03 archive-characterization CI step remain queued. No M5 source or controller was modified. A1–A3 remain locked.  
+**Status:** PRELIMINARY STATIC AUDIT COMPLETE; A0 parity, E03 archive characterization, and E04 static-boundary CI remain queued. No M5 source or controller was modified. A1–A3 remain locked.  
 **Audited branch head:** `23de0d9ad09e1a29d6808b2da14a3aba8938e5b9`  
 **Method:** Read-only source/call-path inspection plus static regression tests. This is not a runtime trace, physical-camera validation, or proof against every possible future integration path.
 
@@ -77,5 +77,5 @@ The M2 simulator is a simplified linear RGB model: no Bayer CFA, spectral respon
 - **Preliminary static boundary result:** no direct ground-truth feedback path was found in the inspected A0/M5 S4 call graph.
 - **Open issue 1:** specify how a trusted clean startup is established and how scene stability/benignity is qualified.
 - **Open issue 2:** reconcile the no-noise startup condition in the fairness contract with the noise-enabled startup used by the multi-scenario robustness trials.
-- **Still pending:** A0 parity and E03 full-archive characterization CI; both previously observed workflow runs remained queued.
+- **Still pending:** A0 parity, E03 full-archive characterization, and E04 static-boundary CI. Five workflow runs (`52804860056`, `52806722915`, `52810101840`, `52810309396`, `52810980953`) were queued at last check; latest run `52810980953` includes the E04 tests and E03 characterization step.
 - **No unlock:** A1–A3 remain locked. Do not modify M5, integrate the APSV estimator, start the controlled ablation, train M6, access the independent test partition, or claim physical-camera validation until the existing gates and these startup assumptions are resolved.
