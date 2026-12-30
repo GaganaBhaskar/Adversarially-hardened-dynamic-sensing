@@ -1,9 +1,12 @@
 {
   "task_id": "APSV-01D",
   "preflight_id": "APSV-01D-PREFLIGHT-01",
-  "status": "PREFLIGHT_COMPLETE_CONTROLLED_ABLATION_PENDING",
+  "status": "PREFLIGHT_COMPLETE_IMPLEMENTATION_IN_PROGRESS_CONTROLLED_ABLATION_PENDING",
   "source_branch": "research/apsv-01a-active-physical-self-verification",
-  "source_branch_head_at_analysis": "d116d3de10a9dab8d44494851987b39f83d294cd",
+  "source_branch_head_before_e01": "327a6c9d81cc8885346fc212000fbd718374fdc2",
+  "source_branch_head_at_analysis": "52102ec7aecfbe04d04e8ef5624ebce3ee569daa",
+  "estimator_implementation_commit": "82fe725b5e28dc64e07e7bcf1585c3823876ae98",
+  "estimator_test_commit": "52102ec7aecfbe04d04e8ef5624ebce3ee569daa",
   "source_trial_count": 9,
   "source_scenario_families": ["R17", "R18", "R20"],
   "source_seeds": [42, 123, 2026],
@@ -14,7 +17,15 @@
   "sampled_pixels_per_frame": 16384,
   "trial_cluster_bootstrap_replicates": 2000,
   "python_parity_crosschecks": 2,
-  "targeted_tests_passed": 43,
+  "preflight_targeted_tests_passed": 43,
+  "online_estimator_targeted_tests_passed": 12,
+  "online_estimator_source_git_blob_sha": "0e7c597170edbba6cfeeeff1882cfb193bd86526",
+  "online_estimator_test_git_blob_sha": "98802a7e6561de39d3192f742f8a382124077809",
+  "online_estimator_status": "IMPLEMENTED_UNIT_TESTED",
+  "online_estimator_uses_only_permitted_sensor_fields": true,
+  "online_estimator_marks_clipped_top_code_and_below_floor_pixels_indeterminate": true,
+  "online_estimator_thresholds_calibrated": false,
+  "offline_observability_analyzer_runtime_use": false,
   "full_python_reproduction_executed": false,
   "m5_rerun": false,
   "m5_controller_modified": false,
@@ -22,8 +33,12 @@
   "independent_test_accessed": false,
   "physical_camera_validation": false,
   "controlled_ablation_started": false,
-  "apsv_01d_01_status": "DESIGN_DRAFT_NOT_EXECUTED",
-  "apsv_01d_01_arms": ["A0: frozen M5 S4 DADRC", "A1: DADRC plus A-B-A probe consistency", "A2: DADRC plus online observability components", "A3: DADRC plus both APSV signals"],
-  "offline_observability_analyzer_runtime_use": false,
-  "next_action": "Implement an online observability estimator from permitted sensor outputs, build an additive APSVRobustnessHarness, verify A0 parity with archived M5 S4, freeze clean-only non-inferiority/recovery limits, then run one-seed smoke tests before the paired three-seed ablation."
+  "apsv_01d_01_status": "ONLINE_ESTIMATOR_IMPLEMENTED_UNIT_TESTED_HARNESS_AND_A0_PARITY_PENDING",
+  "apsv_01d_01_arms": [
+    "A0: frozen M5 S4 DADRC",
+    "A1: DADRC plus A-B-A probe consistency",
+    "A2: DADRC plus online observability components",
+    "A3: DADRC plus both APSV signals"
+  ],
+  "next_action": "Implement additive APSVRobustnessHarness and A0 parity test against archived M5 S4. Audit the controller information boundary and freeze clean-only non-inferiority/recovery limits before any one-seed smoke test or paired three-seed ablation."
 }
