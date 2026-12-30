@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
     "docs/module5/five_strategy_fairness_contract.json",
+    "docs/research/apsv-01/APSV-01D-01_STARTUP_REFERENCE_CONTRACT.json",
     "experiments/module5/five_strategy_closed_loop.py",
     "experiments/module5/robustness_harness.py",
     "experiments/apsv_01/apsv_robustness_harness.py",
@@ -109,13 +110,23 @@ def test_evaluation_oracles_are_captured_after_the_controller_command():
     assert "data.event_active" in source and "data.disturbance_active" in source
 
 
-def test_trusted_startup_and_noise_scope_difference_are_explicit():
-    contract = json.loads(read("docs/module5/five_strategy_fairness_contract.json"))
-    init = contract["controller_information_boundary"]["S4_initialization"]
+def test_trusted_startup_and_noise_scope_are_explicitly_separated():
+    base = json.loads(read("docs/module5/five_strategy_fairness_contract.json"))
+    init = base["controller_information_boundary"]["S4_initialization"]
     assert init["trusted_clean_startup"] is True
     assert init["sensor_noise_enabled"] is False
+    scoped = json.loads(read("docs/research/apsv-01/APSV-01D-01_STARTUP_REFERENCE_CONTRACT.json"))
+    assert scoped["startup_capture"]["noise_policy"] == "scenario_spec.noise_enabled"
+    assert scoped["startup_capture"]["all_archived_trials_noise_enabled"] is True
+    assert scoped["startup_capture"]["archived_trial_count"] == 9
+    trust = scoped["trusted_startup_precondition"]
+    assert trust["required"] is True
+    assert trust["controller_self_verifies_scene_benignity"] is False
+    assert trust["temporal_stability_check_implemented"] is False
     harness = read("experiments/module5/robustness_harness.py")
     assert 'self.noise_enabled = bool(spec["noise_enabled"])' in harness
     assert "add_noise=self.noise_enabled" in harness
-    trial = json.loads(read("results/module5/multi_scenario_robustness/trials/R17_seed_42.json"))
-    assert trial["scenario_spec"]["noise_enabled"] is True
+    trial_ids = [f"{scenario}_seed_{seed}" for scenario in ("R17", "R18", "R20") for seed in (42, 123, 2026)]
+    for trial_id in trial_ids:
+        trial = json.loads(read(f"results/module5/multi_scenario_robustness/trials/{trial_id}.json"))
+        assert trial["scenario_spec"]["noise_enabled"] is True
