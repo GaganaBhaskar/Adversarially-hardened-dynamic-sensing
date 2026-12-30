@@ -129,5 +129,9 @@ def test_a0_matches_archived_m5_s4_trajectory(trial_id):
         trial_seed=archived["seed"],
     )
     actual = harness.run_a0()
-    report = harness.verify_a0_parity(actual, archived)
+    report = harness.compare_a0_to_archived_m5_s4(actual, archived)
+    output_dir = root / "results" / "apsv_01d" / "a0_parity"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report_path = output_dir / f"{trial_id}.json"
+    report_path.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
     assert report["passed"] is True
