@@ -1,7 +1,7 @@
 # APSV-01D-01 / E03 — Clean-reference and recovery-limit characterization
 
-**Status:** Baseline characterization computed from archived M5 evidence; candidate limits remain PROVISIONAL pending A0 parity. The branch-scoped A0 CI run is queued.  
-**A0 parity workflow run:** `52804860056` (queued at this checkpoint)
+**Status:** Baseline characterization computed from archived M5 evidence; candidate limits remain PROVISIONAL pending A0 parity. Both branch-scoped CI runs are queued and neither has started.  
+**A0 parity workflow runs:** `52804860056` (initial parity workflow) and `52806722915` (updated workflow including this characterization script and tests).
 
 ## Evidence and method
 
