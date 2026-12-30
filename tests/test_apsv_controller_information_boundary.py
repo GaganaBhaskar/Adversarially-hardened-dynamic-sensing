@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
     "docs/module5/five_strategy_fairness_contract.json",
     "docs/research/apsv-01/APSV-01D-01_STARTUP_REFERENCE_CONTRACT.json",
+    "docs/research/apsv-01/APSV-01D-01_E05_STARTUP_REFERENCE_PROTOCOL.md",
     "experiments/module5/five_strategy_closed_loop.py",
     "experiments/module5/robustness_harness.py",
     "experiments/apsv_01/apsv_robustness_harness.py",
