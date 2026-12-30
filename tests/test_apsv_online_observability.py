@@ -161,3 +161,24 @@ def test_full_well_saturation_is_indeterminate_even_below_adc_top_code():
     output = OnlineObservabilityEstimator().estimate(permitted, config, include_maps=True)
     assert torch.all(output["class_map"] == ONLINE_INDETERMINATE)
     assert output["summary"]["valid_fraction"] == 0.0
+
+
+
+def test_radiance_proxy_is_invariant_for_same_scene_across_sensor_settings():
+    estimator = OnlineObservabilityEstimator()
+    scene = torch.full((3, 16, 16), 2.0, dtype=torch.float32)
+    configs = [
+        SensorConfig(exposure_ms=10.0, gain=1.0, electrons_per_unit_ms=100.0),
+        SensorConfig(exposure_ms=20.0, gain=2.0, electrons_per_unit_ms=100.0),
+        SensorConfig(exposure_ms=10.0, gain=1.0, electrons_per_unit_ms=200.0),
+    ]
+    estimates = []
+    for config in configs:
+        result = simulate_sensor(scene, config, add_noise=False)
+        permitted = {
+            "normalized_output": result["normalized_output"],
+            "saturated": result["saturated"],
+            "adc_clipped": result["adc_clipped"],
+        }
+        estimates.append(estimator.estimate(permitted, config)["summary"]["mean_radiance_proxy"])
+    assert estimates == pytest.approx([2.0, 2.0, 2.0], abs=1e-3)
