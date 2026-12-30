@@ -55,7 +55,7 @@
     "A3: DADRC plus both APSV signals"
   ],
   "next_action": "Run the opt-in R17/R18/R20 seed-42 A0 parity replay in the complete AHDS environment. Do not unlock A1-A3 until all three pass and clean-only non-inferiority/recovery limits are frozen.",
-  "a0_harness_implementation_commit": "c811859f1047ce549eb5a11555aa74bedd8630f0",
+  "a0_harness_implementation_commit": "c4a01587a20bc459ae193618363486eb6ff1d2fb",
   "a0_parity_test_commit": "cbc8a005eb2fb58d3eb0d414ecfbeca7c927aea8",
   "a0_harness_git_blob_sha": "0ece6b96825cabce8a0dd2ebf93144f1409b2b8d",
   "a0_test_git_blob_sha": "3ba09d18e956cc9a21a9754f3ba80db988734e6c",
@@ -72,5 +72,6 @@
   "a1_a2_a3_status": "LOCKED_PENDING_A0_PARITY_AND_CLEAN_ONLY_LIMITS",
   "a1_a2_a3_implemented": false,
   "a0_parity_comparison_scope": "All saved S4 frame-record fields and all saved S4 regional-metric fields; archived M5 JSON does not contain observation tensors.",
-  "a0_integration_test_gate": "AHDS_RUN_APSV_A0_PARITY=1 pytest -q tests/test_apsv_a0_parity.py"
+  "a0_integration_test_gate": "AHDS_RUN_APSV_A0_PARITY=1 pytest -q tests/test_apsv_a0_parity.py",
+  "a0_harness_hardening_commit": "c811859f1047ce549eb5a11555aa74bedd8630f0"
 }
