@@ -153,9 +153,10 @@
   "controller_information_boundary_audit_status": "PRELIMINARY_STATIC_AUDIT_COMPLETE_CI_TEST_PENDING_OPEN_STARTUP_ASSUMPTIONS",
   "controller_information_boundary_audit_report": "docs/research/apsv-01/APSV-01D-01_E04_CONTROLLER_INFORMATION_BOUNDARY_AUDIT.md",
   "controller_information_boundary_audit_test": "tests/test_apsv_controller_information_boundary.py",
-  "controller_information_boundary_static_tests_added": 10,
+  "controller_information_boundary_static_tests_added": 5,
   "controller_information_boundary_ci_pending": true,
   "direct_ground_truth_feedback_found_in_inspected_a0_m5_s4_path": false,
   "trusted_clean_startup_precondition_open": true,
-  "startup_noise_contract_scope_mismatch_open": true
+  "startup_noise_contract_scope_mismatch_open": true,
+  "controller_information_boundary_static_assertions": 10
 }
