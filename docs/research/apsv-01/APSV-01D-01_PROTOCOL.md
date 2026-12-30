@@ -82,8 +82,9 @@ Report each metric independently; do not create an arbitrary weighted composite 
 3. Verify A1–A3 receive no privileged evaluation-only fields.
 4. Implement and unit-test the online observability estimator separately from the APSV-01C oracle analyzer; unit-test the A-B-A probe, component summaries, indeterminate handling, and controller fallback behavior.
 5. Freeze clean-only non-inferiority and recovery-smoothness limits before disturbance runs.
-6. Run one-seed smoke tests, inspect outputs, then execute the paired three-seed subset only if the smoke tests pass.
-7. Preserve the reserved independent test partition and do not train M6 in this milestone.
+6. Treat the known-clean startup as a synthetic-benchmark-only precondition; do not claim that S4 self-verifies startup trust.
+7. Run one-seed smoke tests, inspect outputs, then execute the paired three-seed subset only if the smoke tests pass.
+8. Preserve the reserved independent test partition and do not train M6 in this milestone.
 
 ## Stop conditions
 
@@ -91,4 +92,4 @@ Stop and retain the evidence if A0 fails parity, if any APSV arm reads privilege
 
 ## Scope limits
 
-This is a synthetic software ablation. It does not establish physical-camera validity, calibrated sensor parameters, attack intent, semantic perception gains, edge latency, energy use or production readiness. M6 integration is a separate later gate.
+This is a synthetic software ablation. For A1–A3, the harness-known clean startup is accepted only as an explicit synthetic-benchmark precondition; it is not an algorithmic trust claim. Physical deployment still requires externally authenticated startup provenance, temporal-stability qualification and a validated fallback, none of which is implemented here. This protocol does not establish physical-camera validity, calibrated sensor parameters, attack intent, semantic perception gains, edge latency, energy use or production readiness. M6 integration is a separate later gate.
