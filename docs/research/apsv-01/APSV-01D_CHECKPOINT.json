@@ -60,7 +60,7 @@
   "a0_harness_git_blob_sha": "0ece6b96825cabce8a0dd2ebf93144f1409b2b8d",
   "a0_test_git_blob_sha": "72f2b1d0634104cf2c2ede8428faa17b4354a79a",
   "a0_harness_status": "IMPLEMENTED_UNIT_TESTED",
-  "a0_parity_comparator_status": "IMPLEMENTED_UNIT_TESTED",
+  "a0_parity_comparison_status": "IMPLEMENTED_UNIT_TESTED",
   "a0_full_replay_status": "QUEUED_NOT_STARTED",
   "a0_full_replay_scenarios_pending": [
     "R17_seed_42",
@@ -151,3 +151,4 @@
   "a0_parity_workflow_run_52806722915_status": "queued",
   "clean_limit_characterization_workflow_run_id": 52806722915
 }
+
