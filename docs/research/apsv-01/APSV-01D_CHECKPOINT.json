@@ -47,7 +47,7 @@
   "independent_test_accessed": false,
   "physical_camera_validation": false,
   "controlled_ablation_started": false,
-  "apsv_01d_01_status": "ONLINE_ESTIMATOR_A0_CI_QUEUED_CLEAN_LIMITS_PROVISIONAL",
+  "apsv_01d_01_status": "ONLINE_ESTIMATOR_A0_CI_QUEUED_CLEAN_LIMITS_PROVISIONAL_BOUNDARY_AUDIT_OPEN",
   "apsv_01d_01_arms": [
     "A0: frozen M5 S4 DADRC",
     "A1: DADRC plus A-B-A probe consistency",
@@ -69,7 +69,7 @@
   ],
   "a0_unit_tests_passed": 5,
   "a0_integration_tests_gated": 3,
-  "a1_a2_a3_status": "LOCKED_PENDING_A0_PARITY_AND_CLEAN_ONLY_LIMITS",
+  "a1_a2_a3_status": "LOCKED_PENDING_A0_PARITY_CLEAN_LIMITS_AND_STARTUP_BOUNDARY_RECONCILIATION",
   "a1_a2_a3_implemented": false,
   "a0_parity_comparison_scope": "All saved S4 frame-record fields and all saved S4 regional-metric fields; archived M5 JSON does not contain observation tensors.",
   "a0_integration_test_gate": "AHDS_RUN_APSV_A0_PARITY=1 pytest -q tests/test_apsv_a0_parity.py",
@@ -149,5 +149,13 @@
   ],
   "a0_parity_workflow_run_52804860056_status": "queued",
   "a0_parity_workflow_run_52806722915_status": "queued",
-  "clean_limit_characterization_workflow_run_id": 52806722915
+  "clean_limit_characterization_workflow_run_id": 52806722915,
+  "controller_information_boundary_audit_status": "PRELIMINARY_STATIC_AUDIT_COMPLETE_CI_TEST_PENDING_OPEN_STARTUP_ASSUMPTIONS",
+  "controller_information_boundary_audit_report": "docs/research/apsv-01/APSV-01D-01_E04_CONTROLLER_INFORMATION_BOUNDARY_AUDIT.md",
+  "controller_information_boundary_audit_test": "tests/test_apsv_controller_information_boundary.py",
+  "controller_information_boundary_static_tests_added": 10,
+  "controller_information_boundary_ci_pending": true,
+  "direct_ground_truth_feedback_found_in_inspected_a0_m5_s4_path": false,
+  "trusted_clean_startup_precondition_open": true,
+  "startup_noise_contract_scope_mismatch_open": true
 }
