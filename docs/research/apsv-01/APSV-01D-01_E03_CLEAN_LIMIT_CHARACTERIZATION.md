@@ -1,7 +1,7 @@
 # APSV-01D-01 / E03 — Clean-reference and recovery-limit characterization
 
 **Status:** Baseline characterization computed from archived M5 evidence; candidate limits remain PROVISIONAL pending A0 parity. All five observed branch-scoped workflow runs remain queued.  
-**A0 parity / E03 / E04 workflow runs:** `52804860056`, `52806722915`, `52810101840`, `52810309396`, and `52810980953` (all queued at last check; latest run `52810980953` includes the E04 static boundary tests and E03 characterization step).
+**A0 parity / E03 / E04 / E05 workflow runs:** `52804860056`, `52806722915`, `52810101840`, `52810309396`, `52810980953`, `52812563617`, and `52812945913` (all queued at last check; `52812563617` predates the E05 scope-contract commit, while latest run `52812945913` includes the E05 contract/protocol and static checks).
 
 ## Evidence and method
 
