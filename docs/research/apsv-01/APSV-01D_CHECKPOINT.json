@@ -69,7 +69,7 @@
   ],
   "a0_unit_tests_passed": 5,
   "a0_integration_tests_gated": 3,
-  "a1_a2_a3_status": "LOCKED_PENDING_A0_PARITY_CLEAN_LIMITS_AND_STARTUP_BOUNDARY_RECONCILIATION",
+  "a1_a2_a3_status": "LOCKED_PENDING_A0_PARITY_CLEAN_LIMITS_AND_TRUSTED_STARTUP_QUALIFICATION",
   "a1_a2_a3_implemented": false,
   "a0_parity_comparison_scope": "All saved S4 frame-record fields and all saved S4 regional-metric fields; archived M5 JSON does not contain observation tensors.",
   "a0_integration_test_gate": "AHDS_RUN_APSV_A0_PARITY=1 pytest -q tests/test_apsv_a0_parity.py",
@@ -160,11 +160,16 @@
   "controller_information_boundary_ci_pending": true,
   "direct_ground_truth_feedback_found_in_inspected_a0_m5_s4_path": false,
   "trusted_clean_startup_precondition_open": true,
-  "startup_noise_contract_scope_mismatch_open": true,
-  "controller_information_boundary_static_assertions": 10,
+  "startup_noise_contract_scope_mismatch_open": false,
   "a0_parity_workflow_run_52810101840_status": "queued",
   "a0_parity_workflow_run_52810309396_status": "queued",
   "a0_parity_workflow_run_52810980953_status": "queued",
   "controller_information_boundary_ci_run_id": 52810980953,
-  "controller_information_boundary_ci_status": "queued"
+  "controller_information_boundary_ci_status": "queued",
+  "startup_noise_scope_clarified": true,
+  "startup_reference_contract_status": "BENCHMARK_SCOPE_RECONCILED_TRUST_QUALIFICATION_OPEN",
+  "startup_reference_contract": "docs/research/apsv-01/APSV-01D-01_STARTUP_REFERENCE_CONTRACT.json",
+  "startup_reference_protocol": "docs/research/apsv-01/APSV-01D-01_E05_STARTUP_REFERENCE_PROTOCOL.md",
+  "archived_robustness_trial_count": 9,
+  "archived_robustness_trial_noise_enabled_count": 9
 }
