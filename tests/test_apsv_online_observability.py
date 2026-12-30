@@ -144,3 +144,20 @@ def test_missing_clipping_flags_are_rejected():
     result = {"normalized_output": _result(0.2)["normalized_output"]}
     with pytest.raises(ValueError, match="saturated"):
         OnlineObservabilityEstimator().estimate(result, SensorConfig())
+
+
+def test_full_well_saturation_is_indeterminate_even_below_adc_top_code():
+    config = SensorConfig(exposure_ms=10.0, gain=0.5)
+    scene = torch.full((3, 8, 8), 20.0, dtype=torch.float32)
+    sensor_result = simulate_sensor(scene, config, add_noise=False)
+    assert sensor_result["saturated"].all()
+    assert not sensor_result["adc_clipped"].any()
+    assert torch.all(sensor_result["normalized_output"] < 1.0)
+    permitted = {
+        "normalized_output": sensor_result["normalized_output"],
+        "saturated": sensor_result["saturated"],
+        "adc_clipped": sensor_result["adc_clipped"],
+    }
+    output = OnlineObservabilityEstimator().estimate(permitted, config, include_maps=True)
+    assert torch.all(output["class_map"] == ONLINE_INDETERMINATE)
+    assert output["summary"]["valid_fraction"] == 0.0
