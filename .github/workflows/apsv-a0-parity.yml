@@ -9,6 +9,7 @@ on:
       - experiments/apsv_01/**
       - tests/test_apsv_a0_parity.py
       - tests/test_apsv_clean_limit_characterization.py
+      - tests/test_apsv_controller_information_boundary.py
       - tests/test_apsv_online_observability.py
       - src/ahds/module1_environment/**
       - src/ahds/module2_sensor/**
@@ -50,7 +51,7 @@ jobs:
           python -m pip install torch==2.14.1+cpu --extra-index-url https://download.pytorch.org/whl/cpu
           python -m pip install numpy==2.4.6 pandas==2.2.3 pytest==8.4.2
 
-      - name: Verify runtime and run E01 plus A0 parity tests
+      - name: Verify runtime and run E01, A0, E03 and E04 tests
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -68,7 +69,7 @@ jobs:
           PY
           mkdir -p results/apsv_01d/a0_parity
           python experiments/apsv_01/characterize_m5_clean_recovery_limits.py
-          pytest -q -vv tests/test_apsv_online_observability.py tests/test_apsv_a0_parity.py tests/test_apsv_clean_limit_characterization.py 2>&1 | tee results/apsv_01d/a0_parity/pytest.log
+          pytest -q -vv tests/test_apsv_online_observability.py tests/test_apsv_a0_parity.py tests/test_apsv_clean_limit_characterization.py tests/test_apsv_controller_information_boundary.py 2>&1 | tee results/apsv_01d/a0_parity/pytest.log
 
       - name: Upload A0 parity reports and test log
         if: always()
