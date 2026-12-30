@@ -47,3 +47,8 @@ APSV-01C retains the full per-image scalar metric rows and categorical class-map
 ## APSV-D12 — Keep observability separate from trust and reconstruction fidelity
 
 APSV-01D-PREFLIGHT-01 found that the clipping-risk component tracks existing M5 censoring under the shared M2 model, but this is not independent validation. The reliable class does not align with M5 valid-observation coverage, and a fully observable R20 pulse-disturbed frame still has high radiance-reconstruction error. Keep observability, active-probe consistency, censoring, SNR/quantization and reconstruction fidelity as separate signals. No M5/M6 integration until a controlled ablation demonstrates clean-reference MAE and recovery-smoothness preservation.
+
+
+## APSV-D13 — Separate offline oracle observability from online controller evidence
+
+The APSV-01C `PixelObservabilityAnalyzer` uses a supplied M1 scene proxy and is not a deployable live sensor estimator. Any M5 integration must use a separately tested online estimator derived only from permitted observed sensor fields and the applied `SensorConfig`. The offline APSV-01C map is evaluation-only. Do not expose clean optical ground truth, counterfactual captures or latent M2 tensors to the controller.

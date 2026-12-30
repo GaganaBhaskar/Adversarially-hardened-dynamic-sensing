@@ -22,5 +22,8 @@
   "independent_test_accessed": false,
   "physical_camera_validation": false,
   "controlled_ablation_started": false,
-  "next_action": "APSV-01D-01: frozen-baseline controlled M5 ablation with separate clipping, dark/midtone SNR, clean-reference MAE and temporal recovery-smoothness objectives."
+  "apsv_01d_01_status": "DESIGN_DRAFT_NOT_EXECUTED",
+  "apsv_01d_01_arms": ["A0: frozen M5 S4 DADRC", "A1: DADRC plus A-B-A probe consistency", "A2: DADRC plus online observability components", "A3: DADRC plus both APSV signals"],
+  "offline_observability_analyzer_runtime_use": false,
+  "next_action": "Implement an online observability estimator from permitted sensor outputs, build an additive APSVRobustnessHarness, verify A0 parity with archived M5 S4, freeze clean-only non-inferiority/recovery limits, then run one-seed smoke tests before the paired three-seed ablation."
 }

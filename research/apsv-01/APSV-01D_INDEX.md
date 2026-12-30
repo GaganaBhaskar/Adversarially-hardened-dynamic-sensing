@@ -1,6 +1,6 @@
 # APSV-01D — Observability-informed defensive reconfiguration
 
-**Current state:** APSV-01D-PREFLIGHT-01 complete; the controlled M5 ablation remains pending.
+**Current state:** APSV-01D-PREFLIGHT-01 complete; APSV-01D-01 is specified but not executed. The controlled M5 ablation remains pending.
 
 ## Preflight artifacts
 
@@ -9,6 +9,8 @@
 - `docs/research/apsv-01/APSV-01D_PREFLIGHT_01_DECISIONS.md`
 - `docs/research/apsv-01/APSV-01D_CHECKPOINT.json`
 - `docs/research/apsv-01/APSV-01D_EXPERIMENT_REGISTER.csv`
+- `docs/research/apsv-01/APSV-01D-01_PROTOCOL.md` — four-arm frozen-baseline ablation design; not executed.
+- `docs/research/apsv-01/APSV-01D-01_REGISTER.csv` — design status and acceptance gates.
 - `experiments/apsv_01/run_m5_observability_alignment.py`
 - `tests/test_apsv_m5_alignment.py`
 
