@@ -133,5 +133,5 @@ def test_a0_matches_archived_m5_s4_trajectory(trial_id):
     output_dir = root / "results" / "apsv_01d" / "a0_parity"
     output_dir.mkdir(parents=True, exist_ok=True)
     report_path = output_dir / f"{trial_id}.json"
-    report_path.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     assert report["passed"] is True
