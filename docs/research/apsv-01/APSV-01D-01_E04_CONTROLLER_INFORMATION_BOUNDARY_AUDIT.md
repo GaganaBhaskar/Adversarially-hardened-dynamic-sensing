@@ -70,7 +70,7 @@ The M2 simulator is a simplified linear RGB model: no Bayer CFA, spectral respon
 
 ## Static regression tests added
 
-`tests/test_apsv_controller_information_boundary.py` adds ten source-level checks for the contract field set, controller-view projection, S4 command arguments, M4/M5 sensor-derived inputs, post-command evaluation captures, A0 delegation/A1–A3 lock, and the unintegrated status of the APSV estimator. The tests do not instantiate or modify M5. The current local evidence bundle does not contain the complete M5 source tree, so this new test module was syntax-compiled locally but is scheduled for execution in the full-checkout GitHub Actions workflow.
+`tests/test_apsv_controller_information_boundary.py` adds five static regression tests covering ten source-level checks for the contract field set, controller-view projection, S4 command arguments, M4/M5 sensor-derived inputs, post-command evaluation captures, A0 delegation/A1–A3 lock, and the unintegrated status of the APSV estimator. The tests do not instantiate or modify M5. The current local evidence bundle does not contain the complete M5 source tree, so this new test module was syntax-compiled locally but is scheduled for execution in the full-checkout GitHub Actions workflow.
 
 ## Gate decision and next steps
 
