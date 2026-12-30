@@ -62,10 +62,22 @@ class APSVRobustnessHarness(RobustnessHarness):
         numeric_stats: dict,
         mismatch_state: dict,
     ) -> None:
+        def summarize(value: Any) -> Any:
+            if isinstance(value, dict):
+                return {"type": "dict", "keys": sorted(value)[:20]}
+            if isinstance(value, list):
+                return {"type": "list", "length": len(value)}
+            return value
+
         def mismatch(reason: str) -> None:
             mismatch_state["count"] += 1
             if len(mismatches) < 25:
-                mismatches.append({"path": path, "reason": reason, "actual": actual, "expected": expected})
+                mismatches.append({
+                    "path": path,
+                    "reason": reason,
+                    "actual": summarize(actual),
+                    "expected": summarize(expected),
+                })
 
         if isinstance(expected, dict):
             if not isinstance(actual, dict):
