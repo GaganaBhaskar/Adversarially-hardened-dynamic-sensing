@@ -58,4 +58,4 @@ These candidate limits remain **provisional** until the independent A0 replay pa
 
 ## Evidence boundary and next step
 
-No A1–A3 arm, controlled ablation, M5 modification, M6 training, independent-test access, or physical-camera validation has occurred. Monitor A0 parity, E03 characterization and E04 static-boundary CI. Reconcile the trusted-startup and startup-noise scope issues; after all A0 replays and characterization pass, freeze the limits and close the boundary audit before implementing the first APSV arm.
+No A1–A3 arm, controlled ablation, M5 modification, M6 training, independent-test access, or physical-camera validation has occurred. Monitor A0 parity, E03 characterization and E04 static-boundary CI. Validate the trusted-startup qualification; keep the E05 startup-noise scopes distinct. After all A0 replays and characterization pass, freeze the limits and close the boundary audit before implementing the first APSV arm.
