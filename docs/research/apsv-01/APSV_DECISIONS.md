@@ -19,3 +19,23 @@ Natural flicker, scene motion, camera motion, changing headlights and other temp
 ## APSV-D05 — Keep independent evaluation sealed
 
 APSV development and threshold work must use the approved development material only. The reserved independent partition remains untouched until model/protocol freeze and separate authorization.
+
+## APSV-D06 — A-B-A bracketing is a temporal-confounder study, not attack attribution
+
+APSV-01B shows that the chosen A-B-A interpolation compensates the tested linear global drift, while nonlinear flicker, transient pulses and motion can remain inconsistent. `INCONSISTENT` is a model mismatch, not an attack label. The steady-source identifiability limitation remains.
+
+## APSV-D07 — Keep DNG-derived proxies distinct from calibrated imaging
+
+The 80 accepted DNG-derived normalized Bayer mosaics may be used as intensity/texture proxies, but they are not demosaiced RGB, calibrated radiance or HDR. Their two acquisition groups must remain separate in aggregate analyses.
+
+## APSV-D08 — Define APSV-01C observability as an offline envelope
+
+The per-pixel reachability analysis uses known M1 scene proxies and the M3 joint-controller exposure/gain bounds. It is an oracle upper bound, not a live estimate or an independently controllable per-pixel setting.
+
+## APSV-D09 — Keep observability thresholds explicitly uncalibrated
+
+The SNR, clipping-probability and relative-quantization cutoffs are exploratory engineering thresholds. Sensitivity strata and M2 Monte Carlo checks do not substitute for physical camera calibration.
+
+## APSV-D10 — Defer M5/M6 integration until global control preserves clean information
+
+APSV-01D must evaluate clipping, dark/midtone SNR, clean-reference MAE and recovery smoothness before the observability concept is allowed to affect M5 or M6. The reserved independent test partition remains sealed.

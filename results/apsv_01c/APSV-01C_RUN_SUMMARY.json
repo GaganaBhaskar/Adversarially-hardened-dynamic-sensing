@@ -1,0 +1,102 @@
+{
+  "configuration_count": 40,
+  "exposure_grid_ms": [
+    1,
+    2,
+    4,
+    8,
+    10,
+    15,
+    20,
+    30
+  ],
+  "full_historical_repository_test_suite": "NOT_RERUN",
+  "gain_grid": [
+    1,
+    1.5,
+    2,
+    2.5,
+    3
+  ],
+  "independent_test_accessed": false,
+  "m3_allowed_exposure_bounds_ms": [
+    1.0,
+    30.0
+  ],
+  "m3_allowed_gain_bounds": [
+    1.0,
+    3.0
+  ],
+  "m5_or_m6_integration": false,
+  "monte_carlo_cases": 15,
+  "monte_carlo_max_clip_probability_absolute_error": 0.0033908402086850753,
+  "monte_carlo_max_snr_relative_error": 0.00448310915321332,
+  "monte_carlo_samples_per_channel_case": 100000,
+  "observability_thresholds": {
+    "recoverable_max_clip_probability": 0.05,
+    "recoverable_max_relative_quantization_sigma": 0.25,
+    "recoverable_min_snr": 3.0,
+    "reliable_max_clip_probability": 0.01,
+    "reliable_max_relative_quantization_sigma": 0.1,
+    "reliable_min_snr": 10.0
+  },
+  "physical_camera_capture_performed": false,
+  "real_raw_proxy_images": 80,
+  "real_raw_proxy_scale_strata": [
+    {
+      "multiplier": 0.01,
+      "name": "very_low"
+    },
+    {
+      "multiplier": 0.1,
+      "name": "low"
+    },
+    {
+      "multiplier": 1.0,
+      "name": "nominal_proxy_scale"
+    },
+    {
+      "multiplier": 300.0,
+      "name": "bright_clipping_stress"
+    }
+  ],
+  "real_raw_proxy_sequence_counts": {
+    "sequence_1": 40,
+    "sequence_2": 40
+  },
+  "real_raw_sequences_aggregated_separately": true,
+  "scene_input_is_oracle_proxy_not_live_estimate": true,
+  "sensor_noise_calibrated": false,
+  "status": "EXPLORATORY_OBSERVABILITY_ENVELOPE_COMPLETE",
+  "synthetic_model_strata": [
+    {
+      "electrons_per_unit_ms": 100.0,
+      "name": "nominal",
+      "read_noise_electrons": 3.0
+    },
+    {
+      "electrons_per_unit_ms": 50.0,
+      "name": "conversion_low",
+      "read_noise_electrons": 3.0
+    },
+    {
+      "electrons_per_unit_ms": 150.0,
+      "name": "conversion_high",
+      "read_noise_electrons": 3.0
+    },
+    {
+      "electrons_per_unit_ms": 100.0,
+      "name": "read_noise_low",
+      "read_noise_electrons": 1.0
+    },
+    {
+      "electrons_per_unit_ms": 100.0,
+      "name": "read_noise_high",
+      "read_noise_electrons": 5.0
+    }
+  ],
+  "synthetic_scenes": 6,
+  "task_id": "APSV-01C",
+  "thresholds_uncalibrated": true,
+  "validation_scenes_accessed": false
+}

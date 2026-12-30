@@ -1,0 +1,50 @@
+{
+  "all_byte_identical": true,
+  "files": [
+    {
+      "byte_identical": true,
+      "file": "APSV-01C_RUN_SUMMARY.json",
+      "run1_sha256": "a7e9d23607402938f48d1b2057da0806df5ec849088f75d00bc3a679dbd84d85",
+      "run2_sha256": "a7e9d23607402938f48d1b2057da0806df5ec849088f75d00bc3a679dbd84d85"
+    },
+    {
+      "byte_identical": true,
+      "file": "APSV-01C_monte_carlo_validation.csv",
+      "run1_sha256": "b7ad9634dc7cb62616664758adbb8b6a20a4a50abcf7ff759d19978842df8af7",
+      "run2_sha256": "b7ad9634dc7cb62616664758adbb8b6a20a4a50abcf7ff759d19978842df8af7"
+    },
+    {
+      "byte_identical": true,
+      "file": "APSV-01C_realraw_proxy_config_sweep.csv",
+      "run1_sha256": "42aec681bb8f8d526262d6c3fd3456329012b6c574b80c86892bf5aa88a4c451",
+      "run2_sha256": "42aec681bb8f8d526262d6c3fd3456329012b6c574b80c86892bf5aa88a4c451"
+    },
+    {
+      "byte_identical": true,
+      "file": "APSV-01C_realraw_proxy_input_audit.json",
+      "run1_sha256": "06a941a0905bf78d6cc3ea543da4fcc08b45b20d932ab65358704d5cb49c88c8",
+      "run2_sha256": "06a941a0905bf78d6cc3ea543da4fcc08b45b20d932ab65358704d5cb49c88c8"
+    },
+    {
+      "byte_identical": true,
+      "file": "APSV-01C_realraw_proxy_reachability.csv",
+      "run1_sha256": "ae3fe98c72efa899e4605fd93eb7fb831efa172b70ddf2822e627c193bc30504",
+      "run2_sha256": "ae3fe98c72efa899e4605fd93eb7fb831efa172b70ddf2822e627c193bc30504"
+    },
+    {
+      "byte_identical": true,
+      "file": "APSV-01C_synthetic_config_sweep.csv",
+      "run1_sha256": "019e0b328df4ff57ae286f03f4a27d112ff6ce431d6434f815fdd0d8914109bb",
+      "run2_sha256": "019e0b328df4ff57ae286f03f4a27d112ff6ce431d6434f815fdd0d8914109bb"
+    },
+    {
+      "byte_identical": true,
+      "file": "APSV-01C_synthetic_reachability.csv",
+      "run1_sha256": "99f59c6a457c97034706061b49a189827ebb9e329d8015a35c512e2998aca459",
+      "run2_sha256": "99f59c6a457c97034706061b49a189827ebb9e329d8015a35c512e2998aca459"
+    }
+  ],
+  "files_compared": 7,
+  "independent_repeats": 2,
+  "task_id": "APSV-01C"
+}

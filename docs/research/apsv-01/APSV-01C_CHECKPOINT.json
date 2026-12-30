@@ -1,0 +1,102 @@
+{
+  "base_research_branch_head": "e64a329b6b817e14a932279810551021d502af47",
+  "configuration_count": 40,
+  "execution_environment": {
+    "device": "CPU",
+    "numpy": "2.3.5",
+    "python": "3.13.5",
+    "pytorch": "2.10.0+cpu"
+  },
+  "exposure_grid_ms": [
+    1,
+    2,
+    4,
+    8,
+    10,
+    15,
+    20,
+    30
+  ],
+  "frozen_release_modified": false,
+  "full_historical_repository_test_suite": "NOT_RERUN",
+  "gain_grid": [
+    1,
+    1.5,
+    2,
+    2.5,
+    3
+  ],
+  "independent_full_sweep_repeats_byte_identical": true,
+  "independent_test_accessed": false,
+  "input_archives_modified": false,
+  "m2_modified": false,
+  "m3_exposure_bounds_ms": [
+    1.0,
+    30.0
+  ],
+  "m3_gain_bounds": [
+    1.0,
+    3.0
+  ],
+  "m5_m6_integration": false,
+  "m5_or_m6_modified": false,
+  "main_head_at_start": "f4cb7d470e07cdb199f66bde175b78b06bcfd398",
+  "main_modified": false,
+  "monte_carlo_cases": 15,
+  "monte_carlo_max_clip_probability_absolute_error": 0.0033908402086850753,
+  "monte_carlo_max_snr_relative_error": 0.00448310915321332,
+  "monte_carlo_samples_per_channel_per_case": 100000,
+  "next_gate": "APSV-01D",
+  "per_frame_array_sha256_checks": 240,
+  "physical_camera_validation": false,
+  "private_archive_backup_originals_preserved": true,
+  "raw_dng_payloads_read_or_republished": false,
+  "read_only_input_archives": [
+    "AHDS_PHY-VAL-01C_native_RAW_normalization_v1.zip",
+    "AHDS_PHY-VAL-01C_calibration_0008_0002-0005_v1.zip",
+    "AHDS_PHY-VAL-01C_03B_frames_0006-0020_v1.zip",
+    "AHDS_PHY-VAL-01C_03C_frames_0021-0040_v1.zip",
+    "AHDS_PHY-VAL-01C_03D_R01_incremental_frames_0001-0020_v1.zip",
+    "AHDS_PHY-VAL-01C_03E_frames_0021-0040_v1.zip"
+  ],
+  "real_raw_proxy_config_rows": 320,
+  "real_raw_proxy_images": 80,
+  "real_raw_proxy_reachability_rows": 8,
+  "real_raw_proxy_scale_strata": [
+    {
+      "multiplier": 0.01,
+      "name": "very_low"
+    },
+    {
+      "multiplier": 0.1,
+      "name": "low"
+    },
+    {
+      "multiplier": 1.0,
+      "name": "nominal_proxy_scale"
+    },
+    {
+      "multiplier": 300.0,
+      "name": "bright_clipping_stress"
+    }
+  ],
+  "real_raw_proxy_sequence_counts": {
+    "sequence_1": 40,
+    "sequence_2": 40
+  },
+  "research_branch": "research/apsv-01a-active-physical-self-verification",
+  "runtime_scene_estimation": false,
+  "sensor_noise_calibration": false,
+  "source_hash_values_published": false,
+  "status": "EXPLORATORY_OBSERVABILITY_ENVELOPE_COMPLETE",
+  "synthetic_config_rows": 1200,
+  "synthetic_model_strata": 5,
+  "synthetic_reachability_rows": 30,
+  "synthetic_scenes": 6,
+  "targeted_tests_passed": 38,
+  "task_id": "APSV-01C",
+  "thresholds_calibrated": false,
+  "unique_camera_counters_verified_in_memory": 80,
+  "unique_source_dng_identities_verified_in_memory": 80,
+  "validation_scenes_accessed": false
+}
