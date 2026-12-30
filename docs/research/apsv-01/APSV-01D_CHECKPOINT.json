@@ -47,14 +47,14 @@
   "independent_test_accessed": false,
   "physical_camera_validation": false,
   "controlled_ablation_started": false,
-  "apsv_01d_01_status": "ONLINE_ESTIMATOR_AND_A0_WRAPPER_UNIT_TESTED_FULL_A0_PARITY_PENDING",
+  "apsv_01d_01_status": "ONLINE_ESTIMATOR_AND_A0_WRAPPER_UNIT_TESTED_A0_CI_QUEUED",
   "apsv_01d_01_arms": [
     "A0: frozen M5 S4 DADRC",
     "A1: DADRC plus A-B-A probe consistency",
     "A2: DADRC plus online observability components",
     "A3: DADRC plus both APSV signals"
   ],
-  "next_action": "Run the opt-in R17/R18/R20 seed-42 A0 parity replay in the complete AHDS environment. Do not unlock A1-A3 until all three pass and clean-only non-inferiority/recovery limits are frozen.",
+  "next_action": "Monitor GitHub Actions run 52804860056 for R17/R18/R20 seed-42 A0 parity. Do not unlock A1-A3 until all three pass and clean-only non-inferiority/recovery limits are frozen.",
   "a0_harness_implementation_commit": "c4a01587a20bc459ae193618363486eb6ff1d2fb",
   "a0_parity_test_commit": "dc6de22e884e1ed2fc5248b37e6aced50471b667",
   "a0_harness_git_blob_sha": "0ece6b96825cabce8a0dd2ebf93144f1409b2b8d",
