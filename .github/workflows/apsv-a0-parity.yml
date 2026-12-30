@@ -1,0 +1,78 @@
+name: APSV A0 archived M5 S4 parity
+
+on:
+  push:
+    branches:
+      - research/apsv-01a-active-physical-self-verification
+    paths:
+      - .github/workflows/apsv-a0-parity.yml
+      - experiments/apsv_01/**
+      - tests/test_apsv_a0_parity.py
+      - tests/test_apsv_online_observability.py
+      - src/ahds/module1_environment/**
+      - src/ahds/module2_sensor/**
+      - src/ahds/module3_dynamic_sensing/**
+      - src/ahds/module4_anomaly_detection/**
+      - src/ahds/module5_defense/**
+      - src/ahds/module7_evaluation/**
+      - experiments/module5/**
+      - docs/module5/**
+      - results/module5/five_strategy_comparison/**
+      - results/module5/multi_scenario_robustness/trials/**
+  workflow_dispatch:
+
+jobs:
+  a0-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONPATH: src:.
+      AHDS_RUN_APSV_A0_PARITY: "1"
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - name: Check out the APSV research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/apsv-01a-active-physical-self-verification
+
+      - name: Set up archived Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.18"
+
+      - name: Install CPU dependencies matching the M5 runtime snapshot
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.4.6 pandas==2.2.3 pytest==8.4.2
+
+      - name: Verify runtime and run E01 plus A0 parity tests
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import numpy, pandas, pytest, torch
+          print("torch", torch.__version__)
+          print("numpy", numpy.__version__)
+          print("pandas", pandas.__version__)
+          print("pytest", pytest.__version__)
+          assert torch.__version__ == "2.14.1+cpu"
+          assert numpy.__version__ == "2.4.6"
+          assert pandas.__version__ == "2.2.3"
+          assert pytest.__version__ == "8.4.2"
+          assert not torch.cuda.is_available()
+          torch.set_num_threads(1)
+          PY
+          mkdir -p results/apsv_01d/a0_parity
+          pytest -q -vv tests/test_apsv_online_observability.py tests/test_apsv_a0_parity.py 2>&1 | tee results/apsv_01d/a0_parity/pytest.log
+
+      - name: Upload A0 parity reports and test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apsv-a0-parity-${{ github.sha }}
+          path: results/apsv_01d/a0_parity/
+          if-no-files-found: warn
+          retention-days: 30
