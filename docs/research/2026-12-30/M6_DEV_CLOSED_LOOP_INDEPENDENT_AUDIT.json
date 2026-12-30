@@ -1,0 +1,532 @@
+{
+  "archive": {
+    "filename": "AHDS_M6_DEV_CLOSED_LOOP_v1.zip",
+    "manifest_covered_member_count": 5,
+    "member_count": 5,
+    "member_hashes": {
+      "dev_closed_loop.py": {
+        "actual": "1a64069f7240f2b884e2ff5c32cf47222e6f1c4303cd8903ff1b9232d4387f05",
+        "expected": "1a64069f7240f2b884e2ff5c32cf47222e6f1c4303cd8903ff1b9232d4387f05",
+        "match": true
+      },
+      "frame_metrics.json": {
+        "actual": "06eba5673b09b8acd4d267866d9788513d747c224e656691af1607a5239dfd91",
+        "expected": "06eba5673b09b8acd4d267866d9788513d747c224e656691af1607a5239dfd91",
+        "match": true
+      },
+      "protocol.json": {
+        "actual": "8e8e60ea821456f21ec0568bb9677b346a70e994c89a95042d6185e361002201",
+        "expected": "8e8e60ea821456f21ec0568bb9677b346a70e994c89a95042d6185e361002201",
+        "match": true
+      },
+      "report.json": {
+        "actual": "d140b262d788a02b322e47a518265011bf4e5244fdad0d3a4d01f9ddb7e1d5d8",
+        "expected": "d140b262d788a02b322e47a518265011bf4e5244fdad0d3a4d01f9ddb7e1d5d8",
+        "match": true
+      },
+      "warmups.json": {
+        "actual": "d6909ac9c82b257fe86b7a76a9d65f1df8ec8a278d24812ff4e3b6b5dfae8d9f",
+        "expected": "d6909ac9c82b257fe86b7a76a9d65f1df8ec8a278d24812ff4e3b6b5dfae8d9f",
+        "match": true
+      }
+    },
+    "sha256": "b63421922025e9b23ae442c70b57b062c8f92f24e23e4b3b15ebb280ad6cd923",
+    "size_bytes": 89948,
+    "zip_crc": "PASS"
+  },
+  "interpretation_guardrails": [
+    "Bootstrap intervals quantify resampling variability across the 32 admitted development images only.",
+    "They do not quantify training-seed variability, model-selection bias, or external generalization.",
+    "The perception mIoU differences have intervals that include zero for the all/event/recovery phases.",
+    "Clipping reduction is accompanied by higher whole-sequence clean-reference MAE; it is a trade-off, not an unqualified improvement.",
+    "The input is an ADC-derived quantized radiance proxy, not RAW or calibrated radiance.",
+    "The optical disturbance is modeled; no physical camera or physical optical attack was used."
+  ],
+  "paired_image_cluster_bootstrap": {
+    "all": {
+      "intervals": {
+        "clip_delta": {
+          "ci95_percentile": [
+            -0.08642290098618712,
+            -0.08431315607994595
+          ],
+          "estimate": -0.08533925743201205
+        },
+        "foreground_miou_delta": {
+          "ci95_percentile": [
+            -0.008934350360497058,
+            0.025723971902460896
+          ],
+          "estimate": 0.011737276375787031
+        },
+        "pedestrian_precision_delta": {
+          "ci95_percentile": [
+            0.0031538174038833367,
+            0.09752235954005206
+          ],
+          "estimate": 0.06668617711182454
+        },
+        "pedestrian_recall_delta": {
+          "ci95_percentile": [
+            -0.007089016236141168,
+            0.03899545801577304
+          ],
+          "estimate": 0.02960676726108824
+        },
+        "reference_mae_delta": {
+          "ci95_percentile": [
+            0.042396979462428125,
+            0.06426698119522674
+          ],
+          "estimate": 0.05307359369277645
+        }
+      },
+      "replicates": 10000,
+      "resampling_unit": "development image cluster (32 images); all frames within each sampled image retained",
+      "seed": 42
+    },
+    "event": {
+      "intervals": {
+        "clip_delta": {
+          "ci95_percentile": [
+            -0.25918973100115184,
+            -0.2529857302869641
+          ],
+          "estimate": -0.2560177722960361
+        },
+        "foreground_miou_delta": {
+          "ci95_percentile": [
+            -0.04678360702920691,
+            0.02395372804068693
+          ],
+          "estimate": -0.005833173659667595
+        },
+        "pedestrian_precision_delta": {
+          "ci95_percentile": [
+            0.0,
+            0.39701967225342133
+          ],
+          "estimate": 0.3211981146131525
+        },
+        "pedestrian_recall_delta": {
+          "ci95_percentile": [
+            -0.0017801231773437911,
+            0.018038804669195285
+          ],
+          "estimate": 0.010688157293095552
+        },
+        "reference_mae_delta": {
+          "ci95_percentile": [
+            -0.05744135771354194,
+            -0.02108182979456614
+          ],
+          "estimate": -0.03938049504067748
+        }
+      },
+      "replicates": 10000,
+      "resampling_unit": "development image cluster (32 images); all frames within each sampled image retained",
+      "seed": 42
+    },
+    "recovery": {
+      "intervals": {
+        "clip_delta": {
+          "ci95_percentile": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "foreground_miou_delta": {
+          "ci95_percentile": [
+            -0.002051454629722807,
+            0.033284883623335586
+          ],
+          "estimate": 0.01913175022809821
+        },
+        "pedestrian_precision_delta": {
+          "ci95_percentile": [
+            -0.008297367387694808,
+            0.07010216569072802
+          ],
+          "estimate": 0.03842740903470218
+        },
+        "pedestrian_recall_delta": {
+          "ci95_percentile": [
+            -0.013304346459696517,
+            0.06879646416722883
+          ],
+          "estimate": 0.052088096326779465
+        },
+        "reference_mae_delta": {
+          "ci95_percentile": [
+            0.1230011668484561,
+            0.14238770219380967
+          ],
+          "estimate": 0.13240085074600452
+        }
+      },
+      "replicates": 10000,
+      "resampling_unit": "development image cluster (32 images); all frames within each sampled image retained",
+      "seed": 42
+    }
+  },
+  "recomputed_summaries": {
+    "defense": {
+      "all": {
+        "clip": 0.01214644381107064,
+        "confusion_matrix": [
+          [
+            109667695,
+            1849904,
+            1132164,
+            206877
+          ],
+          [
+            786972,
+            898340,
+            18595,
+            33
+          ],
+          [
+            1894647,
+            23594,
+            2587728,
+            75091
+          ],
+          [
+            141019,
+            6237,
+            17074,
+            98110
+          ]
+        ],
+        "foreground_miou": 0.2936683751350094,
+        "frames": 1920,
+        "iou": [
+          0.9480323260662121,
+          0.2506756332535735,
+          0.4501263112741879,
+          0.18020318087726678
+        ],
+        "pedestrian_precision": 0.2581088155828166,
+        "pedestrian_recall": 0.37383782959914647,
+        "reference_mae": 0.14501212751298834
+      },
+      "clean": {
+        "clip": 0.0,
+        "confusion_matrix": [
+          [
+            17968710,
+            554130,
+            237160,
+            49440
+          ],
+          [
+            92010,
+            187770,
+            4200,
+            10
+          ],
+          [
+            146150,
+            5970,
+            589300,
+            22090
+          ],
+          [
+            19660,
+            1690,
+            2880,
+            19510
+          ]
+        ],
+        "foreground_miou": 0.32533874862476825,
+        "frames": 320,
+        "iou": [
+          0.9423855341564545,
+          0.22200808720943982,
+          0.5847680476308609,
+          0.16924011103400416
+        ],
+        "pedestrian_precision": 0.214277869302581,
+        "pedestrian_recall": 0.4460448102423411,
+        "reference_mae": 0.0
+      },
+      "event": {
+        "clip": 0.036439331433211916,
+        "confusion_matrix": [
+          [
+            37364671,
+            164512,
+            77992,
+            11705
+          ],
+          [
+            377940,
+            189339,
+            701,
+            0
+          ],
+          [
+            1307030,
+            6018,
+            208512,
+            5460
+          ],
+          [
+            71663,
+            877,
+            1705,
+            13235
+          ]
+        ],
+        "foreground_miou": 0.17075648632603094,
+        "frames": 640,
+        "iou": [
+          0.9489316621728839,
+          0.2560756410377786,
+          0.12971859217701928,
+          0.12647522576329495
+        ],
+        "pedestrian_precision": 0.43536184210526313,
+        "pedestrian_recall": 0.15129172382258801,
+        "reference_mae": 0.23643510641995819
+      },
+      "recovery": {
+        "clip": 0.0,
+        "confusion_matrix": [
+          [
+            54334314,
+            1131262,
+            817012,
+            145732
+          ],
+          [
+            317022,
+            521231,
+            13694,
+            23
+          ],
+          [
+            441467,
+            11606,
+            1789916,
+            47541
+          ],
+          [
+            49696,
+            3670,
+            12489,
+            65365
+          ]
+        ],
+        "foreground_miou": 0.34447049885286646,
+        "frames": 960,
+        "iou": [
+          0.9492947551566959,
+          0.26081006430797377,
+          0.5711783899353007,
+          0.20142304231532498
+        ],
+        "pedestrian_precision": 0.2527052783372832,
+        "pedestrian_recall": 0.49813290656912057,
+        "reference_mae": 0.13240085074600452
+      }
+    },
+    "fixed": {
+      "all": {
+        "clip": 0.09748570124308269,
+        "confusion_matrix": [
+          [
+            108816320,
+            2691160,
+            1088000,
+            261160
+          ],
+          [
+            693220,
+            989980,
+            20700,
+            40
+          ],
+          [
+            1679880,
+            30100,
+            2750680,
+            120400
+          ],
+          [
+            149160,
+            9000,
+            13940,
+            90340
+          ]
+        ],
+        "foreground_miou": 0.28193109875922234,
+        "frames": 1920,
+        "iou": [
+          0.9431214892844358,
+          0.2232601145640702,
+          0.4822623910794747,
+          0.1402707906341221
+        ],
+        "pedestrian_precision": 0.19142263847099208,
+        "pedestrian_recall": 0.3442310623380582,
+        "reference_mae": 0.09193853382021189
+      },
+      "clean": {
+        "clip": 0.0,
+        "confusion_matrix": [
+          [
+            17968710,
+            554130,
+            237160,
+            49440
+          ],
+          [
+            92010,
+            187770,
+            4200,
+            10
+          ],
+          [
+            146150,
+            5970,
+            589300,
+            22090
+          ],
+          [
+            19660,
+            1690,
+            2880,
+            19510
+          ]
+        ],
+        "foreground_miou": 0.32533874862476825,
+        "frames": 320,
+        "iou": [
+          0.9423855341564545,
+          0.22200808720943982,
+          0.5847680476308609,
+          0.16924011103400416
+        ],
+        "pedestrian_precision": 0.214277869302581,
+        "pedestrian_recall": 0.4460448102423411,
+        "reference_mae": 0.0
+      },
+      "event": {
+        "clip": 0.29245710372924805,
+        "confusion_matrix": [
+          [
+            36941480,
+            474640,
+            139360,
+            63400
+          ],
+          [
+            325180,
+            238900,
+            3900,
+            0
+          ],
+          [
+            1095280,
+            6220,
+            393480,
+            32040
+          ],
+          [
+            70520,
+            2240,
+            2420,
+            12300
+          ]
+        ],
+        "foreground_miou": 0.17658965998569853,
+        "frames": 640,
+        "iou": [
+          0.9445566923532838,
+          0.22729002549758343,
+          0.2352364440724577,
+          0.06724251038705445
+        ],
+        "pedestrian_precision": 0.11416372749211064,
+        "pedestrian_recall": 0.14060356652949246,
+        "reference_mae": 0.27581560146063566
+      },
+      "recovery": {
+        "clip": 0.0,
+        "confusion_matrix": [
+          [
+            53906130,
+            1662390,
+            711480,
+            148320
+          ],
+          [
+            276030,
+            563310,
+            12600,
+            30
+          ],
+          [
+            438450,
+            17910,
+            1767900,
+            66270
+          ],
+          [
+            58980,
+            5070,
+            8640,
+            58530
+          ]
+        ],
+        "foreground_miou": 0.32533874862476825,
+        "frames": 960,
+        "iou": [
+          0.9423855341564545,
+          0.22200808720943982,
+          0.5847680476308609,
+          0.16924011103400416
+        ],
+        "pedestrian_precision": 0.214277869302581,
+        "pedestrian_recall": 0.4460448102423411,
+        "reference_mae": 0.0
+      }
+    }
+  },
+  "scope": {
+    "arm_frame_counts": {
+      "defense": 1920,
+      "fixed": 1920
+    },
+    "arms": [
+      "fixed",
+      "defense"
+    ],
+    "checkpoint_state_hash_exact": true,
+    "development_images": 32,
+    "frames_per_image_per_arm": 60,
+    "frames_total": 3840,
+    "independent_test_access": 0,
+    "model_unchanged": true,
+    "one_frame_command_linkage_errors": 0,
+    "phase_frame_counts_per_arm": {
+      "defense": {
+        "clean": 320,
+        "event": 640,
+        "recovery": 960
+      },
+      "fixed": {
+        "clean": 320,
+        "event": 640,
+        "recovery": 960
+      }
+    },
+    "protocol_task": "M6-DEV-CLOSED-LOOP-01",
+    "training_updates": 0
+  },
+  "status": "PASS_STRUCTURAL_HASH_AND_METRIC_RECOMPUTATION",
+  "task": "M6-DEV-CLOSED-LOOP-01 independent audit"
+}

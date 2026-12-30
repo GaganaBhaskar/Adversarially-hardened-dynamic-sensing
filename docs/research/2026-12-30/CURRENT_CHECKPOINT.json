@@ -1,0 +1,162 @@
+{
+  "accepted_recent_milestones": {
+    "M6_DEV_CLOSED_LOOP_01": {
+      "T4_batched_inference_ms": {
+        "p50": 13.764101,
+        "p95": 15.0388175
+      },
+      "arms": [
+        "fixed",
+        "defense"
+      ],
+      "clip_relative_reduction_percent": 87.54028164521974,
+      "defense_clip": 0.01214644381107064,
+      "defense_foreground_mIoU": 0.2936683751350094,
+      "defense_reference_mae": 0.14501212751298834,
+      "development_images": 32,
+      "disturbance": "modeled static laser event; noise disabled; no ROI; one-frame command delay",
+      "fixed_clip": 0.09748570124308269,
+      "fixed_foreground_mIoU": 0.28193109875922234,
+      "fixed_reference_mae": 0.09193853382021189,
+      "frames_per_image": 60,
+      "independent_test_access": 0,
+      "input": "ADC-derived quantized radiance proxy; not RAW or calibrated radiance",
+      "mIoU_bootstrap_ci95_pp": [
+        -0.8934350360497058,
+        2.5723971902460896
+      ],
+      "mIoU_delta_pp": 1.1737276375787031,
+      "model": "R1",
+      "model_unchanged": true,
+      "reference_mae_relative_increase_percent": 57.72725699168011,
+      "sensor_control_cpu_ms": {
+        "p50": 17.905716,
+        "p95": 33.2371007
+      },
+      "status": "LOCAL_COMPLETE_EXPLORATORY_ONLY",
+      "total_frame_records": 3840,
+      "training_updates": 0
+    },
+    "M6_MATCHED_PILOT": {
+      "R0_E03_foreground_mIoU": 0.3278,
+      "R1_E03_foreground_mIoU": 0.377,
+      "arms": [
+        "R0",
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "best_development_arm": "R1",
+      "development_pairs": 32,
+      "epochs_per_arm": 3,
+      "independent_test_access": 0,
+      "optimizer_updates": 1536,
+      "original_40_epoch_protocol_completed": false,
+      "paired_bootstrap_ci95_pp": [
+        1.1,
+        7.43
+      ],
+      "paired_bootstrap_delta_pp": 4.92,
+      "stage_B_completed": false,
+      "status": "ACCEPTED_DEVELOPMENT_PILOT",
+      "total_epochs": 12,
+      "train_pairs": 512,
+      "training_seed": 42
+    },
+    "M7_RW_PROFILE_02": {
+      "baseline_p95_ms": 31.2935248,
+      "capture_scope": "two captures from the same scene",
+      "host": "single-thread Intel Xeon 2.20 GHz",
+      "original_5ms_target_met": false,
+      "paired_p95_ms": 22.73763525,
+      "promoted_to_frozen_production_source": false,
+      "reduction_percent": 27.340767,
+      "status": "HISTORICALLY_ACCEPTED_EXPERIMENTAL_CPU_PROFILE"
+    },
+    "PHY_VAL_01C_RAW": {
+      "calibrated_radiance_claim": false,
+      "captures": 80,
+      "noise_coefficients_fitted": false,
+      "physical_optical_attack": false,
+      "status": "80_CAPTURE_NORMALIZATION_ACCEPTED_CALIBRATION_INCONCLUSIVE"
+    }
+  },
+  "architecture": [
+    "M1 Scene and Optical Environment",
+    "M2 Physics-Informed Sensor Simulator",
+    "M3 Dynamic Sensing Controller",
+    "M4 Physical-Layer Anomaly Detection",
+    "M5 Defensive Reconfiguration Controller",
+    "M6 Downstream Perception",
+    "M7 Evaluation and Edge Profiling"
+  ],
+  "as_of": "2026-12-30",
+  "backup_state": {
+    "ChatGPT_Library_original_closed_loop_archive": "VERIFIED_READBACK; original archive SHA256 matched and all five internal manifest payload hashes matched",
+    "Kaggle_readback": "PENDING; no independent Kaggle-side download/readback performed in this session",
+    "Windows_E_secondary_backup": "NOT_ACCESSIBLE_FROM_THIS_SESSION",
+    "application_research_summary": "UPLOADED_TO_LIBRARY; included in verified final synthesis bundle",
+    "checkpoint_v1_in_bundle": "UPLOADED_TO_LIBRARY; included in verified final synthesis bundle",
+    "experiment_register_append": "VERIFIED_LIBRARY_READBACK; exact byte-for-byte SHA256 match",
+    "final_handoff_bundle": "VERIFIED_LIBRARY_READBACK; exact byte-for-byte SHA256 match",
+    "final_synthesis_bundle": "VERIFIED_LIBRARY_READBACK; exact byte-for-byte SHA256 match after materializing from Library",
+    "integrated_research_synthesis_report": "VERIFIED_LIBRARY_READBACK; exact byte-for-byte SHA256 match",
+    "research_decisions_append": "VERIFIED_LIBRARY_READBACK; exact byte-for-byte SHA256 match",
+    "research_journal_append_bundle": "VERIFIED_LIBRARY_READBACK; exact byte-for-byte SHA256 match",
+    "research_progress_append": "VERIFIED_LIBRARY_READBACK; exact byte-for-byte SHA256 match",
+    "public_repository_publication": "PENDING_AT_CHECKPOINT_SNAPSHOT_TIME; see PUBLICATION_RECEIPT.md for the later verified result."
+  },
+  "bootstrap_audit": {
+    "output": "M6_DEV_CLOSED_LOOP_INDEPENDENT_AUDIT.json",
+    "output_sha256": "a432963424b0f6740fe088e64c244d0b2cac7c7047e6165783c10797912e58f4",
+    "replicates": 10000,
+    "script": "M6_DEV_CLOSED_LOOP_INDEPENDENT_AUDIT.py",
+    "script_sha256": "12e7be9a6bb2ec80f1985313b5741df9944f876255b708810faffc2a91992129",
+    "seed": 42,
+    "unit": "paired development-image cluster; 32 images"
+  },
+  "constraints": {
+    "D_GroundCheck_access": false,
+    "frozen_synthetic_tags_modified": false,
+    "main_branch_modified_in_this_session": false,
+    "paid_services_or_credits": false,
+    "reserved_independent_test_access": false,
+    "main_branch_existing_files_modified": false,
+    "public_snapshot_sanitized": true
+  },
+  "current_checkpoint_revision": "v4_publication_snapshot_sanitized_2026-12-30",
+  "decision": "Present AHDS as an application-ready independent software research prototype with development evidence and explicit validation limits; do not claim physical validation, independent generalization, embedded real-time capability, or net perception improvement from the current closed-loop mIoU result.",
+  "full_physical_research_program_complete": false,
+  "latest_closed_loop_archive": {
+    "confusion_summary_recomputation": "8/8 PASS",
+    "filename": "AHDS_M6_DEV_CLOSED_LOOP_v1.zip",
+    "frame_records": 3840,
+    "kaggle_side_independent_readback": "PENDING",
+    "library_copy_integrity": "VERIFIED_IN_CURRENT_SESSION",
+    "manifest_members": "5/5 PASS",
+    "one_frame_linkage_errors": 0,
+    "sha256": "b63421922025e9b23ae442c70b57b062c8f92f24e23e4b3b15ebb280ad6cd923",
+    "zip_crc": "PASS"
+  },
+  "open_items": [
+    "Independent Kaggle-side readback of latest closed-loop archive",
+    "Physical camera and physical optical disturbance validation",
+    "Calibrated sensor noise/radiance characterization",
+    "Independent generalization study under separately authorized protocol",
+    "Multi-seed/full-schedule Stage A/B perception study",
+    "Embedded-board latency, power and energy measurements",
+    "Original 5 ms CPU target remains unmet",
+    "Verify the additive GitHub main-branch publication receipt and exact file readback."
+  ],
+  "overall_status": "APPLICATION_READY_SOFTWARE_RESEARCH_PROTOTYPE_WITH_OPEN_PHYSICAL_AND_GENERALIZATION_VALIDATION",
+  "project": "Adversarially-Hardened Dynamic Sensing (AHDS)",
+  "prototype_deliverables_consolidated": true,
+  "public_repository_publication": {
+    "status": "PENDING_AT_CHECKPOINT_SNAPSHOT_TIME",
+    "target_branch": "main",
+    "directory": "docs/research/2026-12-30/",
+    "policy": "ADD_NEW_FILES_ONLY; do not modify or delete existing repository paths, frozen tags, or historical records.",
+    "receipt_path": "PUBLICATION_RECEIPT.md"
+  },
+  "public_snapshot_note": "Sanitized pre-publication checkpoint snapshot. Private Library archival IDs are intentionally omitted. The later PUBLICATION_RECEIPT.md records the additive GitHub publication and exact readback."
+}
