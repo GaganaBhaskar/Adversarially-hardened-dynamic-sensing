@@ -14,7 +14,7 @@ M5 probes whether a higher exposure can be safely restored. APSV's M3/M4 probe a
 
 ## APSV-D04 — Do not infer attack intent from physical inconsistency
 
-Natural flicker, scene motion, camera motion, changing headlights and other temporal changes can violate the stationary-scene scaling model. The initial detector outputs CONSISTENT, INCONSISTENT or INDETERMINATE; it does not output attack_detected.
+Natural flicker, scene motion, camera motion, changing headlights and other temporal changes can violate the stationary-scene scaling model. The initial detector outputs CONSISTENT, `INCONSISTENT` or INDETERMINATE; it does not output `attack_detected`.
 
 ## APSV-D05 — Keep independent evaluation sealed
 
@@ -48,7 +48,10 @@ APSV-01C retains the full per-image scalar metric rows and categorical class-map
 
 APSV-01D-PREFLIGHT-01 found that the clipping-risk component tracks existing M5 censoring under the shared M2 model, but this is not independent validation. The reliable class does not align with M5 valid-observation coverage, and a fully observable R20 pulse-disturbed frame still has high radiance-reconstruction error. Keep observability, active-probe consistency, censoring, SNR/quantization and reconstruction fidelity as separate signals. No M5/M6 integration until a controlled ablation demonstrates clean-reference MAE and recovery-smoothness preservation.
 
-
 ## APSV-D13 — Separate offline oracle observability from online controller evidence
 
 The APSV-01C `PixelObservabilityAnalyzer` uses a supplied M1 scene proxy and is not a deployable live sensor estimator. Any M5 integration must use a separately tested online estimator derived only from permitted observed sensor fields and the applied `SensorConfig`. The offline APSV-01C map is evaluation-only. Do not expose clean optical ground truth, counterfactual captures or latent M2 tensors to the controller.
+
+## APSV-D14 — Keep online observability observation-only and censoring explicit
+
+The APSV-01D-01 online estimator consumes only `normalized_output`, `saturated` and `adc_clipped` from the permitted M5 sensor view plus the applied `SensorConfig`. It derives a radiance-like proxy, model-based clipping risk, SNR deficit and relative quantization uncertainty without reading latent M2 electron tensors or M1 ground truth. Clipped, top-code and below-signal-floor pixels are `INDETERMINATE` rather than imputed. Its cutoffs remain uncalibrated; it must not affect M5 until additive-harness A0 parity and clean-only non-inferiority/recovery gates pass.
