@@ -1,0 +1,5 @@
+scenario,seeds,consistent_count,inconsistent_count,indeterminate_count,mean_violation_fraction,min_violation_fraction,max_violation_fraction
+static_clean,100,100,0,0,0.00036865234375,0.0,0.001220703125
+steady_localized_illumination,100,100,0,0,0.00039794921875,0.0,0.001220703125
+modulated_localized_illumination,100,0,100,0,0.14275146484375,0.138427734375,0.146240234375
+global_illumination_flicker_confounder,100,0,100,0,0.9953173828125,0.992431640625,0.99755859375
