@@ -1,0 +1,136 @@
+{
+  "as_of": "2026-12-30",
+  "decision": "Accept as exploratory simulation and real-image-derived proxy study only. A-B-A interpolation compensated the constructed linear drift, but non-linear flicker, transient pulses and spatial motion remain confounders. Inconsistent is model mismatch, not attack attribution. Do not integrate into M5.",
+  "frozen_release_tags_modified": false,
+  "main_branch_modified": false,
+  "main_head_unchanged": "f4cb7d470e07cdb199f66bde175b78b06bcfd398",
+  "next_gate": "APSV-01C per-pixel observability bounds across permitted exposure/gain configurations; keep validation and independent-test data sealed.",
+  "parent_branch_head_before_this_commit": "17ce101f030b753a2033bc124e3263dda6ce64da",
+  "real_raw_proxy_extension": {
+    "approved_split_sha256": "1c40733bbd9bc17131de93e059f2ab32d4d155c9bb1fb69868014c438f90188a",
+    "bayer_phase_array_sha256_checks": 80,
+    "bright_clipping_mean_A_saturation": 0.5532157883048058,
+    "bright_clipping_mean_B_saturation": 0.0303156534521122,
+    "bright_clipping_mean_valid_fraction": 0.412847900390625,
+    "bright_clipping_stress_ABA_consistent_on_valid_pixels": 80,
+    "capture_metadata": {
+      "black_level": 0,
+      "cfa": "GRBG",
+      "exposure_groups": [
+        "1/100 s",
+        "nominal 1/60 s; stored 8333333/500000000 s"
+      ],
+      "iso": 100,
+      "white_level": 1023
+    },
+    "conditions": 6,
+    "frames_per_sequence": 40,
+    "global_flicker_ABA_inconsistent": 80,
+    "independent_test_accessed": false,
+    "linear_global_drift_ABA_consistent": 80,
+    "linear_global_drift_pairwise_inconsistent": 80,
+    "native_dn_array_sha256_checks": 80,
+    "normalized_array_sha256_checks": 80,
+    "normalized_crop_shape": [
+      512,
+      512
+    ],
+    "proxy_method": "4x4 area average of normalized Bayer mosaic, repeated as monochrome RGB input; not demosaiced RGB",
+    "proxy_shape": [
+      3,
+      128,
+      128
+    ],
+    "raw_dng_payloads_committed": false,
+    "raw_dng_payloads_read_in_this_run": false,
+    "records": 480,
+    "sequence_count": 2,
+    "source_capture_count": 80,
+    "source_dataset_revision": "6d0169e354f11ce3d98c1ffa214f9acf9d373155",
+    "source_hash_values_published": false,
+    "stationary_proxy_ABA_consistent": 80,
+    "steady_localized_source_ABA_consistent": 80,
+    "transient_localized_pulse_ABA_inconsistent": 80,
+    "unique_camera_counters_checked": 80,
+    "unique_source_dng_identities_checked": 80,
+    "validation_scenes_accessed": false
+  },
+  "repository": "GaganaBhaskar/Adversarially-hardened-dynamic-sensing",
+  "research_branch": "research/apsv-01a-active-physical-self-verification",
+  "scientific_limits": {
+    "HDR_capture": false,
+    "M5_integration": false,
+    "M6_integration": false,
+    "attack_attribution": false,
+    "calibrated_radiance_claim": false,
+    "noise_coefficients_fitted": false,
+    "physical_camera_A_B_A_capture": false,
+    "physical_optical_attack_test": false,
+    "thresholds_calibrated": false
+  },
+  "status": "EXPLORATORY_SYNTHETIC_AND_REAL_IMAGE_PROXY_STUDIES_COMPLETE",
+  "synthetic_study": {
+    "camera_motion": {
+      "ABA_inconsistent": 100
+    },
+    "capture_sequence_ms": {
+      "A_after": [
+        18,
+        28
+      ],
+      "A_before": [
+        0,
+        10
+      ],
+      "B_probe": [
+        10,
+        18
+      ]
+    },
+    "exposures_ms": {
+      "A": 10,
+      "B": 8
+    },
+    "frame_shape": [
+      3,
+      64,
+      64
+    ],
+    "fully_saturated": {
+      "ABA_indeterminate": 100
+    },
+    "global_flicker_peak_at_probe": {
+      "ABA_inconsistent": 100
+    },
+    "linear_global_drift": {
+      "ABA_consistent": 100,
+      "pairwise_A1_B_inconsistent": 100,
+      "pairwise_A2_B_inconsistent": 100
+    },
+    "localized_flicker_peak_at_probe": {
+      "ABA_inconsistent": 100
+    },
+    "low_snr": {
+      "ABA_indeterminate": 100
+    },
+    "object_motion": {
+      "ABA_inconsistent": 100
+    },
+    "records": 1300,
+    "scenarios": 13,
+    "seeds_per_scenario": 100,
+    "transient_pulse": {
+      "ABA_inconsistent": 100
+    }
+  },
+  "task_id": "APSV-01B",
+  "verification": {
+    "apsv_01a_targeted_tests": 12,
+    "apsv_01b_realraw_proxy_tests": 6,
+    "apsv_01b_synthetic_tests": 13,
+    "ast_parse": "PASS",
+    "combined_targeted_tests_passed": 31,
+    "duplicate_run_raw_and_summary": "BYTE_IDENTICAL",
+    "full_historical_repository_test_suite": "NOT_RERUN"
+  }
+}

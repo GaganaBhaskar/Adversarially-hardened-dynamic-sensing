@@ -1,0 +1,36 @@
+{
+  "approved_split_sha256": "1c40733bbd9bc17131de93e059f2ab32d4d155c9bb1fb69868014c438f90188a",
+  "bayer_phase_array_hashes_verified": 80,
+  "black_level": 0,
+  "calibrated_radiance_claim": false,
+  "camera_model": "SM-G925I",
+  "capture_exposure_groups": {
+    "sequence_1": "1/100 s",
+    "sequence_2": "nominal 1/60 s; stored rational 8333333/500000000 s"
+  },
+  "cfa": "GRBG",
+  "crop_shape": [
+    512,
+    512
+  ],
+  "dng_payloads_read_this_run": false,
+  "independent_test_accessed": false,
+  "input_frame_count": 80,
+  "iso": 100,
+  "native_dn_array_hashes_verified": 80,
+  "noise_coefficients_fitted": false,
+  "normalized_array_hashes_verified": 80,
+  "per_frame_array_hashes_rechecked": true,
+  "pinned_source_revision": "6d0169e354f11ce3d98c1ffa214f9acf9d373155",
+  "prior_noise_fit_performed": false,
+  "prior_optimizer_updates": 0,
+  "proxy_method": "normalized Bayer mosaic, 4x4 area average to 128x128, repeated as monochrome RGB input",
+  "raw_dng_payloads_copied": false,
+  "raw_dng_payloads_republished": false,
+  "sequence_count": 2,
+  "source_hash_values_published": false,
+  "unique_camera_counters": 80,
+  "unique_source_hashes": 80,
+  "validation_scenes_accessed": false,
+  "white_level": 1023
+}
