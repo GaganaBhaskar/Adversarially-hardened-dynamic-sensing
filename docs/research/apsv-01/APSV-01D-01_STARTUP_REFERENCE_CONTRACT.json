@@ -50,7 +50,13 @@
     "temporal_stability_check_implemented": false,
     "authenticated_startup_provenance_implemented": false,
     "safe_fallback_for_untrusted_startup_validated": false,
-    "physical_deployment_qualification": "requires an external authenticated operating procedure; not implemented or validated"
+    "physical_deployment_qualification": "requires an external authenticated operating procedure; not implemented or validated",
+    "synthetic_ablation_scope": {
+      "known_clean_startup_assumption_accepted": true,
+      "scope_limit": "APSV-01D A1-A3 synthetic software ablation only",
+      "physical_deployment_claim_allowed": false,
+      "physical_deployment_qualification_remains_open": true
+    }
   },
   "evaluation_only_information": [
     "clean_optical_scene",
@@ -69,7 +75,7 @@
     "A0 parity passes for R17, R18 and R20 seed-42 replays",
     "E03 clean-reference and recovery-limit characterization CI passes",
     "E04 static information-boundary tests pass in a full repository checkout",
-    "trusted-startup qualification and untrusted-startup fallback are explicitly resolved or bounded to synthetic benchmark scope"
+    "trusted startup is explicitly bounded to the controlled synthetic benchmark; no physical deployment claim is made"
   ],
   "non_goals": [
     "do not modify the frozen five-strategy fairness contract",
