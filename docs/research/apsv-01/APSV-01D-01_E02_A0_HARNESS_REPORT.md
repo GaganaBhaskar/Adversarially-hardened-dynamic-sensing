@@ -4,7 +4,7 @@
 **Research branch:** `research/apsv-01a-active-physical-self-verification`  
 **A0 wrapper implementation commit:** `c4a01587a20bc459ae193618363486eb6ff1d2fb`  
 **A0 wrapper hardening commit:** `c811859f1047ce549eb5a11555aa74bedd8630f0`  
-**A0 test commit:** `cbc8a005eb2fb58d3eb0d414ecfbeca7c927aea8`
+**A0 test commit:** `dc6de22e884e1ed2fc5248b37e6aced50471b667`
 
 ## Scope
 
@@ -21,7 +21,7 @@ Added:
 
 The parity comparator filters archived M5 trial records to S4 and compares every saved frame-record field and every saved regional-metric field. It reports numeric tolerances, maximum absolute/relative errors, record counts, mismatch count, and a bounded mismatch sample. The archived M5 JSON does not contain observation tensors, so tensor-level parity is explicitly not claimed.
 
-Three opt-in integration tests are prepared for R17, R18 and R20 at seed 42. Set `AHDS_RUN_APSV_A0_PARITY=1` to run the full deterministic S4 replays against the archived trials. They are skipped by default so a normal unit-test run cannot accidentally launch the full baseline replay.
+Three opt-in integration tests are prepared for R17, R18 and R20 at seed 42. Each test writes a compact JSON parity report to `results/apsv_01d/a0_parity/` before asserting the result. Set `AHDS_RUN_APSV_A0_PARITY=1` to run the full deterministic S4 replays against the archived trials. They are skipped by default so a normal unit-test run cannot accidentally launch the full baseline replay.
 
 ## Verification
 
