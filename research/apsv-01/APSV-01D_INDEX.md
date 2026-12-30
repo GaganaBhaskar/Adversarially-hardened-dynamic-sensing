@@ -39,4 +39,4 @@ The preflight and unit tests are diagnostic/software evidence only. Observabilit
 
 ## Next action
 
-Monitor the A0 parity and clean-limit workflows. Resolve the trusted-startup and startup-noise contract issues, then freeze provisional limits only after all three A0 scenario replays and characterization pass. Keep A1–A3 locked until those gates are accepted.
+Monitor A0 parity, E03 characterization and E04 static-boundary CI. Resolve trusted-startup and startup-noise contract issues, then freeze provisional limits only after all three A0 scenario replays and characterization pass. Keep A1–A3 locked until those gates are accepted.
