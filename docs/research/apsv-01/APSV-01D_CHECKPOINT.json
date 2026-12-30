@@ -138,19 +138,22 @@
   "targeted_test_result": "20 passed, 3 skipped (A0 full-replay integration tests gated)",
   "a0_parity_workflow_path": ".github/workflows/apsv-a0-parity.yml",
   "a0_parity_workflow_commit": "24215c190497d5a18347b7906a929e3933571171",
-  "a0_parity_workflow_run_id": 52806722915,
-  "a0_parity_workflow_run_head_sha": "24215c190497d5a18347b7906a929e3933571171",
+  "a0_parity_workflow_run_id": 52810980953,
+  "a0_parity_workflow_run_head_sha": "faba16bcfc3d733c338808f5e76275197bdc06a8",
   "a0_parity_workflow_run_status": "queued",
   "a0_parity_workflow_initial_commit": "50383bee28c7c60bb6187cafa633776cd9dd1c54",
   "a0_parity_workflow_current_commit": "24215c190497d5a18347b7906a929e3933571171",
   "a0_parity_workflow_run_ids": [
     52804860056,
-    52806722915
+    52806722915,
+    52810101840,
+    52810309396,
+    52810980953
   ],
   "a0_parity_workflow_run_52804860056_status": "queued",
   "a0_parity_workflow_run_52806722915_status": "queued",
-  "clean_limit_characterization_workflow_run_id": 52806722915,
-  "controller_information_boundary_audit_status": "PRELIMINARY_STATIC_AUDIT_COMPLETE_CI_TEST_PENDING_OPEN_STARTUP_ASSUMPTIONS",
+  "clean_limit_characterization_workflow_run_id": 52810980953,
+  "controller_information_boundary_audit_status": "PRELIMINARY_STATIC_AUDIT_COMPLETE_CI_RUN_QUEUED_OPEN_STARTUP_ASSUMPTIONS",
   "controller_information_boundary_audit_report": "docs/research/apsv-01/APSV-01D-01_E04_CONTROLLER_INFORMATION_BOUNDARY_AUDIT.md",
   "controller_information_boundary_audit_test": "tests/test_apsv_controller_information_boundary.py",
   "controller_information_boundary_static_tests_added": 5,
@@ -158,5 +161,10 @@
   "direct_ground_truth_feedback_found_in_inspected_a0_m5_s4_path": false,
   "trusted_clean_startup_precondition_open": true,
   "startup_noise_contract_scope_mismatch_open": true,
-  "controller_information_boundary_static_assertions": 10
+  "controller_information_boundary_static_assertions": 10,
+  "a0_parity_workflow_run_52810101840_status": "queued",
+  "a0_parity_workflow_run_52810309396_status": "queued",
+  "a0_parity_workflow_run_52810980953_status": "queued",
+  "controller_information_boundary_ci_run_id": 52810980953,
+  "controller_information_boundary_ci_status": "queued"
 }
