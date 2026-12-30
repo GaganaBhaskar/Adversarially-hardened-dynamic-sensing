@@ -100,12 +100,16 @@ def test_a0_parity_checker_rejects_exposure_or_metric_drift():
     assert report["mismatch_count"] == 2
 
 
-def test_a0_parity_rejects_scenario_or_seed_mismatch():
+def test_a0_parity_rejects_scenario_and_seed_mismatch():
     harness = _harness_stub()
     frame = _record(frame=0)
     regional = {**frame, "region": "full", "region_sample_count": 12}
     actual = {"frames": [frame], "regional_metrics": [regional]}
     archived = _archive([frame], [regional])
+    archived["scenario_spec"]["scenario_id"] = "R17"
+    with pytest.raises(ValueError, match="scenario_id"):
+        harness.compare_a0_to_archived_m5_s4(actual, archived)
+    archived["scenario_spec"]["scenario_id"] = "R18"
     archived["seed"] = 123
     with pytest.raises(ValueError, match="seed"):
         harness.compare_a0_to_archived_m5_s4(actual, archived)
