@@ -2,7 +2,8 @@
 
 **Status:** A0 wrapper and parity comparator implemented and unit-tested; full A0 replay NOT executed.  
 **Research branch:** `research/apsv-01a-active-physical-self-verification`  
-**A0 wrapper commit:** `c811859f1047ce549eb5a11555aa74bedd8630f0`  
+**A0 wrapper implementation commit:** `c4a01587a20bc459ae193618363486eb6ff1d2fb`  
+**A0 wrapper hardening commit:** `c811859f1047ce549eb5a11555aa74bedd8630f0`  
 **A0 test commit:** `cbc8a005eb2fb58d3eb0d414ecfbeca7c927aea8`
 
 ## Scope
