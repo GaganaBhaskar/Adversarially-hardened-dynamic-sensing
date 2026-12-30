@@ -8,10 +8,10 @@
 
 The inspected A0/M5 S4 call path has an explicit sensor-information boundary. The controller view is projected from exactly three sensor-result fields—`normalized_output`, `saturated`, and `adc_clipped`—and the S4 command receives that view, the applied `SensorConfig`, the M4 disturbance assessment, and the tracker state. The inspected path does not pass optical scenes, attack maps, attack/event labels, counterfactual captures, clean-reference metrics, or latent M2 electron tensors into the controller. A0 delegates directly to the frozen M5 S4 runner; the new APSV online estimator is not imported by M5 and is not integrated into A0.
 
-Two initialization issues remain open and must be resolved before claiming deployment-ready information-boundary assurance:
+One startup qualification issue remains open before claiming deployment-ready information-boundary assurance. The startup-noise difference is now explicitly scoped by E05; it must not be conflated across benchmarks:
 
 1. M5 S4 requires a trusted clean startup observation. The benchmark constructs it from the known clean synthetic scene. The controller checks clipping/censoring and reference coverage, but does not itself establish scene authenticity or temporal stability. This is an explicit privileged precondition, not an observed direct ground-truth feedback path.
-2. The frozen five-strategy fairness contract records `S4_initialization.sensor_noise_enabled = false`, while the multi-scenario M5 robustness harness uses `spec["noise_enabled"]` for the startup capture and archived R17 specifies `noise_enabled = true`. The permitted sensor fields remain the same, but the startup-noise assumption differs between these benchmark scopes and must be documented/reconciled before cross-benchmark claims.
+2. **Scope clarification (E05):** the frozen five-strategy fairness contract records `S4_initialization.sensor_noise_enabled = false`; the distinct multi-scenario M5 robustness benchmark uses `spec["noise_enabled"]`, and all nine archived trials set it to `true`. The E05 contract now records this scope distinction without changing the base contract. Do not claim identical startup-noise conditions across benchmarks.
 
 ## Audited sources
 
@@ -62,7 +62,7 @@ The M5 S4 setup creates a separate startup capture from `self.clean_scene` befor
 
 ### F7 — Startup noise policy differs between benchmark scopes
 
-The fairness contract's `S4_initialization` records `sensor_noise_enabled = false`. The multi-scenario `RobustnessHarness` instead sets `self.noise_enabled = bool(spec["noise_enabled"])` and uses that value in `capture_role`, including the `startup` role. The archived R17 seed-42 trial has `scenario_spec.noise_enabled = true`. This does not introduce a new sensor-result field or direct ground-truth feedback, but it means the startup-noise assumption is not identical across the base fairness benchmark and the noise-enabled M5 robustness trials. Keep the two scopes distinct and reconcile their initialization wording before claiming direct parity of startup conditions.
+The fairness contract's `S4_initialization` records `sensor_noise_enabled = false`. The multi-scenario `RobustnessHarness` instead sets `self.noise_enabled = bool(spec["noise_enabled"])` and uses that value in `capture_role`, including the `startup` role. The archived R17 seed-42 trial has `scenario_spec.noise_enabled = true`. This does not introduce a new sensor-result field or direct ground-truth feedback. E05 now formalizes the two benchmark scopes: the base fairness contract remains unchanged, and APSV-01D A0 uses the scenario-level noise policy. Do not claim identical startup-noise conditions across benchmarks.
 
 ### F8 — Physics and calibration limits remain
 
@@ -70,12 +70,12 @@ The M2 simulator is a simplified linear RGB model: no Bayer CFA, spectral respon
 
 ## Static regression tests added
 
-`tests/test_apsv_controller_information_boundary.py` adds five static regression tests covering ten source-level checks for the contract field set, controller-view projection, S4 command arguments, M4/M5 sensor-derived inputs, post-command evaluation captures, A0 delegation/A1–A3 lock, and the unintegrated status of the APSV estimator. The tests do not instantiate or modify M5. The current local evidence bundle does not contain the complete M5 source tree, so this new test module was syntax-compiled locally but is scheduled for execution in the full-checkout GitHub Actions workflow.
+`tests/test_apsv_controller_information_boundary.py` adds five static regression tests for the contract field set, controller-view projection, S4 command arguments, M4/M5 sensor-derived inputs, post-command evaluation captures, A0 delegation/A1–A3 lock, startup scope, and all nine archived noise-enabled trial specifications. The tests do not instantiate or modify M5. The current local evidence bundle does not contain the complete M5 source tree, so this new test module was syntax-compiled locally but is scheduled for execution in the full-checkout GitHub Actions workflow.
 
 ## Gate decision and next steps
 
 - **Preliminary static boundary result:** no direct ground-truth feedback path was found in the inspected A0/M5 S4 call graph.
 - **Open issue 1:** specify how a trusted clean startup is established and how scene stability/benignity is qualified.
-- **Open issue 2:** reconcile the no-noise startup condition in the fairness contract with the noise-enabled startup used by the multi-scenario robustness trials.
+- **Scope note (resolved by E05):** the base fairness and multi-scenario robustness startup-noise settings are distinct; preserve both contracts and do not conflate their conditions.
 - **Still pending:** A0 parity, E03 full-archive characterization, and E04 static-boundary CI. Five workflow runs (`52804860056`, `52806722915`, `52810101840`, `52810309396`, `52810980953`) were queued at last check; latest run `52810980953` includes the E04 tests and E03 characterization step.
 - **No unlock:** A1–A3 remain locked. Do not modify M5, integrate the APSV estimator, start the controlled ablation, train M6, access the independent test partition, or claim physical-camera validation until the existing gates and these startup assumptions are resolved.
