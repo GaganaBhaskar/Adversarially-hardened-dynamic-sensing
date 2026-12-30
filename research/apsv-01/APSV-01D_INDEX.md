@@ -1,6 +1,6 @@
 # APSV-01D — Observability-informed defensive reconfiguration
 
-**Current state:** APSV-01D-PREFLIGHT-01 complete. The APSV-01D-01 online observation-only estimator is implemented and 12 estimator, 5 A0 wrapper/comparator, and 3 clean-limit characterization unit tests pass. A0 full replay parity remains pending; A1-A3 are locked and the controlled ablation has NOT started.
+**Current state:** APSV-01D-PREFLIGHT-01 complete. The APSV-01D-01 online observation-only estimator is implemented and 12 estimator, 5 A0 wrapper/comparator, and 3 clean-limit characterization unit tests pass. A0 full replay parity workflow is queued. Clean-reference and recovery limits have been characterized provisionally from archived M5 S4 evidence; A1-A3 remain locked and the controlled ablation has NOT started.
 
 ## Preflight and implementation artifacts
 
@@ -33,4 +33,4 @@ The preflight and unit tests are diagnostic/software evidence only. Observabilit
 
 ## Next action
 
-Run `AHDS_RUN_APSV_A0_PARITY=1 pytest -q tests/test_apsv_a0_parity.py` in the complete AHDS environment. Do not unlock A1-A3 until all three scenario replays pass; then audit the controller information boundary and freeze clean-only non-inferiority/recovery limits.
+Monitor the A0 parity workflow and clean-limit characterization step. After A0 parity passes, freeze the provisional limits and complete the controller information-boundary audit before A1.
