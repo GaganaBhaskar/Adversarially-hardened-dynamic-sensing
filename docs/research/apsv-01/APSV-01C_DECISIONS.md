@@ -23,3 +23,7 @@ SNR and clipping cutoffs remain exploratory. Conversion-factor and read-noise st
 ## APSV-01C-D06 — Do not integrate the oracle map into M5/M6
 
 APSV-01D must first test information-preserving global control against clipping, dark/midtone SNR, clean-reference MAE and recovery smoothness. No M5/M6 behavior or independent test partition is changed by APSV-01C.
+
+## APSV-01C-D07 — Preserve raw per-image summaries and categorical maps privately
+
+The 12,800 per-image configuration rows, 320 per-image reachability rows, and 350 synthetic/real pixel-map bundles are preserved in the private evidence archive. The public branch contains only aggregate tables and hashes. Private rows use sequence and anonymous frame ordinal only; source-DNG identifiers, source hashes, camera counters and raw DNG payloads are not included.

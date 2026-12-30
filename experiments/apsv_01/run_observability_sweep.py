@@ -15,12 +15,16 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
+import io
 import json
 import math
 from pathlib import Path
 import statistics
 from statistics import NormalDist
+from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 
+import numpy as np
 import torch
 
 from ahds.module2_sensor.sensor_simulator import SensorConfig, simulate_sensor
@@ -88,15 +92,44 @@ def _config_id(exposure_ms: float, gain: float) -> str:
     return f"t{exposure_ms:g}_g{gain:g}"
 
 
+def _csv_text(rows: list[dict]) -> str:
+    if not rows:
+        raise ValueError("Refusing to write an empty result table.")
+    fields = list(dict.fromkeys(key for row in rows for key in row))
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=fields, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buffer.getvalue()
+
+
 def _write_csv(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    if not rows:
-        raise ValueError(f"Refusing to write empty result: {path}")
-    fields = list(dict.fromkeys(key for row in rows for key in row))
-    with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    path.write_text(_csv_text(rows), encoding="utf-8")
+
+
+def _write_gzip_csv(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = _csv_text(rows).encode("utf-8")
+    with path.open("wb") as handle:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=handle, mtime=0, compresslevel=9) as gz:
+            gz.write(payload)
+
+
+def _write_deterministic_npz(path: Path, arrays: dict[str, np.ndarray]) -> None:
+    """Write an NPZ with fixed ZIP timestamps and stable key order."""
+    if not arrays:
+        raise ValueError("Refusing to write an empty pixel-map archive.")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(path, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
+        for name in sorted(arrays):
+            buffer = io.BytesIO()
+            np.save(buffer, arrays[name], allow_pickle=False)
+            info = ZipInfo(f"{name}.npy", date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = ZIP_DEFLATED
+            info.create_system = 3
+            info.external_attr = 0o600 << 16
+            archive.writestr(info, buffer.getvalue(), compress_type=ZIP_DEFLATED, compresslevel=9)
 
 
 def _mean_std(values: list[float]) -> tuple[float, float]:
@@ -110,6 +143,7 @@ def _mean_std(values: list[float]) -> tuple[float, float]:
 def run_synthetic_sweep(analyzer: PixelObservabilityAnalyzer, size: int = 64):
     config_rows = []
     reachability_rows = []
+    pixel_arrays = {}
     scenes = build_synthetic_scenes(size)
     for scene_name, scene in scenes.items():
         for stratum_name, conversion, read_noise in MODEL_STRATA:
@@ -122,7 +156,10 @@ def run_synthetic_sweep(analyzer: PixelObservabilityAnalyzer, size: int = 64):
                 adc_bits=12,
             )
             configs = analyzer.build_config_grid(base, EXPOSURES_MS, GAINS)
-            result = analyzer.analyze_grid(scene, configs)
+            result = analyzer.analyze_grid(scene, configs, include_maps=True)
+            pixel_key = f"{scene_name}__{stratum_name}"
+            pixel_arrays[f"{pixel_key}__config_classes"] = result["class_maps"].cpu().numpy().astype(np.uint8)
+            pixel_arrays[f"{pixel_key}__reachable_class"] = result["reachable_class_map"].cpu().numpy().astype(np.uint8)
             for item in result["configuration_summaries"]:
                 config_rows.append({
                     "scene": scene_name,
@@ -139,7 +176,7 @@ def run_synthetic_sweep(analyzer: PixelObservabilityAnalyzer, size: int = 64):
                 "read_noise_electrons_assumed": read_noise,
                 **result["reachable_summary"],
             })
-    return config_rows, reachability_rows
+    return config_rows, reachability_rows, pixel_arrays
 
 
 def run_real_proxy_sweep(
@@ -158,6 +195,9 @@ def run_real_proxy_sweep(
     configs = analyzer.build_config_grid(nominal, EXPOSURES_MS, GAINS)
     config_accumulator: dict[tuple, dict[str, list[float]]] = {}
     reach_accumulator: dict[tuple, dict[str, list[float]]] = {}
+    private_config_rows = []
+    private_reach_rows = []
+    pixel_arrays = {}
     image_counts: dict[str, int] = {"sequence_1": 0, "sequence_2": 0}
 
     metric_names = (
@@ -170,14 +210,16 @@ def run_real_proxy_sweep(
         "unobservable_across_grid_fraction",
     )
 
-    for image_index, ((sequence, _ordinal), normalized_mosaic) in enumerate(sorted(frames.items()), 1):
+    for image_index, ((sequence, frame_ordinal), normalized_mosaic) in enumerate(sorted(frames.items()), 1):
         image_counts[sequence] += 1
         proxy = bayer_mosaic_to_intensity_proxy(normalized_mosaic)
         for scale_name, scale in REAL_PROXY_SCALES:
             # The scale is a synthetic multiplier on a native-DN-derived
             # intensity proxy; it is not an exposure or radiance calibration.
             scene = proxy * float(scale)
-            result = analyzer.analyze_grid(scene, configs, include_quantiles=False)
+            result = analyzer.analyze_grid(
+                scene, configs, include_quantiles=False, include_maps=True
+            )
             rkey = (sequence, scale_name, scale)
             if rkey not in reach_accumulator:
                 reach_accumulator[rkey] = {name: [] for name in reach_names}
@@ -185,6 +227,16 @@ def run_real_proxy_sweep(
                 reach_accumulator[rkey][name].append(
                     float(result["reachable_summary"][name])
                 )
+            private_reach_rows.append({
+                "sequence": sequence,
+                "anonymous_frame_ordinal": frame_ordinal,
+                "proxy_scale_stratum": scale_name,
+                "proxy_scale_multiplier": scale,
+                **result["reachable_summary"],
+            })
+            pixel_key = f"{sequence}__frame_{frame_ordinal:03d}__{scale_name}"
+            pixel_arrays[f"{pixel_key}__config_classes"] = result["class_maps"].cpu().numpy().astype(np.uint8)
+            pixel_arrays[f"{pixel_key}__reachable_class"] = result["reachable_class_map"].cpu().numpy().astype(np.uint8)
             for item in result["configuration_summaries"]:
                 key = (
                     sequence, scale_name, scale,
@@ -194,6 +246,14 @@ def run_real_proxy_sweep(
                     config_accumulator[key] = {name: [] for name in metric_names}
                 for name in metric_names:
                     config_accumulator[key][name].append(float(item[name]))
+                private_config_rows.append({
+                    "sequence": sequence,
+                    "anonymous_frame_ordinal": frame_ordinal,
+                    "proxy_scale_stratum": scale_name,
+                    "proxy_scale_multiplier": scale,
+                    "config_id": _config_id(item["exposure_ms"], item["gain"]),
+                    **item,
+                })
         if image_index % 10 == 0:
             print(f"APSV-01C real-proxy images={image_index}/80", flush=True)
 
@@ -248,12 +308,17 @@ def run_real_proxy_sweep(
         "sequence_aggregates_kept_separate": True,
         "per_image_rows_published": False,
         "pixel_maps_published": False,
+        "private_per_image_metrics_preserved": True,
+        "private_pixel_class_maps_preserved": True,
+        "private_per_image_config_row_count": len(private_config_rows),
+        "private_per_image_reachability_row_count": len(private_reach_rows),
+        "private_pixel_map_array_count": len(pixel_arrays),
         "source_hash_values_published": False,
         "raw_dng_payloads_read_this_run": False,
         "validation_scenes_accessed": False,
         "independent_test_accessed": False,
     })
-    return config_rows, reach_rows, input_audit
+    return config_rows, reach_rows, input_audit, private_config_rows, private_reach_rows, pixel_arrays
 
 
 def run_monte_carlo_validation(samples: int = 100000) -> list[dict]:
@@ -274,7 +339,8 @@ def run_monte_carlo_validation(samples: int = 100000) -> list[dict]:
         )
         scene_value = mu / (config.exposure_ms * config.electrons_per_unit_ms)
         scene = torch.full((3, 1, samples), scene_value, dtype=torch.float32)
-        simulated = simulate_sensor(scene, config, add_noise=True, seed=610000 + case_index)
+        seed = 610000 + case_index
+        simulated = simulate_sensor(scene, config, add_noise=True, seed=seed)
         observed_e = simulated["normalized_output"].double() * (
             config.full_well_electrons / config.gain
         )
@@ -301,6 +367,7 @@ def run_monte_carlo_validation(samples: int = 100000) -> list[dict]:
             "expected_electrons": mu,
             "gain": gain,
             "samples_per_channel": samples,
+            "seed": seed,
             "predicted_snr": predicted_snr,
             "empirical_adc_snr": empirical_snr,
             "snr_relative_error": abs(empirical_snr - predicted_snr) / max(predicted_snr, 1e-12),
@@ -325,9 +392,10 @@ def run_monte_carlo_validation(samples: int = 100000) -> list[dict]:
             mu = max(mu, 1.0)
             scene_value = mu / (config.exposure_ms * config.electrons_per_unit_ms)
             scene = torch.full((3, 1, samples), scene_value, dtype=torch.float32)
+            seed = 620000 + gain_index * 10 + probability_index
             simulated = simulate_sensor(
                 scene, config, add_noise=True,
-                seed=620000 + gain_index * 10 + probability_index,
+                seed=seed,
             )
             clip_event = (
                 simulated["saturated"]
@@ -343,6 +411,7 @@ def run_monte_carlo_validation(samples: int = 100000) -> list[dict]:
                 "expected_electrons": mu,
                 "gain": gain,
                 "samples_per_channel": samples,
+                "seed": seed,
                 "predicted_snr": "",
                 "empirical_adc_snr": "",
                 "snr_relative_error": "",
@@ -369,8 +438,11 @@ def main() -> None:
     analyzer = PixelObservabilityAnalyzer(thresholds=thresholds)
     base = SensorConfig()
     config_grid = analyzer.build_config_grid(base, EXPOSURES_MS, GAINS)
-    synthetic_config, synthetic_reach = run_synthetic_sweep(analyzer)
-    real_config, real_reach, input_audit = run_real_proxy_sweep(analyzer, args.archive_dir)
+    synthetic_config, synthetic_reach, synthetic_pixel_arrays = run_synthetic_sweep(analyzer)
+    (
+        real_config, real_reach, input_audit,
+        private_real_config_rows, private_real_reach_rows, real_pixel_arrays,
+    ) = run_real_proxy_sweep(analyzer, args.archive_dir)
     mc_rows = run_monte_carlo_validation(args.mc_samples)
 
     output = args.output_dir
@@ -380,6 +452,22 @@ def main() -> None:
     _write_csv(output / "APSV-01C_realraw_proxy_config_sweep.csv", real_config)
     _write_csv(output / "APSV-01C_realraw_proxy_reachability.csv", real_reach)
     _write_csv(output / "APSV-01C_monte_carlo_validation.csv", mc_rows)
+    private_output = output / "private"
+    private_output.mkdir(parents=True, exist_ok=True)
+    _write_gzip_csv(
+        private_output / "APSV-01C_private_realraw_proxy_per_image_config_metrics.csv.gz",
+        private_real_config_rows,
+    )
+    _write_gzip_csv(
+        private_output / "APSV-01C_private_realraw_proxy_per_image_reachability.csv.gz",
+        private_real_reach_rows,
+    )
+    _write_deterministic_npz(
+        private_output / "APSV-01C_private_synthetic_pixel_class_maps.npz", synthetic_pixel_arrays
+    )
+    _write_deterministic_npz(
+        private_output / "APSV-01C_private_realraw_pixel_class_maps.npz", real_pixel_arrays
+    )
     (output / "APSV-01C_realraw_proxy_input_audit.json").write_text(
         json.dumps(input_audit, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
@@ -405,6 +493,17 @@ def main() -> None:
             {"name": name, "multiplier": scale} for name, scale in REAL_PROXY_SCALES
         ],
         "real_raw_sequences_aggregated_separately": True,
+        "private_realraw_per_image_config_rows": len(private_real_config_rows),
+        "private_realraw_per_image_reachability_rows": len(private_real_reach_rows),
+        "private_synthetic_pixel_class_map_bundles": len(synthetic_pixel_arrays) // 2,
+        "private_realraw_pixel_class_map_bundles": len(real_pixel_arrays) // 2,
+        "private_artifacts_directory": "private/",
+        "private_artifacts": [
+            "private/APSV-01C_private_realraw_proxy_per_image_config_metrics.csv.gz",
+            "private/APSV-01C_private_realraw_proxy_per_image_reachability.csv.gz",
+            "private/APSV-01C_private_synthetic_pixel_class_maps.npz",
+            "private/APSV-01C_private_realraw_pixel_class_maps.npz",
+        ],
         "monte_carlo_cases": len(mc_rows),
         "monte_carlo_samples_per_channel_case": args.mc_samples,
         "monte_carlo_max_snr_relative_error": max(snr_errors),

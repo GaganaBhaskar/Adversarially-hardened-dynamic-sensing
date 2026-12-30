@@ -41,6 +41,17 @@
     "reliable_min_snr": 10.0
   },
   "physical_camera_capture_performed": false,
+  "private_artifacts": [
+    "private/APSV-01C_private_realraw_proxy_per_image_config_metrics.csv.gz",
+    "private/APSV-01C_private_realraw_proxy_per_image_reachability.csv.gz",
+    "private/APSV-01C_private_synthetic_pixel_class_maps.npz",
+    "private/APSV-01C_private_realraw_pixel_class_maps.npz"
+  ],
+  "private_artifacts_directory": "private/",
+  "private_realraw_per_image_config_rows": 12800,
+  "private_realraw_per_image_reachability_rows": 320,
+  "private_realraw_pixel_class_map_bundles": 320,
+  "private_synthetic_pixel_class_map_bundles": 30,
   "real_raw_proxy_images": 80,
   "real_raw_proxy_scale_strata": [
     {

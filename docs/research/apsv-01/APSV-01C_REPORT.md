@@ -12,8 +12,8 @@
 - Replayed the analysis across 80 previously accepted DNG-derived texture proxies, split into two separate 40-frame acquisition groups and four synthetic intensity-scale strata: 320 configuration rows and 8 reachability rows.
 - Rechecked 240 per-frame array SHA256 values and verified 80 unique source-DNG identities and 80 unique camera counters in memory. No source hashes or image identifiers were published.
 - Compared the analytic SNR/clipping approximations with 15 Monte Carlo cases from the unchanged M2 simulator, with 100,000 samples per channel per case.
-- Ran the combined targeted APSV-01A, APSV-01B and APSV-01C tests: **38 passed**.
-- Repeated the complete APSV-01C sweep independently. All seven result and audit files were byte-identical across the two runs; the per-file digests are preserved in `APSV-01C_REPEATABILITY_AUDIT.json`.
+- Ran the combined targeted APSV-01A, APSV-01B and APSV-01C tests: **40 passed**.
+- Repeated the complete APSV-01C sweep independently. All 11 output artifacts were byte-identical across the two runs: seven aggregate/public files and four private per-image/tensor files. Per-file digests are preserved in `APSV-01C_REPEATABILITY_AUDIT.json`.
 
 ## Synthetic reachability — nominal M2 assumptions
 
@@ -55,6 +55,18 @@ These results show that the envelope responds to both low-signal and high-clippi
 
 This validates the approximation against the current M2 simulator under the sampled conditions. It does not validate the simulator's assumptions against the physical camera. The Gaussian approximation to Poisson-plus-read noise remains an approximation.
 
+## Private raw numerical and tensor preservation
+
+The public repository contains only aggregate tables and audit metadata. The runner writes private files under `results/apsv_01c/private/`, which is protected by a `.gitignore` rule to prevent accidental publication. The complete per-image numerical outputs and derived categorical maps are retained in the private Library evidence bundle at `/Embedded project/APSV-01C_EVIDENCE_v3.zip`:
+
+- 12,800 per-image/per-scale/per-configuration metric rows (80 proxies × 4 scale strata × 40 configurations).
+- 320 per-image/per-scale reachability rows (80 proxies × 4 scale strata).
+- 320 real-proxy pixel-map bundles; each contains the 40 per-configuration class maps and one reachable-class map (640 arrays total).
+- 30 synthetic pixel-map bundles; each contains the 40 per-configuration class maps and one reachable-class map (60 arrays total).
+- Monte Carlo seed values are now recorded in the public case-level CSV.
+
+The private rows use only sequence name and within-sequence anonymous frame ordinal. They do not include source-DNG IDs, source hashes, camera counters, raw DNG payloads or the original image arrays. Continuous per-pixel SNR/clipping maps are not archived; the class maps and per-image scalar summaries are retained, and the analyzer can regenerate continuous maps from the preserved inputs and assumptions.
+
 ## Interpretation and limits
 
 1. **Observability is scene- and setting-dependent.** Dark regions may remain below the SNR floor; bright regions may exceed the ADC/full-well range. Mixed scenes can contain both at once.
@@ -83,3 +95,5 @@ The two configuration-level tables are stored as deterministic gzip-compressed C
 - `results/apsv_01c/APSV-01C_monte_carlo_validation.csv`
 - `results/apsv_01c/APSV-01C_RUN_SUMMARY.json`
 - `results/apsv_01c/APSV-01C_REPEATABILITY_AUDIT.json`
+
+Private per-image metrics and class-map arrays are stored only in the private Library evidence bundle; they are intentionally not committed to the public repository.

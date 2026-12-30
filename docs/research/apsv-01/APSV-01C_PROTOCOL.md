@@ -53,7 +53,7 @@ For expected photoelectrons \(\mu\), gain \(g\), full well \(F\), ADC maximum co
 - ADC/full-well clipping risk: a moment-matched Gaussian tail approximation to Poisson shot plus Gaussian read noise. The threshold accounts for the top ADC code being reached at approximately half an ADC LSB below analog full scale.
 - Relative quantization-noise standard deviation: \((\Delta_e/\sqrt{12})/\mu\).
 
-The clipping probability is an approximation, not an exact Poisson-Gaussian tail calculation. It was checked against the unchanged M2 simulator in the Monte Carlo validation described below.
+The clipping probability is an approximation, not an exact Poisson-Gaussian tail calculation. It was checked against the unchanged M2 simulator in the Monte Carlo validation described below. The case-level CSV records each fixed seed.
 
 ## Exploratory class thresholds
 
@@ -114,4 +114,4 @@ PYTHONPATH=src:. pytest -q \
   tests/test_apsv_observability.py
 ```
 
-The runner writes aggregate tables and an input audit. It does not write source-DNG payloads, per-image identifiers or per-pixel maps.
+The runner writes aggregate tables and an input audit for the public research branch. It also creates four private artifacts under the ignored `output/private/` directory: per-image config metrics (12,800 rows), per-image reachability metrics (320 rows), synthetic categorical class maps (30 bundles), and real-proxy categorical class maps (320 bundles). Keep those `private_` files in the private evidence bundle; do not publish them to the public repository. The private rows use only sequence plus anonymous within-sequence frame ordinal and contain no source-DNG IDs, source hashes or camera counters. No DNG payload or original image array is written by this study.

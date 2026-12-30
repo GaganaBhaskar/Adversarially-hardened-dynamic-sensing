@@ -29,3 +29,7 @@
 - `results/apsv_01c/APSV-01C_REPEATABILITY_AUDIT.json`
 
 The per-pixel reachability map is an oracle upper bound from known scene proxies, not a runtime estimate. Thresholds remain uncalibrated. No physical camera validation, M5/M6 integration or independent-test evaluation was performed.
+
+## Private evidence preservation
+
+The complete per-image numerical summaries and categorical pixel-class maps are preserved in the private Library evidence bundle at `/Embedded project/APSV-01C_EVIDENCE_v3.zip`. They are not committed to this public research branch; the runner writes them beneath an ignored `results/apsv_01c/private/` directory. The public repository retains aggregate tables, audit metadata, repeatability hashes and the reproducible runner.

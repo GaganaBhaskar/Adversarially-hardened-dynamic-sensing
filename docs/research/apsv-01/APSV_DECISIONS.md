@@ -39,3 +39,7 @@ The SNR, clipping-probability and relative-quantization cutoffs are exploratory 
 ## APSV-D10 — Defer M5/M6 integration until global control preserves clean information
 
 APSV-01D must evaluate clipping, dark/midtone SNR, clean-reference MAE and recovery smoothness before the observability concept is allowed to affect M5 or M6. The reserved independent test partition remains sealed.
+
+## APSV-D11 — Preserve per-image observability evidence outside the public repository
+
+APSV-01C retains the full per-image scalar metric rows and categorical class-map tensors in the private Library evidence bundle. Public GitHub outputs remain aggregate-only. Private row keys use sequence plus anonymous within-sequence ordinal; no source-DNG identifiers, source hashes, camera counters or DNG payloads are included.

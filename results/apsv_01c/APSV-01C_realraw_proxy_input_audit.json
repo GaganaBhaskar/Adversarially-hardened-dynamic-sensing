@@ -35,6 +35,11 @@
   "pixel_maps_published": false,
   "prior_noise_fit_performed": false,
   "prior_optimizer_updates": 0,
+  "private_per_image_config_row_count": 12800,
+  "private_per_image_metrics_preserved": true,
+  "private_per_image_reachability_row_count": 320,
+  "private_pixel_class_maps_preserved": true,
+  "private_pixel_map_array_count": 640,
   "proxy_method": "normalized Bayer mosaic, 4x4 area average to 128x128, repeated as monochrome RGB input",
   "proxy_replay_images_by_sequence": {
     "sequence_1": 40,

@@ -94,3 +94,44 @@ def test_invalid_scene_inputs_are_rejected():
     bad[0, 0, 0] = float("nan")
     with pytest.raises(ValueError, match="finite"):
         analyzer.evaluate_config(bad, config)
+
+
+def test_private_result_archives_are_deterministic_and_round_trip(tmp_path):
+    import gzip
+    import numpy as np
+    from ahds.module4_anomaly_detection.observability_analyzer import RELIABLE
+    from experiments.apsv_01.run_observability_sweep import (
+        _write_deterministic_npz,
+        _write_gzip_csv,
+    )
+
+    arrays = {
+        "case_a__config_classes": np.full((2, 8, 8), RELIABLE, dtype=np.uint8),
+        "case_a__reachable_class": np.full((8, 8), RELIABLE, dtype=np.uint8),
+    }
+    first = tmp_path / "first.npz"
+    second = tmp_path / "second.npz"
+    _write_deterministic_npz(first, arrays)
+    _write_deterministic_npz(second, arrays)
+    assert first.read_bytes() == second.read_bytes()
+    with np.load(first, allow_pickle=False) as archive:
+        assert np.array_equal(archive["case_a__config_classes"], arrays["case_a__config_classes"])
+        assert np.array_equal(archive["case_a__reachable_class"], arrays["case_a__reachable_class"])
+
+    rows = [{"frame": 1, "fraction": 0.5}, {"frame": 2, "fraction": 0.75}]
+    csv_a = tmp_path / "first.csv.gz"
+    csv_b = tmp_path / "second.csv.gz"
+    _write_gzip_csv(csv_a, rows)
+    _write_gzip_csv(csv_b, rows)
+    assert csv_a.read_bytes() == csv_b.read_bytes()
+    with gzip.open(csv_a, "rt", encoding="utf-8") as handle:
+        assert handle.read().splitlines() == ["frame,fraction", "1,0.5", "2,0.75"]
+
+
+def test_monte_carlo_validation_records_fixed_seeds():
+    from experiments.apsv_01.run_observability_sweep import run_monte_carlo_validation
+
+    rows = run_monte_carlo_validation(samples=20000)
+    seeds = [row["seed"] for row in rows]
+    assert len(rows) == 15
+    assert len(set(seeds)) == 15

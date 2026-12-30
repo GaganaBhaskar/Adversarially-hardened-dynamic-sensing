@@ -4,47 +4,84 @@
     {
       "byte_identical": true,
       "file": "APSV-01C_RUN_SUMMARY.json",
-      "run1_sha256": "a7e9d23607402938f48d1b2057da0806df5ec849088f75d00bc3a679dbd84d85",
-      "run2_sha256": "a7e9d23607402938f48d1b2057da0806df5ec849088f75d00bc3a679dbd84d85"
+      "private": false,
+      "run1_sha256": "78e55aadc5c2f41fe9763d5a65460939f5dc71ee0c4967aca6f15a3530c64399",
+      "run2_sha256": "78e55aadc5c2f41fe9763d5a65460939f5dc71ee0c4967aca6f15a3530c64399"
     },
     {
       "byte_identical": true,
       "file": "APSV-01C_monte_carlo_validation.csv",
-      "run1_sha256": "b7ad9634dc7cb62616664758adbb8b6a20a4a50abcf7ff759d19978842df8af7",
-      "run2_sha256": "b7ad9634dc7cb62616664758adbb8b6a20a4a50abcf7ff759d19978842df8af7"
+      "private": false,
+      "run1_sha256": "a2d8660d7117d947ed69cee92e094cd381701851878586aa27dc445258f645ff",
+      "run2_sha256": "a2d8660d7117d947ed69cee92e094cd381701851878586aa27dc445258f645ff"
     },
     {
       "byte_identical": true,
       "file": "APSV-01C_realraw_proxy_config_sweep.csv",
+      "private": false,
       "run1_sha256": "42aec681bb8f8d526262d6c3fd3456329012b6c574b80c86892bf5aa88a4c451",
       "run2_sha256": "42aec681bb8f8d526262d6c3fd3456329012b6c574b80c86892bf5aa88a4c451"
     },
     {
       "byte_identical": true,
       "file": "APSV-01C_realraw_proxy_input_audit.json",
-      "run1_sha256": "06a941a0905bf78d6cc3ea543da4fcc08b45b20d932ab65358704d5cb49c88c8",
-      "run2_sha256": "06a941a0905bf78d6cc3ea543da4fcc08b45b20d932ab65358704d5cb49c88c8"
+      "private": false,
+      "run1_sha256": "bd84e513fb84b7027c0a38164b5e19b19bbdb2c3a81c144202747c4461d68a9e",
+      "run2_sha256": "bd84e513fb84b7027c0a38164b5e19b19bbdb2c3a81c144202747c4461d68a9e"
     },
     {
       "byte_identical": true,
       "file": "APSV-01C_realraw_proxy_reachability.csv",
+      "private": false,
       "run1_sha256": "ae3fe98c72efa899e4605fd93eb7fb831efa172b70ddf2822e627c193bc30504",
       "run2_sha256": "ae3fe98c72efa899e4605fd93eb7fb831efa172b70ddf2822e627c193bc30504"
     },
     {
       "byte_identical": true,
       "file": "APSV-01C_synthetic_config_sweep.csv",
+      "private": false,
       "run1_sha256": "019e0b328df4ff57ae286f03f4a27d112ff6ce431d6434f815fdd0d8914109bb",
       "run2_sha256": "019e0b328df4ff57ae286f03f4a27d112ff6ce431d6434f815fdd0d8914109bb"
     },
     {
       "byte_identical": true,
       "file": "APSV-01C_synthetic_reachability.csv",
+      "private": false,
       "run1_sha256": "99f59c6a457c97034706061b49a189827ebb9e329d8015a35c512e2998aca459",
       "run2_sha256": "99f59c6a457c97034706061b49a189827ebb9e329d8015a35c512e2998aca459"
+    },
+    {
+      "byte_identical": true,
+      "file": "private/APSV-01C_private_realraw_pixel_class_maps.npz",
+      "private": true,
+      "run1_sha256": "bea6c24c116c052b195255801ea57605a3c93a7f215afe387fa58441f0bf7fc7",
+      "run2_sha256": "bea6c24c116c052b195255801ea57605a3c93a7f215afe387fa58441f0bf7fc7"
+    },
+    {
+      "byte_identical": true,
+      "file": "private/APSV-01C_private_realraw_proxy_per_image_config_metrics.csv.gz",
+      "private": true,
+      "run1_sha256": "098e5637b547468da14433a9221a0d8b2639de39dc695d529414aefa4ff74ca6",
+      "run2_sha256": "098e5637b547468da14433a9221a0d8b2639de39dc695d529414aefa4ff74ca6"
+    },
+    {
+      "byte_identical": true,
+      "file": "private/APSV-01C_private_realraw_proxy_per_image_reachability.csv.gz",
+      "private": true,
+      "run1_sha256": "7df6798452cb6aeb334543206118cda03c543693241b6701436a4916a27752d2",
+      "run2_sha256": "7df6798452cb6aeb334543206118cda03c543693241b6701436a4916a27752d2"
+    },
+    {
+      "byte_identical": true,
+      "file": "private/APSV-01C_private_synthetic_pixel_class_maps.npz",
+      "private": true,
+      "run1_sha256": "08e10ec6e9ac38b9a4ee2f3f86a70b944bd332748fa6af3fe0ec9f17d5a502d5",
+      "run2_sha256": "08e10ec6e9ac38b9a4ee2f3f86a70b944bd332748fa6af3fe0ec9f17d5a502d5"
     }
   ],
-  "files_compared": 7,
+  "files_compared": 11,
   "independent_repeats": 2,
+  "private_artifact_count": 4,
+  "public_artifact_count": 7,
   "task_id": "APSV-01C"
 }
