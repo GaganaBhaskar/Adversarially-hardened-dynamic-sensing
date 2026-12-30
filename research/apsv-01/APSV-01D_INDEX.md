@@ -1,6 +1,6 @@
 # APSV-01D — Observability-informed defensive reconfiguration
 
-**Current state:** APSV-01D-PREFLIGHT-01 complete. The APSV-01D-01 online observation-only estimator is implemented and 12 estimator, 5 A0 wrapper/comparator, and 3 clean-limit characterization unit tests pass. The A0 full-replay parity workflow is queued; parity is not yet verified. Clean-reference and recovery limits have been characterized provisionally from archived M5 S4 evidence. A preliminary static information-boundary audit found no direct ground-truth feedback path, but trusted-startup and startup-noise scope issues remain open. A1–A3 remain locked and the controlled ablation has NOT started.
+**Current state:** APSV-01D-PREFLIGHT-01 complete. The APSV-01D-01 online observation-only estimator is implemented and 12 estimator, 5 A0 wrapper/comparator, and 3 clean-limit characterization unit tests pass. The A0 full-replay parity workflow is queued; parity is not yet verified. Clean-reference and recovery limits have been characterized provisionally from archived M5 S4 evidence. A preliminary static information-boundary audit found no direct ground-truth feedback path, but trusted-startup qualification remains open; startup-noise scope is clarified by E05. A1–A3 remain locked and the controlled ablation has NOT started.
 
 ## Preflight and implementation artifacts
 
@@ -20,7 +20,9 @@
 - `tests/test_apsv_clean_limit_characterization.py` — clean negative-control, recovery trajectory and missing-metric unit tests.
 - `docs/research/apsv-01/APSV-01D-01_E03_CLEAN_LIMIT_CHARACTERIZATION.md` — provisional calibration and recovery-limit report.
 - `docs/research/apsv-01/APSV-01D-01_E04_CONTROLLER_INFORMATION_BOUNDARY_AUDIT.md` — preliminary static call-path audit; startup assumptions remain open.
-- `tests/test_apsv_controller_information_boundary.py` — static regression tests for permitted fields, S4 delegation and evaluation-only separation.
+- `tests/test_apsv_controller_information_boundary.py` — static regression tests for permitted fields, S4 delegation, evaluation-only separation and startup scope.
+- `docs/research/apsv-01/APSV-01D-01_STARTUP_REFERENCE_CONTRACT.json` — explicit noise-enabled multi-scenario startup scope; trusted-startup precondition remains open.
+- `docs/research/apsv-01/APSV-01D-01_E05_STARTUP_REFERENCE_PROTOCOL.md` — startup-reference lifecycle, trust precondition and benchmark-scope protocol.
 - `.github/workflows/apsv-a0-parity.yml` — branch-scoped CPU A0 parity and clean-limit characterization workflow.
 - `tests/test_apsv_online_observability.py` — 12 targeted tests.
 - `experiments/apsv_01/run_m5_observability_alignment.py`
@@ -39,4 +41,4 @@ The preflight and unit tests are diagnostic/software evidence only. Observabilit
 
 ## Next action
 
-Monitor A0 parity, E03 characterization and E04 static-boundary CI. Resolve trusted-startup and startup-noise contract issues, then freeze provisional limits only after all three A0 scenario replays and characterization pass. Keep A1–A3 locked until those gates are accepted.
+Monitor A0 parity, E03 characterization and E04 static-boundary CI. Validate the trusted-startup qualification; preserve the distinct E05 noise scopes. Freeze provisional limits only after all three A0 scenario replays and characterization pass. Keep A1–A3 locked until those gates are accepted.
