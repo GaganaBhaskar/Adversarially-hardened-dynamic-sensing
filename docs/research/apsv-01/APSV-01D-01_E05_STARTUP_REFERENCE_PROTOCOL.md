@@ -1,6 +1,6 @@
 # APSV-01D-01 / E05 — Startup-reference scope and qualification protocol
 
-**Status:** Benchmark-scope reconciliation COMPLETE; trusted-startup qualification remains OPEN. Documentation-only change; no M5 source, controller, or frozen benchmark artifact was modified. A1–A3 remain locked.  
+**Status:** Benchmark-scope reconciliation COMPLETE; trusted startup is BOUNDED TO THE SYNTHETIC A1–A3 ABLATION ONLY; physical-deployment qualification remains OPEN. Documentation-only change; no M5 source, controller, or frozen benchmark artifact was modified. A1–A3 remain locked pending A0/E03 gates.  
 **Source branch head at review:** `1637fed937fb9440c966b07867fbf481c3223868`
 
 ## 1. Purpose and scope
@@ -50,6 +50,7 @@ An eventual A-B-A active probe may provide evidence about sensor-response consis
 ## 5. Gate and decision
 
 - **Resolved:** the startup-noise difference is a benchmark-scope distinction. APSV-01D A0 uses the noise-enabled multi-scenario contract described here; the frozen five-strategy fairness contract remains unchanged.
-- **Open:** trusted-startup qualification and the untrusted-startup fallback are not implemented or validated.
+- **Bounded for this research milestone:** accept the harness-known clean startup only as a controlled synthetic-benchmark precondition for A1–A3; this is not an algorithmic trust claim.
+- **Open for physical deployment:** external trusted-startup provenance, temporal-stability qualification, and a validated untrusted-startup fallback are not implemented.
 - **Still pending:** A0 parity, E03 full-archive characterization CI, and E04 static-boundary CI.
 - **No unlock:** A1–A3 remain locked. Do not modify M5, integrate the APSV estimator, start the controlled ablation, train M6, access the independent test partition, or claim physical-camera validation until A0/E03 gates pass and startup trust is resolved or explicitly bounded as a synthetic-benchmark-only precondition.
