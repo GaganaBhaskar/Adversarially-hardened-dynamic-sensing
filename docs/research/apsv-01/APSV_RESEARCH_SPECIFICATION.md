@@ -33,21 +33,21 @@ M3 proposes a bounded 20% exposure reduction by default (10 ms to 8 ms in the in
 
 Let r = t_probe / t_reference. The current simulator's normalized ADC value y is inverted to an estimated electron count:
 
-\\[
-\\hat n = y\\,\\frac{F}{g}
-\\]
+\[
+\hat n = y\,\frac{F}{g}
+\]
 
 where F is full-well capacity and g is fixed gain. The predicted probe response is r times the reference estimate. The residual is:
 
-\\[
-\\epsilon = \\hat n_p-r\\hat n_r.
-\\]
+\[
+\epsilon = \hat n_p-r\hat n_r.
+\]
 
 For independent captures under a stationary photon field, the initial approximate residual variance is:
 
-\\[
-V=(r+r^2)\\hat n_r+(1+r^2)(\\sigma_r^2+\\Delta_e^2/12),\\quad z=\\epsilon/\\sqrt{\\max(V,\\varepsilon)}
-\\]
+\[
+V=(r+r^2)\hat n_r+(1+r^2)(\sigma_r^2+\Delta_e^2/12),\quad z=\epsilon/\sqrt{\max(V,\varepsilon)}
+\]
 
 where sigma_r is configured read-noise standard deviation and Delta_e = F/(g(2^b-1)) is the ADC step in electron units. This is an approximate standardized residual, not a calibrated probability. The detector uses observed ADC output and clipping masks; it does not read M2's latent expected_electrons or electrons tensors.
 
