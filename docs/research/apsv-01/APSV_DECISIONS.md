@@ -43,3 +43,7 @@ APSV-01D must evaluate clipping, dark/midtone SNR, clean-reference MAE and recov
 ## APSV-D11 — Preserve per-image observability evidence outside the public repository
 
 APSV-01C retains the full per-image scalar metric rows and categorical class-map tensors in the private Library evidence bundle. Public GitHub outputs remain aggregate-only. Private row keys use sequence plus anonymous within-sequence ordinal; no source-DNG identifiers, source hashes, camera counters or DNG payloads are included.
+
+## APSV-D12 — Keep observability separate from trust and reconstruction fidelity
+
+APSV-01D-PREFLIGHT-01 found that the clipping-risk component tracks existing M5 censoring under the shared M2 model, but this is not independent validation. The reliable class does not align with M5 valid-observation coverage, and a fully observable R20 pulse-disturbed frame still has high radiance-reconstruction error. Keep observability, active-probe consistency, censoring, SNR/quantization and reconstruction fidelity as separate signals. No M5/M6 integration until a controlled ablation demonstrates clean-reference MAE and recovery-smoothness preservation.

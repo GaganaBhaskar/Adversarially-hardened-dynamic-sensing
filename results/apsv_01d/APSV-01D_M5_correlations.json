@@ -1,0 +1,36 @@
+{
+  "task_id": "APSV-01D-PREFLIGHT-01",
+  "n_frames": 2700,
+  "n_trials": 9,
+  "overall": [
+    {"x":"observed_unobservable_fraction","y":"m5_censored_ratio","n":2700,"r":0.9976666513122906,"lower_95":0.9903681749544169,"upper_95":0.9990107549620012,"replicates":2000,"clusters":9,"method":"trial-cluster bootstrap"},
+    {"x":"observed_predicted_clip_risk_1pct_fraction","y":"m5_censored_ratio","n":2700,"r":0.9992800595656341,"lower_95":0.998919714252088,"upper_95":0.9993671285951257,"replicates":2000,"clusters":9,"method":"trial-cluster bootstrap"},
+    {"x":"clean_unobservable_fraction","y":"m5_full_clean_radiance_reconstruction_mae","n":2700,"r":0.19612491861457648,"lower_95":0.15886307178232772,"upper_95":0.33033224313820153,"replicates":2000,"clusters":9,"method":"trial-cluster bootstrap"},
+    {"x":"observed_unobservable_fraction","y":"m5_full_radiance_reconstruction_mae","n":2700,"r":0.2904070019658354,"lower_95":0.2598807135035334,"upper_95":0.3198665788663791,"replicates":2000,"clusters":9,"method":"trial-cluster bootstrap"},
+    {"x":"observed_unobservable_fraction","y":"m5_full_reference_mae","n":2700,"r":0.5802577944272475,"lower_95":0.4357240507310535,"upper_95":0.6481318370776017,"replicates":2000,"clusters":9,"method":"trial-cluster bootstrap"},
+    {"x":"observed_reliable_fraction","y":"m5_full_valid_observation_coverage","n":2700,"r":-0.0268002965287226,"lower_95":-0.08359468768897012,"upper_95":0.03729077078913206,"replicates":2000,"clusters":9,"method":"trial-cluster bootstrap"}
+  ],
+  "by_phase": {
+    "clean": {"n":1200,"clip_risk_vs_censored":{"n":1200,"r":null},"observed_unobservable_vs_radiance_mae":{"n":1200,"r":null},"clean_unobservable_vs_clean_mae":{"n":1200,"r":null}},
+    "disturbance": {"n":600,"clip_risk_vs_censored":{"n":600,"r":0.9992642312105617},"observed_unobservable_vs_radiance_mae":{"n":600,"r":-0.1317496882176721},"clean_unobservable_vs_clean_mae":{"n":600,"r":0.12949107029760318}},
+    "recovery": {"n":900,"clip_risk_vs_censored":{"n":900,"r":null},"observed_unobservable_vs_radiance_mae":{"n":900,"r":0.20745727688188312},"clean_unobservable_vs_clean_mae":{"n":900,"r":0.20744683496093172}}
+  },
+  "by_scenario": {
+    "R17": {"n":900,"clip_risk_vs_censored":{"n":900,"r":0.9993808508447481},"observed_unobservable_vs_radiance_mae":{"n":900,"r":0.23581587062202714}},
+    "R18": {"n":900,"clip_risk_vs_censored":{"n":900,"r":null},"observed_unobservable_vs_radiance_mae":{"n":900,"r":null}},
+    "R20": {"n":900,"clip_risk_vs_censored":{"n":900,"r":0.9988892044269782},"observed_unobservable_vs_radiance_mae":{"n":900,"r":0.28099026585612075}}
+  },
+  "clip_risk_error": {
+    "n":2700,
+    "bias":0.00016380781008873454,
+    "mae":0.00016381534529320984,
+    "rmse":0.0006338166451698369,
+    "within_1_percentage_point":1.0,
+    "within_5_percentage_points":1.0
+  },
+  "interpretation_notes": [
+    "The near-perfect clip-risk/censoring agreement is a model-consistency check, not independent validation: both use the same M2 assumptions and reconstructed scene.",
+    "Pooled observability/MAE associations are phase-confounded; the disturbance-only association between observed unobservable fraction and radiance reconstruction MAE is negative in this sample.",
+    "APSV reliable-class fraction is not equivalent to M5 valid-observation coverage."
+  ]
+}

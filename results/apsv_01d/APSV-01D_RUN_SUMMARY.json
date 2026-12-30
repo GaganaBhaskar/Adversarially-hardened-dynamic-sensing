@@ -1,0 +1,23 @@
+{
+  "task_id": "APSV-01D-PREFLIGHT-01",
+  "source_trial_count": 9,
+  "trial_ids": ["R17_seed_42", "R17_seed_123", "R17_seed_2026", "R18_seed_42", "R18_seed_123", "R18_seed_2026", "R20_seed_42", "R20_seed_123", "R20_seed_2026"],
+  "scenario_families": ["R17", "R18", "R20"],
+  "seeds": [42, 123, 2026],
+  "noise_enabled": true,
+  "strategy_count": 5,
+  "frames_per_trial": 300,
+  "frame_rows": 2700,
+  "sample_stride": 2,
+  "sampled_pixels_per_frame": 16384,
+  "total_sampled_frame_pixels": 44236800,
+  "trial_cluster_bootstrap_replicates": 2000,
+  "frame_table_path": "results/apsv_01d/APSV-01D_M5_frame_alignment.csv",
+  "frame_table_git_blob_sha1": "c18de319e0acb0de108df7117c7b4a2e083400ab",
+  "frame_table_sha256": "8e48f02e363685cebc07545199baf5c87f6bceac04b19a8c1a21a1bbb04ebed6",
+  "controller_rerun": false,
+  "controller_modified": false,
+  "m6_training": false,
+  "independent_test_accessed": false,
+  "method": "Retrospective model-based observability fractions from M1 scene-generation rules and APSV-01C M2 equations, joined to existing M5 full-region frame metrics. Two representative frames were cross-checked against the Python PixelObservabilityAnalyzer."
+}

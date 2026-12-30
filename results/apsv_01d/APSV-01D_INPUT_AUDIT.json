@@ -1,0 +1,38 @@
+{
+  "task_id": "APSV-01D-PREFLIGHT-01",
+  "source_repository": "GaganaBhaskar/Adversarially-hardened-dynamic-sensing",
+  "source_branch": "research/apsv-01a-active-physical-self-verification",
+  "source_branch_head": "d116d3de10a9dab8d44494851987b39f83d294cd",
+  "source_trial_files": [
+    {"path":"results/module5/multi_scenario_robustness/trials/R17_seed_42.json","git_blob_sha":"ccc32d9b90246ce133bfe80140d7c799d744e358"},
+    {"path":"results/module5/multi_scenario_robustness/trials/R17_seed_123.json","git_blob_sha":"c27643b2999ee1e8488ece6061e9eb1d51c67652"},
+    {"path":"results/module5/multi_scenario_robustness/trials/R17_seed_2026.json","git_blob_sha":"64a95170c6da3f9466ca582344211e14d12786ab"},
+    {"path":"results/module5/multi_scenario_robustness/trials/R18_seed_42.json","git_blob_sha":"18f5bdbc8347a3df118fb216220ebfb6b7ccd948"},
+    {"path":"results/module5/multi_scenario_robustness/trials/R18_seed_123.json","git_blob_sha":"81a79445a372a6d4fdf6acd3b171f1134be514e0"},
+    {"path":"results/module5/multi_scenario_robustness/trials/R18_seed_2026.json","git_blob_sha":"9b1224bd605c21cf72d9892fc548ab4254a1e28e"},
+    {"path":"results/module5/multi_scenario_robustness/trials/R20_seed_42.json","git_blob_sha":"c6c68600864013b76d4ec8edea23e1ac5a6d17ce"},
+    {"path":"results/module5/multi_scenario_robustness/trials/R20_seed_123.json","git_blob_sha":"ccbbc270da24b6370d89489e8713a93c75ab41a2"},
+    {"path":"results/module5/multi_scenario_robustness/trials/R20_seed_2026.json","git_blob_sha":"5f10b28f50c029d219742bb0be4bb7167c1e008b"}
+  ],
+  "source_code_files": [
+    {"path":"src/ahds/module1_environment/optical_environment.py","git_blob_sha":"bd0b5b7588bd6664af1b607d220d5360b4531d4a"},
+    {"path":"src/ahds/module1_environment/optical_scenarios.py","git_blob_sha":"5494ccf4ac8cc64993c641a8f7cff04107f8179b"},
+    {"path":"src/ahds/module2_sensor/sensor_simulator.py","git_blob_sha":"b7eba03dfc74d1afd1a35a3345f16513bde43203"},
+    {"path":"src/ahds/module4_anomaly_detection/observability_analyzer.py","git_blob_sha":"e081b7e989eb39a141a4214ae3da3e37449d7645"},
+    {"path":"experiments/module5/robustness_scenarios.py","git_blob_sha":"51595fec5725064b6e02e6e1608661874154e545"}
+  ],
+  "selection": "All nine existing M5 trials with noise_enabled=true: R17, R18, R20; seeds 42, 123, 2026.",
+  "excluded": "The remaining 17 M5 trials are noise-disabled and excluded from this noise-model alignment.",
+  "frame_rows": 2700,
+  "strategies": ["S0", "S1", "S2", "S3", "S4"],
+  "frames_per_strategy_per_trial": 60,
+  "joined_region": "full",
+  "sample_stride": 2,
+  "sampled_pixels_per_frame": 16384,
+  "frame_table_git_blob_sha1": "c18de319e0acb0de108df7117c7b4a2e083400ab",
+  "frame_table_sha256": "8e48f02e363685cebc07545199baf5c87f6bceac04b19a8c1a21a1bbb04ebed6",
+  "no_controller_changes": true,
+  "no_m5_rerun": true,
+  "no_m6_training": true,
+  "no_independent_test_access": true
+}
