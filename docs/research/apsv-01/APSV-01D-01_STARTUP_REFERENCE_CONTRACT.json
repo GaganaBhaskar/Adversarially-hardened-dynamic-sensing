@@ -1,0 +1,81 @@
+{
+  "contract_id": "APSV-01D-01-STARTUP-01",
+  "status": "BENCHMARK_SCOPE_RECONCILED_TRUST_QUALIFICATION_OPEN",
+  "scope": "APSV-01D A0 multi-scenario M5 robustness benchmark",
+  "source_branch_head_at_review": "1637fed937fb9440c966b07867fbf481c3223868",
+  "base_fairness_contract": "docs/module5/five_strategy_fairness_contract.json",
+  "scope_relationship": "The five-strategy fairness benchmark and multi-scenario robustness benchmark are distinct configurations. The frozen base contract remains unchanged; this contract records the scenario-level startup-noise policy for APSV-01D A0.",
+  "controller_information_boundary": {
+    "inherited_from_base_contract": true,
+    "permitted_sensor_fields": [
+      "normalized_output",
+      "saturated",
+      "adc_clipped"
+    ],
+    "ground_truth_feedback_allowed": false
+  },
+  "startup_capture": {
+    "role": "startup",
+    "separate_startup_capture": true,
+    "before_frame_zero": true,
+    "count_as_comparative_frame": false,
+    "reuse_evaluation_reference_object": false,
+    "scene_source": "known_clean_synthetic_base_scene",
+    "controller_projection": "FiveStrategyHarness.controller_view",
+    "noise_policy": "scenario_spec.noise_enabled",
+    "all_archived_trials_noise_enabled": true,
+    "archived_trial_count": 9,
+    "scenario_families": [
+      "R17",
+      "R18",
+      "R20"
+    ],
+    "seeds": [
+      42,
+      123,
+      2026
+    ]
+  },
+  "trusted_startup_precondition": {
+    "required": true,
+    "source_in_synthetic_benchmark": "experiment harness supplies a known-clean synthetic scene before frame zero",
+    "controller_self_verifies_scene_benignity": false,
+    "controller_self_verifies_temporal_stability": false,
+    "existing_controller_checks": [
+      "clipping_fraction",
+      "censored_fraction",
+      "minimum_common_fraction"
+    ],
+    "independent_benignity_check_implemented": false,
+    "temporal_stability_check_implemented": false,
+    "authenticated_startup_provenance_implemented": false,
+    "safe_fallback_for_untrusted_startup_validated": false,
+    "physical_deployment_qualification": "requires an external authenticated operating procedure; not implemented or validated"
+  },
+  "evaluation_only_information": [
+    "clean_optical_scene",
+    "actual_optical_scene",
+    "attack_map",
+    "attack_active",
+    "event_active",
+    "phase_label",
+    "reference_result_R",
+    "counterfactual_result_C",
+    "evaluation_region_masks",
+    "expected_electrons",
+    "electrons"
+  ],
+  "acceptance_before_a1": [
+    "A0 parity passes for R17, R18 and R20 seed-42 replays",
+    "E03 clean-reference and recovery-limit characterization CI passes",
+    "E04 static information-boundary tests pass in a full repository checkout",
+    "trusted-startup qualification and untrusted-startup fallback are explicitly resolved or bounded to synthetic benchmark scope"
+  ],
+  "non_goals": [
+    "do not modify the frozen five-strategy fairness contract",
+    "do not modify M5 S4",
+    "do not integrate the APSV online estimator before controlled ablation authorization",
+    "do not unlock A1-A3",
+    "do not claim physical-camera validation"
+  ]
+}
