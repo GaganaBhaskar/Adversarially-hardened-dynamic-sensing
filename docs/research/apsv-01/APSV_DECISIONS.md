@@ -55,3 +55,9 @@ The APSV-01C `PixelObservabilityAnalyzer` uses a supplied M1 scene proxy and is 
 ## APSV-D14 — Keep online observability observation-only and censoring explicit
 
 The APSV-01D-01 online estimator consumes only `normalized_output`, `saturated` and `adc_clipped` from the permitted M5 sensor view plus the applied `SensorConfig`. It derives a radiance-like proxy, model-based clipping risk, SNR deficit and relative quantization uncertainty without reading latent M2 electron tensors or M1 ground truth. Clipped, top-code and below-signal-floor pixels are `INDETERMINATE` rather than imputed. Its cutoffs remain uncalibrated; it must not affect M5 until additive-harness A0 parity and clean-only non-inferiority/recovery gates pass.
+
+
+
+## APSV-D15 — A0 is a transparent delegation to frozen M5 S4
+
+The APSVRobustnessHarness A0 path calls the existing RobustnessHarness S4 runner directly and returns its result unchanged. No APSV signal or controller branch may enter A0. A1-A3 remain locked until the saved frame and regional-metric trajectories pass the archived S4 parity replay and clean-only non-inferiority/recovery limits are frozen. The parity comparator does not claim observation-tensor parity because those tensors are not present in the archived M5 trial JSON.
