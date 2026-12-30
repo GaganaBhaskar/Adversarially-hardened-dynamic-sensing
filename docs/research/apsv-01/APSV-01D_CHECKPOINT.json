@@ -61,7 +61,7 @@
   "a0_test_git_blob_sha": "72f2b1d0634104cf2c2ede8428faa17b4354a79a",
   "a0_harness_status": "IMPLEMENTED_UNIT_TESTED",
   "a0_parity_comparator_status": "IMPLEMENTED_UNIT_TESTED",
-  "a0_full_replay_status": "NOT_EXECUTED",
+  "a0_full_replay_status": "QUEUED_NOT_STARTED",
   "a0_full_replay_scenarios_pending": [
     "R17_seed_42",
     "R18_seed_42",
@@ -135,5 +135,10 @@
       "controller_exposure_change_count_max": 0
     }
   },
-  "targeted_test_result": "20 passed, 3 skipped (A0 full-replay integration tests gated)"
+  "targeted_test_result": "20 passed, 3 skipped (A0 full-replay integration tests gated)",
+  "a0_parity_workflow_path": ".github/workflows/apsv-a0-parity.yml",
+  "a0_parity_workflow_commit": "50383bee28c7c60bb6187cafa633776cd9dd1c54",
+  "a0_parity_workflow_run_id": 52804860056,
+  "a0_parity_workflow_run_head_sha": "50383bee28c7c60bb6187cafa633776cd9dd1c54",
+  "a0_parity_workflow_run_status": "queued"
 }
