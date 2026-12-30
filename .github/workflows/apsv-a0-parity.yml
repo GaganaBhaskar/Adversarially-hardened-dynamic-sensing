@@ -8,6 +8,7 @@ on:
       - .github/workflows/apsv-a0-parity.yml
       - experiments/apsv_01/**
       - tests/test_apsv_a0_parity.py
+      - tests/test_apsv_clean_limit_characterization.py
       - tests/test_apsv_online_observability.py
       - src/ahds/module1_environment/**
       - src/ahds/module2_sensor/**
@@ -46,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip
-          python -m pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install torch==2.14.1+cpu --extra-index-url https://download.pytorch.org/whl/cpu
           python -m pip install numpy==2.4.6 pandas==2.2.3 pytest==8.4.2
 
       - name: Verify runtime and run E01 plus A0 parity tests
@@ -66,13 +67,16 @@ jobs:
           torch.set_num_threads(1)
           PY
           mkdir -p results/apsv_01d/a0_parity
-          pytest -q -vv tests/test_apsv_online_observability.py tests/test_apsv_a0_parity.py 2>&1 | tee results/apsv_01d/a0_parity/pytest.log
+          python experiments/apsv_01/characterize_m5_clean_recovery_limits.py
+          pytest -q -vv tests/test_apsv_online_observability.py tests/test_apsv_a0_parity.py tests/test_apsv_clean_limit_characterization.py 2>&1 | tee results/apsv_01d/a0_parity/pytest.log
 
       - name: Upload A0 parity reports and test log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: apsv-a0-parity-${{ github.sha }}
-          path: results/apsv_01d/a0_parity/
+          path: |
+            results/apsv_01d/a0_parity/
+            results/apsv_01d/APSV-01D-01_CLEAN_LIMIT_CHARACTERIZATION.json
           if-no-files-found: warn
           retention-days: 30

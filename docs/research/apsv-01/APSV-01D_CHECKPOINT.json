@@ -4,7 +4,7 @@
   "status": "PREFLIGHT_COMPLETE_IMPLEMENTATION_IN_PROGRESS_CONTROLLED_ABLATION_PENDING",
   "source_branch": "research/apsv-01a-active-physical-self-verification",
   "source_branch_head_before_e01": "327a6c9d81cc8885346fc212000fbd718374fdc2",
-  "source_branch_head_at_analysis": "dc6de22e884e1ed2fc5248b37e6aced50471b667",
+  "source_branch_head_at_analysis": "242b29caa92e1cd535b6b59a11080fdd10dd3a6e",
   "estimator_implementation_commit": "82fe725b5e28dc64e07e7bcf1585c3823876ae98",
   "estimator_test_commit": "52102ec7aecfbe04d04e8ef5624ebce3ee569daa",
   "source_trial_count": 9,
@@ -47,14 +47,14 @@
   "independent_test_accessed": false,
   "physical_camera_validation": false,
   "controlled_ablation_started": false,
-  "apsv_01d_01_status": "ONLINE_ESTIMATOR_AND_A0_WRAPPER_UNIT_TESTED_A0_CI_QUEUED",
+  "apsv_01d_01_status": "ONLINE_ESTIMATOR_A0_CI_QUEUED_CLEAN_LIMITS_PROVISIONAL",
   "apsv_01d_01_arms": [
     "A0: frozen M5 S4 DADRC",
     "A1: DADRC plus A-B-A probe consistency",
     "A2: DADRC plus online observability components",
     "A3: DADRC plus both APSV signals"
   ],
-  "next_action": "Monitor GitHub Actions run 52804860056 for R17/R18/R20 seed-42 A0 parity. Do not unlock A1-A3 until all three pass and clean-only non-inferiority/recovery limits are frozen.",
+  "next_action": "Monitor the queued A0 parity workflow and clean-limit characterization step. After A0 parity passes, freeze the provisional clean-reference and recovery limits, complete the controller information-boundary audit, then unlock A1 implementation.",
   "a0_harness_implementation_commit": "c4a01587a20bc459ae193618363486eb6ff1d2fb",
   "a0_parity_test_commit": "dc6de22e884e1ed2fc5248b37e6aced50471b667",
   "a0_harness_git_blob_sha": "0ece6b96825cabce8a0dd2ebf93144f1409b2b8d",
@@ -73,5 +73,67 @@
   "a1_a2_a3_implemented": false,
   "a0_parity_comparison_scope": "All saved S4 frame-record fields and all saved S4 regional-metric fields; archived M5 JSON does not contain observation tensors.",
   "a0_integration_test_gate": "AHDS_RUN_APSV_A0_PARITY=1 pytest -q tests/test_apsv_a0_parity.py",
-  "a0_harness_hardening_commit": "c811859f1047ce549eb5a11555aa74bedd8630f0"
+  "a0_harness_hardening_commit": "c811859f1047ce549eb5a11555aa74bedd8630f0",
+  "clean_limit_characterization_status": "BASELINE_SUMMARY_COMPUTED_SCRIPT_UNIT_TESTED_CI_EXECUTION_PENDING",
+  "clean_limit_characterization_script": "experiments/apsv_01/characterize_m5_clean_recovery_limits.py",
+  "clean_limit_characterization_test": "tests/test_apsv_clean_limit_characterization.py",
+  "clean_limit_characterization_unit_tests_passed": 3,
+  "clean_limit_characterization_full_script_executed_locally": false,
+  "clean_reference_mae_primary_metric": "reference_mae",
+  "clean_reference_mae_thresholds_by_illumination": {
+    "canonical": 0.0025417751399800185,
+    "dusk": 0.002
+  },
+  "clean_reference_mae_calibration": {
+    "canonical": {
+      "seeds": [
+        91001,
+        91002,
+        91003
+      ],
+      "sample_count": 60,
+      "mean_clean_mae": 0.002304286160506308,
+      "maximum_clean_mae": 0.0023107046727091074,
+      "disturbance_results_used": false
+    },
+    "dusk": {
+      "seeds": [
+        91001,
+        91002,
+        91003
+      ],
+      "sample_count": 60,
+      "mean_clean_mae": 0.001609462487976998,
+      "maximum_clean_mae": 0.001614289009012282,
+      "disturbance_results_used": false
+    }
+  },
+  "clean_reference_mae_max_observed_by_scenario": {
+    "R17": 0.00237822534261518,
+    "R18": 0.0023123816062048485,
+    "R20": 0.0016563018020743965
+  },
+  "recovery_smoothness_limits_frozen": false,
+  "provisional_recovery_smoothness_limits": {
+    "R17": {
+      "recovery_delay_frames_max": 7,
+      "recovery_exposure_total_variation_ms_max": 3.92246875,
+      "recovery_max_exposure_step_ms_max": 1.60446825,
+      "recovery_overshoot_ms_max": 0,
+      "stable_hold_frames_after_restore_min": 23
+    },
+    "R20": {
+      "recovery_delay_frames_max": 7,
+      "recovery_exposure_total_variation_ms_max": 4.211875,
+      "recovery_max_exposure_step_ms_max": 1.60446825,
+      "recovery_overshoot_ms_max": 0,
+      "stable_hold_frames_after_restore_min": 23
+    },
+    "R18_clean_negative_control": {
+      "controller_exposure_total_variation_ms_max": 0,
+      "controller_max_exposure_step_ms_max": 0,
+      "controller_exposure_change_count_max": 0
+    }
+  },
+  "targeted_test_result": "20 passed, 3 skipped (A0 full-replay integration tests gated)"
 }

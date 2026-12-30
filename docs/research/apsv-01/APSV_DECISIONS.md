@@ -61,3 +61,9 @@ The APSV-01D-01 online estimator consumes only `normalized_output`, `saturated` 
 ## APSV-D15 — A0 is a transparent delegation to frozen M5 S4
 
 The APSVRobustnessHarness A0 path calls the existing RobustnessHarness S4 runner directly and returns its result unchanged. No APSV signal or controller branch may enter A0. A1-A3 remain locked until the saved frame and regional-metric trajectories pass the archived S4 parity replay and clean-only non-inferiority/recovery limits are frozen. The parity comparator does not claim observation-tensor parity because those tensors are not present in the archived M5 trial JSON.
+
+
+
+## APSV-D16 — Calibrated clean-reference MAE and recovery limits remain provisional until A0 parity
+
+Use regional `reference_mae` on `phase == clean` as the primary calibrated clean-only gate. The committed noise-recovery calibration provides ceilings of 0.0025417751399800185 for canonical illumination and 0.002 for dusk, using 60 clean-only samples per mode and no disturbance outcomes. Do not apply these ceilings to `clean_radiance_reconstruction_mae`, which is a separate diagnostic. Archived S4 R17/R20 recovery trajectories provide scenario-specific candidate limits for delay, exposure total variation, maximum recovery step, overshoot and stable hold. Keep all candidate limits provisional until the independent A0 replay parity gate passes. Probe-capture exposure changes must be logged separately from the M5 controller exposure trajectory.
