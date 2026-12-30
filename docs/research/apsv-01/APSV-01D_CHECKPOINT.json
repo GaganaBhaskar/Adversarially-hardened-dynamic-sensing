@@ -4,14 +4,28 @@
   "status": "PREFLIGHT_COMPLETE_IMPLEMENTATION_IN_PROGRESS_CONTROLLED_ABLATION_PENDING",
   "source_branch": "research/apsv-01a-active-physical-self-verification",
   "source_branch_head_before_e01": "327a6c9d81cc8885346fc212000fbd718374fdc2",
-  "source_branch_head_at_analysis": "52102ec7aecfbe04d04e8ef5624ebce3ee569daa",
+  "source_branch_head_at_analysis": "cbc8a005eb2fb58d3eb0d414ecfbeca7c927aea8",
   "estimator_implementation_commit": "82fe725b5e28dc64e07e7bcf1585c3823876ae98",
   "estimator_test_commit": "52102ec7aecfbe04d04e8ef5624ebce3ee569daa",
   "source_trial_count": 9,
-  "source_scenario_families": ["R17", "R18", "R20"],
-  "source_seeds": [42, 123, 2026],
+  "source_scenario_families": [
+    "R17",
+    "R18",
+    "R20"
+  ],
+  "source_seeds": [
+    42,
+    123,
+    2026
+  ],
   "noise_enabled_only": true,
-  "strategies": ["S0", "S1", "S2", "S3", "S4"],
+  "strategies": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
   "frame_rows": 2700,
   "sample_stride": 2,
   "sampled_pixels_per_frame": 16384,
@@ -33,12 +47,30 @@
   "independent_test_accessed": false,
   "physical_camera_validation": false,
   "controlled_ablation_started": false,
-  "apsv_01d_01_status": "ONLINE_ESTIMATOR_IMPLEMENTED_UNIT_TESTED_HARNESS_AND_A0_PARITY_PENDING",
+  "apsv_01d_01_status": "ONLINE_ESTIMATOR_AND_A0_WRAPPER_UNIT_TESTED_FULL_A0_PARITY_PENDING",
   "apsv_01d_01_arms": [
     "A0: frozen M5 S4 DADRC",
     "A1: DADRC plus A-B-A probe consistency",
     "A2: DADRC plus online observability components",
     "A3: DADRC plus both APSV signals"
   ],
-  "next_action": "Implement additive APSVRobustnessHarness and A0 parity test against archived M5 S4. Audit the controller information boundary and freeze clean-only non-inferiority/recovery limits before any one-seed smoke test or paired three-seed ablation."
+  "next_action": "Run the opt-in R17/R18/R20 seed-42 A0 parity replay in the complete AHDS environment. Do not unlock A1-A3 until all three pass and clean-only non-inferiority/recovery limits are frozen.",
+  "a0_harness_implementation_commit": "c811859f1047ce549eb5a11555aa74bedd8630f0",
+  "a0_parity_test_commit": "cbc8a005eb2fb58d3eb0d414ecfbeca7c927aea8",
+  "a0_harness_git_blob_sha": "0ece6b96825cabce8a0dd2ebf93144f1409b2b8d",
+  "a0_test_git_blob_sha": "3ba09d18e956cc9a21a9754f3ba80db988734e6c",
+  "a0_harness_status": "IMPLEMENTED_UNIT_TESTED",
+  "a0_parity_comparator_status": "IMPLEMENTED_UNIT_TESTED",
+  "a0_full_replay_status": "NOT_EXECUTED",
+  "a0_full_replay_scenarios_pending": [
+    "R17_seed_42",
+    "R18_seed_42",
+    "R20_seed_42"
+  ],
+  "a0_unit_tests_passed": 5,
+  "a0_integration_tests_gated": 3,
+  "a1_a2_a3_status": "LOCKED_PENDING_A0_PARITY_AND_CLEAN_ONLY_LIMITS",
+  "a1_a2_a3_implemented": false,
+  "a0_parity_comparison_scope": "All saved S4 frame-record fields and all saved S4 regional-metric fields; archived M5 JSON does not contain observation tensors.",
+  "a0_integration_test_gate": "AHDS_RUN_APSV_A0_PARITY=1 pytest -q tests/test_apsv_a0_parity.py"
 }
