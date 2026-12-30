@@ -1,6 +1,6 @@
 # APSV-01D — Observability-informed defensive reconfiguration
 
-**Current state:** APSV-01D-PREFLIGHT-01 complete. The APSV-01D-01 online observation-only estimator is implemented and 12/12 targeted unit tests pass. The additive APSV harness and A0 parity remain pending; the controlled ablation has NOT started.
+**Current state:** APSV-01D-PREFLIGHT-01 complete. The APSV-01D-01 online observation-only estimator is implemented and 12 estimator unit tests and 5 A0 wrapper/comparator unit tests pass. A0 full replay parity remains pending; A1-A3 are locked and the controlled ablation has NOT started.
 
 ## Preflight and implementation artifacts
 
@@ -13,6 +13,9 @@
 - `docs/research/apsv-01/APSV-01D-01_REGISTER.csv` — current implementation status and acceptance gates.
 - `docs/research/apsv-01/APSV-01D-01_E01_REPORT.md` — online estimator implementation and unit-test evidence.
 - `src/ahds/module4_anomaly_detection/online_observability_estimator.py` — online observation-only estimator; no offline oracle dependency.
+- `experiments/apsv_01/apsv_robustness_harness.py` — additive A0 wrapper; direct M5 S4 delegation.
+- `tests/test_apsv_a0_parity.py` — A0 unit tests and opt-in R17/R18/R20 seed-42 replay parity gate.
+- `docs/research/apsv-01/APSV-01D-01_E02_A0_HARNESS_REPORT.md` — A0 wrapper and parity comparator evidence.
 - `tests/test_apsv_online_observability.py` — 12 targeted tests.
 - `experiments/apsv_01/run_m5_observability_alignment.py`
 - `tests/test_apsv_m5_alignment.py`
@@ -30,4 +33,4 @@ The preflight and unit tests are diagnostic/software evidence only. Observabilit
 
 ## Next action
 
-Implement additive `APSVRobustnessHarness` and A0 parity against archived M5 S4. Then audit the controller information boundary and freeze clean-only non-inferiority/recovery limits before any one-seed smoke test.
+Run `AHDS_RUN_APSV_A0_PARITY=1 pytest -q tests/test_apsv_a0_parity.py` in the complete AHDS environment. Do not unlock A1-A3 until all three scenario replays pass; then audit the controller information boundary and freeze clean-only non-inferiority/recovery limits.
