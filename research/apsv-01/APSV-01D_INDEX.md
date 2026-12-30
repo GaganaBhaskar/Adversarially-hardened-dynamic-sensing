@@ -15,7 +15,9 @@
 - `src/ahds/module4_anomaly_detection/online_observability_estimator.py` — online observation-only estimator; no offline oracle dependency.
 - `experiments/apsv_01/apsv_robustness_harness.py` — additive A0 wrapper; direct M5 S4 delegation.
 - `tests/test_apsv_a0_parity.py` — A0 unit tests and opt-in R17/R18/R20 seed-42 replay parity gate.
-- `docs/research/apsv-01/APSV-01D-01_E02_A0_HARNESS_REPORT.md` — A0 wrapper and parity comparator evidence.\n- `experiments/apsv_01/characterize_m5_clean_recovery_limits.py` — deterministic characterization of clean-reference and archived S4 recovery limits.\n- `tests/test_apsv_clean_limit_characterization.py` — clean negative-control, recovery trajectory and missing-metric unit tests.\n- `docs/research/apsv-01/APSV-01D-01_E03_CLEAN_LIMIT_CHARACTERIZATION.md` — provisional calibration and recovery-limit report.
+- `docs/research/apsv-01/APSV-01D-01_E02_A0_HARNESS_REPORT.md` — A0 wrapper and parity comparator evidence.
+- `experiments/apsv_01/characterize_m5_clean_recovery_limits.py` — deterministic characterization of clean-reference and archived S4 recovery limits.\n- `tests/test_apsv_clean_limit_characterization.py` — clean negative-control, recovery trajectory and missing-metric unit tests.\n- `docs/research/apsv-01/APSV-01D-01_E03_CLEAN_LIMIT_CHARACTERIZATION.md` — provisional calibration and recovery-limit report.
+- `.github/workflows/apsv-a0-parity.yml` — branch-scoped CPU A0 parity and clean-limit characterization workflow.
 - `tests/test_apsv_online_observability.py` — 12 targeted tests.
 - `experiments/apsv_01/run_m5_observability_alignment.py`
 - `tests/test_apsv_m5_alignment.py`
