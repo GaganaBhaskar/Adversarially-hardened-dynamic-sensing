@@ -119,7 +119,7 @@ def test_a0_parity_rejects_scenario_and_seed_mismatch():
     os.environ.get("AHDS_RUN_APSV_A0_PARITY") != "1",
     reason="Full deterministic M5 S4 replay is an explicit integration gate.",
 )
-@pytest.mark.parametrize("trial_id", ["R17_seed_42", "R18_seed_42", "R20_seed_42"])
+@pytest.mark.parametrize("trial_id", ["R17_seed_42","R17_seed_123","R17_seed_2026","R18_seed_42","R18_seed_123","R18_seed_2026","R20_seed_42","R20_seed_123","R20_seed_2026"])
 def test_a0_matches_archived_m5_s4_trajectory(trial_id):
     root = Path(__file__).resolve().parents[1]
     trial_path = root / "results" / "module5" / "multi_scenario_robustness" / "trials" / f"{trial_id}.json"
