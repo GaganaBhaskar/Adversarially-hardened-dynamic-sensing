@@ -127,7 +127,7 @@ def test_trusted_startup_and_noise_scope_are_explicitly_separated():
     assert trust["temporal_stability_check_implemented"] is False
     harness = read("experiments/module5/robustness_harness.py")
     assert re.search(
-        r'self\\.noise_enabled\\s*=\\s*bool\\s*\\(\\s*spec\\["noise_enabled"\\]\\s*\\)',
+        r'self\.noise_enabled\s*=\s*bool\s*\(\s*spec\["noise_enabled"\]\s*\)',
         harness,
     )
     assert "add_noise=self.noise_enabled" in harness
