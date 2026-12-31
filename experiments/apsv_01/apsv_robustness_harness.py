@@ -9,6 +9,9 @@ from __future__ import annotations
 
 import math
 import sys
+
+import numpy as np
+import torch
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +24,10 @@ for _path in (ROOT, ROOT / "src", M5_EXPERIMENT_DIR):
 
 from robustness_harness import RobustnessHarness  # noqa: E402
 
+from ahds.module1_environment.optical_environment import (  # noqa: E402
+    generate_clean_scene,
+)
+
 
 class APSVRobustnessHarness(RobustnessHarness):
     """APSV wrapper; A0 is the unmodified M5 S4 runner.
@@ -32,6 +39,26 @@ class APSVRobustnessHarness(RobustnessHarness):
 
     ARM_TO_M5_STRATEGY = {"A0": "S4"}
     PENDING_ARMS = ("A1", "A2", "A3")
+
+    def _build_optical_inputs(self) -> None:
+        """Build only the clean initialization scene needed by the parent.
+
+        The inherited five-strategy constructor normally regenerates its
+        separate canonical attack scene and validates GPU-origin tensor
+        hashes. That scene is not an input to the multi-scenario robustness
+        harness: RobustnessHarness replaces it with the selected scenario
+        immediately after parent initialization. Requiring those unrelated
+        attack-map hashes made CPU A0 replay fail before the scenario runner
+        could start. Keep the archived source/configuration checks in the
+        parent constructor, but avoid rebuilding its unrelated attack scene.
+        """
+        torch.manual_seed(self.seed)
+        np.random.seed(self.seed)
+        self.clean_scene = generate_clean_scene(
+            height=self.environment["height"],
+            width=self.environment["width"],
+            device=self.environment["device"],
+        )
 
     def run_arm(self, arm: str, frame_count: int | None = None) -> dict:
         if arm not in self.ARM_TO_M5_STRATEGY:
