@@ -12,19 +12,7 @@ AHDS investigates how adaptive smart sensors can detect abnormal physical-layer 
 **Status:** Seven-module synthetic prototype completed, evaluated, documented and frozen. [Frozen release: v1.0.0-synthetic](https://github.com/GaganaBhaskar/Adversarially-hardened-dynamic-sensing/tree/v1.0.0-synthetic).
 
 Current extension: real-image development evidence is reconciled below; RAW validation is prepared but not executed. Physical camera calibration and embedded deployment remain incomplete. See [the approved roadmap](docs/RESEARCH_ROADMAP.md).
-## Follow-up study: active sensing (simulation only)
 
-Code and results are on the
-[APSV branch](https://github.com/GaganaBhaskar/Adversarially-hardened-dynamic-sensing/tree/research/apsv-01a-active-physical-self-verification).
-
-- **Exposure probe:** a 20% A-B-A probe added no detection over comparing
-  unperturbed frames (A-A-A).
-- **Static scenes:** two-exposure fusion had lower error than the S4 defense.
-- **Motion:** S4 had lower error than unaligned fusion once motion was large
-  (about 4 to 8 px with the long exposure as reference, on 256 px frames).
-
-Limitations: synthetic scenes, uncalibrated sensor model, no aligned HDR
-baseline, no motion blur, and no physical camera tests.
 ## When should a camera adapt one exposure instead of fusing two?
 
 ![How motion affects each method](https://raw.githubusercontent.com/GaganaBhaskar/Adversarially-hardened-dynamic-sensing/research/apsv-01a-active-physical-self-verification/docs/research/apsv-01/figures/motion_crossover.png)
