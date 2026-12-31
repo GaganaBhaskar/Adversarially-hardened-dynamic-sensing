@@ -25,6 +25,18 @@ Code and results are on the
 
 Limitations: synthetic scenes, uncalibrated sensor model, no aligned HDR
 baseline, no motion blur, and no physical camera tests.
+## When should a camera adapt one exposure instead of fusing two?
+
+![How motion affects each method](https://raw.githubusercontent.com/GaganaBhaskar/Adversarially-hardened-dynamic-sensing/research/apsv-01a-active-physical-self-verification/docs/research/apsv-01/figures/motion_crossover.png)
+
+This study maps where each approach works best (simulation). Two-exposure
+fusion is stronger for static scenes. Single-capture adaptive control is
+stronger than unaligned fusion under large motion.
+
+**Next steps:** aligned HDR baselines and physical camera validation.
+
+[Read the full study](https://github.com/GaganaBhaskar/Adversarially-hardened-dynamic-sensing/blob/research/apsv-01a-active-physical-self-verification/docs/research/apsv-01/STUDY.md)
+
 ## 1. Research Motivation
 
 Conventional adaptive sensing adjusts exposure, gain and spatial sampling to improve measurement quality and efficiency. Optical disturbances can corrupt both current measurements and subsequent acquisition decisions. AHDS investigates intervention directly within the sensing feedback loop rather than relying solely on downstream image processing.
