@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ast
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -125,7 +126,10 @@ def test_trusted_startup_and_noise_scope_are_explicitly_separated():
     assert trust["controller_self_verifies_scene_benignity"] is False
     assert trust["temporal_stability_check_implemented"] is False
     harness = read("experiments/module5/robustness_harness.py")
-    assert 'self.noise_enabled = bool(spec["noise_enabled"])' in harness
+    assert re.search(
+        r'self\\.noise_enabled\\s*=\\s*bool\\s*\\(\\s*spec\\["noise_enabled"\\]\\s*\\)',
+        harness,
+    )
     assert "add_noise=self.noise_enabled" in harness
     trial_ids = [f"{scenario}_seed_{seed}" for scenario in ("R17", "R18", "R20") for seed in (42, 123, 2026)]
     for trial_id in trial_ids:
